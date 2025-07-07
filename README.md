@@ -1,4 +1,5 @@
  [![DOI:10.1101/689539](https://zenodo.org/badge/DOI/10.1101/689539.svg)](https://doi.org/10.1101/689539)
+
 RNA-seq pipeline includes Quality Control, rRNA filtering, Genome Alignment using HISAT2, and STAR, and estimating gene and isoform expression levels by RSEM, featureCounts and Salmon. 
 Alternatively, Kallisto or Salmon could be used for quantifying abundances of transcripts based on pseudoalignments, without the need for alignment.
    
@@ -99,13 +100,10 @@ DESeq using an appropriate design formula (see the examples below). However, thi
 2. Activate the "add_sequences_to_reference" option and configure its settings. You can input your custom sequence in FASTA format. If you prefer to provide GTF file, it is also supported. If you don't provide one, it will be automatically generated.
 3. Enable the relevant aligner-specific index-building options (e.g., "build_STAR_index," "build_RSEM_index") based on your chosen aligners. This step ensures the inclusion of custom FASTA/GTF files into the genome.
 
-##### Pipeline Container:
-  * Docker: public.ecr.aws/t4w5x8f2/viascientific/rnaseq:3.0
-
 ##### Program Versions:
   - FastQC v0.11.8
   - Star v2.7.11a
-  - Hisat2 v2.1.0
+  - Hisat2: v2.2.1
   - Salmon v1.10.1
   - Picard v2.18.27
   - Rseqc v2.6.2

@@ -16,7 +16,7 @@ def pathChecker(input, path, type){
 		input = file(path).getName().toString()
 		cmd = "mkdir -p check && cd check && ln -s ${path} ${input} && cd .."
 		if (path.indexOf('s3:') > -1 || path.indexOf('S3:') >-1){
-			def recursive = (type == "folder") ? "--recursive" : ""
+			recursive = (type == "folder") ? "--recursive" : ""
 			cmd = "mkdir -p check && cd check && aws s3 cp ${recursive} ${path} ${workDir}/${input} && ln -s ${workDir}/${input} . && cd .."
 		} else if (path.indexOf('gs:') > -1 || path.indexOf('GS:') >-1){
 			if (type == "folder"){
@@ -90,35 +90,35 @@ Channel
 
 Channel.value(params.run_Salmon_after_STAR).set{g_277_4_g276_9}
 Channel.value(params.run_DESeq2_after_RSEM).set{g_293_3_g292_24}
-g_294_2_g292_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
 g_294_2_g292_42 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
-g_294_2_g306_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
+g_294_2_g292_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
 g_294_2_g306_42 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
-g_294_2_g305_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
+g_294_2_g306_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
 g_294_2_g305_42 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
-g_294_2_g302_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
+g_294_2_g305_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
 g_294_2_g302_42 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
-g_294_2_g303_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
+g_294_2_g302_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
 g_294_2_g303_42 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
-g_294_2_g304_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
+g_294_2_g303_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
 g_294_2_g304_42 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
+g_294_2_g304_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
 g_295_1_g251_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 g_295_1_g252_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 g_295_1_g253_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 g_295_1_g255_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 g_295_1_g274_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g292_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 g_295_1_g292_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g306_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
+g_295_1_g292_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 g_295_1_g306_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g305_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
+g_295_1_g306_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 g_295_1_g305_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g302_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
+g_295_1_g305_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 g_295_1_g302_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g303_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
+g_295_1_g302_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 g_295_1_g303_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g304_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
+g_295_1_g303_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 g_295_1_g304_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
+g_295_1_g304_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
 Channel.value(params.run_DESeq2_after_HISAT2_featurecounts).set{g_307_3_g306_24}
 Channel.value(params.run_DESeq2_after_STAR_featurecounts).set{g_308_3_g305_24}
 Channel.value(params.run_DESeq2_after_STAR_Salmon).set{g_309_3_g302_24}
@@ -141,6 +141,18 @@ Channel.value(params.run_limmaVoom_after_Kallisto).set{g_360_3_g303_42}
 Channel.value(params.run_limmaVoom_after_Salmon).set{g_361_3_g304_42}
 g_367_2_g245_58 = params.custom_additional_genome && file(params.custom_additional_genome, type: 'any').exists() ? file(params.custom_additional_genome, type: 'any') : ch_empty_file_1
 g_368_3_g245_58 = params.custom_additional_gtf && file(params.custom_additional_gtf, type: 'any').exists() ? file(params.custom_additional_gtf, type: 'any') : ch_empty_file_2
+Channel.value(params.run_gsea_DESeq2_RSEM).set{g_375_2_g292_33}
+Channel.value(params.run_gsea_LimmaVoom_RSEM).set{g_376_2_g292_41}
+Channel.value(params.run_gsea_DESeq2_HISAT2_featurecounts).set{g_389_2_g306_33}
+Channel.value(params.run_gsea_LimmaVoom_HISAT2_featurecounts).set{g_390_2_g306_41}
+Channel.value(params.run_gsea_DESeq2_STAR_featurecounts).set{g_391_2_g305_33}
+Channel.value(params.run_gsea_LimmaVoom_STAR_featurecounts).set{g_392_2_g305_41}
+Channel.value(params.run_gsea_DESeq2_STAR_Salmon).set{g_393_2_g302_33}
+Channel.value(params.run_gsea_LimmaVoom_STAR_Salmon).set{g_394_2_g302_41}
+Channel.value(params.run_gsea_DESeq2_Kallisto).set{g_395_2_g303_33}
+Channel.value(params.run_gsea_LimmaVoom_Kallisto).set{g_396_2_g303_41}
+Channel.value(params.run_gsea_DESeq2_Salmon).set{g_397_2_g304_33}
+Channel.value(params.run_gsea_LimmaVoom_Salmon).set{g_398_2_g304_41}
 
 
 process bamtofastq_samtools_fastq {
@@ -542,10 +554,10 @@ input:
  path bed
 
 output:
- path "*/${gtf2}" ,optional:true  ,emit:g245_54_gtfFile01_g256_47 
- path "*/${genome2}" ,optional:true  ,emit:g245_54_genome10_g256_47 
+ path "*/${gtf2}" ,optional:true  ,emit:g245_54_gtfFile01_g248_38 
+ path "*/${genome2}" ,optional:true  ,emit:g245_54_genome10_g248_32 
  path "*/${genomeSizes2}" ,optional:true  ,emit:g245_54_genomeSizes24_g248_36 
- path "*/${bed2}" ,optional:true  ,emit:g245_54_bed31_g274_134 
+ path "*/${bed2}" ,optional:true  ,emit:g245_54_bed31_g251_134 
 
 container 'quay.io/viascientific/pipeline_base_image:1.0'
 stageInMode 'copy'
@@ -1850,6 +1862,7 @@ publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*
 publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*\/.*_sorted.bam.bai$/) "sequential_mapping/$filename"}
 publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*\/.*_duplicates_stats.log$/) "sequential_mapping/$filename"}
 publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*\/.*.bw$/) "sequential_mapping/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*\/.*.(out|tab)$/) "sequential_mapping/$filename"}
 input:
  tuple val(name), file(reads)
  val mate
@@ -1859,7 +1872,7 @@ input:
  path star_index
 
 output:
- tuple val(name), file("final_reads/*.gz")  ,emit:g256_46_reads01_g249_14 
+ tuple val(name), file("final_reads/*.gz")  ,emit:g256_46_reads01_g248_36 
  tuple val(name), file("bowfiles/?*") ,optional:true  ,emit:g256_46_bowfiles10_g256_26 
  path "*/*_sorted.bam" ,optional:true  ,emit:g256_46_bam_file20_g256_44 
  path "*/*_sorted.bam.bai" ,optional:true  ,emit:g256_46_bam_index31_g256_44 
@@ -1868,6 +1881,9 @@ output:
  path "*/*_sorted.dedup.bam.bai" ,optional:true  ,emit:g256_46_bam_index61_g256_45 
  path "*/*_duplicates_stats.log" ,optional:true  ,emit:g256_46_log_file70_g256_30 
  path "*/*.bw" ,optional:true  ,emit:g256_46_bigWig_file88 
+ path "*/*.{out,tab}" ,optional:true  ,emit:g256_46_outputFile99 
+
+container 'quay.io/viascientific/sequential_mapping:1.0'
 
 when:
 params.run_Sequential_Mapping == "yes"
@@ -1886,17 +1902,19 @@ create_bigWig = params.Sequential_Mapping_Module_Sequential_Mapping.create_bigWi
 remove_previous_reads = params.Sequential_Mapping_Module_Sequential_Mapping.remove_previous_reads
 
 """
-#!/bin/bash
 mkdir reads final_reads bowfiles
 workflowWorkDir=\$(cd ../../ && pwd)
 if [ -n "${mappingList}" ]; then
     #rename files to standart format
     if [ "${mate}" == "pair" ]; then
-        mv $file1 ${name}.1.fastq.gz 2>/dev/null
-        mv $file2 ${name}.2.fastq.gz 2>/dev/null
+    	filename="$file1" && [ ! "\${filename##*.}" = "gz" ] && gzip "$file1" && mv ${file1}.gz ${name}.1.fastq.gz 2>/dev/null || true
+    	filename="$file2" && [ ! "\${filename##*.}" = "gz" ] && gzip "$file2" && mv ${file2}.gz ${name}.2.fastq.gz 2>/dev/null || true
+        mv $file1 ${name}.1.fastq.gz 2>/dev/null || true
+        mv $file2 ${name}.2.fastq.gz 2>/dev/null || true
         mv ${name}.1.fastq.gz ${name}.2.fastq.gz reads/.
     else
-        mv $file1 ${name}.fastq.gz 2>/dev/null
+    	filename="$file1" && [ ! "\${filename##*.}" = "gz" ] && gzip "$file1" && mv ${file1}.gz ${name}.fastq.gz 2>/dev/null || true
+        mv $file1 ${name}.fastq.gz 2>/dev/null || true
         mv ${name}.fastq.gz reads/.
     fi
     #sequential mapping
@@ -1912,7 +1930,7 @@ if [ -n "${mappingList}" ]; then
     startDir=\$(pwd)
     for rna_set in ${mappingList}
     do
-        ((k++))
+        k=\$((k + 1))
         printf -v k2 "%02d" "\$k" #turn into two digit format
         mkdir -p \${rna_set}/unmapped
         cd \$rna_set
@@ -1951,6 +1969,8 @@ if [ -n "${mappingList}" ]; then
         	fi
         elif [ "\${selectSeqListAr[\$k-1]}" == "custom" ] ; then
         	wrkDir=""
+        else
+        	wrkDir="\${startDir}"
         fi
         echo "INFO: basename: \$basename"
         echo "INFO: genomeDir: \$genomeDir"
@@ -1989,9 +2009,10 @@ if [ -n "${mappingList}" ]; then
                     bowtie2 \${paramsListAr[\$k-1]} -x \${wrkDir}/\${indexesListAr[\$k-1]}\${basename} --no-unal --un-conc-gz unmapped/${name}.unmapped.fastq.gz -1 ${name}.1.fastq.gz -2 ${name}.2.fastq.gz --al-conc-gz ${name}.fq.mapped.gz -S \${rna_set}_${name}_alignment.sam 2>&1 | tee \${k2}_${name}.bow_\${rna_set}
                     mv unmapped/${name}.unmapped.fastq.1.gz unmapped/${name}.unmapped.1.fastq.gz
                     mv unmapped/${name}.unmapped.fastq.2.gz unmapped/${name}.unmapped.2.fastq.gz
+                    samtools view -bT \${fasta} \${rna_set}_${name}_alignment.sam > \${rna_set}_${name}_alignment.bam && rm -f \${rna_set}_${name}_alignment.sam
                 elif [ "\${alignersListAr[\$k-1]}" == "STAR" ]; then
-                    STAR \${paramsListAr[\$k-1]}  --genomeDir \$genomeDir --readFilesCommand zcat --readFilesIn ${name}.1.fastq.gz ${name}.2.fastq.gz --outSAMtype SAM  --outFileNamePrefix ${name}.star --outReadsUnmapped Fastx
-                    mv ${name}.starAligned.out.sam \${rna_set}_${name}_alignment.sam
+                    STAR \${paramsListAr[\$k-1]}  --genomeDir \$genomeDir --readFilesCommand zcat --readFilesIn ${name}.1.fastq.gz ${name}.2.fastq.gz --outSAMtype BAM SortedByCoordinate  --outFileNamePrefix ${name}.star --outReadsUnmapped Fastx
+                    mv ${name}.starAligned.sortedByCoord.out.bam \${rna_set}_${name}_alignment.bam
                     mv ${name}.starUnmapped.out.mate1 unmapped/${name}.unmapped.1.fastq
                     mv ${name}.starUnmapped.out.mate2 unmapped/${name}.unmapped.2.fastq
                     mv ${name}.starLog.final.out \${k2}_${name}.star_\${rna_set}
@@ -2004,13 +2025,15 @@ if [ -n "${mappingList}" ]; then
                     mv unmapped/${name}.unmapped_1.fastq unmapped/${name}.unmapped.1.fastq
                     mv unmapped/${name}.unmapped_2.fastq unmapped/${name}.unmapped.2.fastq
                     gzip unmapped/${name}.unmapped.1.fastq unmapped/${name}.unmapped.2.fastq
+                    samtools view -bT \${fasta} \${rna_set}_${name}_alignment.sam > \${rna_set}_${name}_alignment.bam && rm -f \${rna_set}_${name}_alignment.sam
                 fi
             else
                 if [ "\${alignersListAr[\$k-1]}" == "bowtie2" ]; then
                     bowtie2 \${paramsListAr[\$k-1]} -x \${wrkDir}/\${indexesListAr[\$k-1]}\${basename} --no-unal --un-gz unmapped/${name}.unmapped.fastq -U ${name}.fastq.gz --al-gz ${name}.fq.mapped.gz -S \${rna_set}_${name}_alignment.sam 2>&1 | tee \${k2}_${name}.bow_\${rna_set}  
+                	samtools view -bT \${fasta} \${rna_set}_${name}_alignment.sam > \${rna_set}_${name}_alignment.bam && rm -f \${rna_set}_${name}_alignment.sam
                 elif [ "\${alignersListAr[\$k-1]}" == "STAR" ]; then
-                    STAR \${paramsListAr[\$k-1]}  --genomeDir \$genomeDir --readFilesCommand zcat --readFilesIn ${name}.fastq.gz --outSAMtype SAM  --outFileNamePrefix ${name}.star --outReadsUnmapped Fastx
-                    mv ${name}.starAligned.out.sam \${rna_set}_${name}_alignment.sam
+                    STAR \${paramsListAr[\$k-1]}  --genomeDir \$genomeDir --readFilesCommand zcat --readFilesIn ${name}.fastq.gz --outSAMtype BAM SortedByCoordinate  --outFileNamePrefix ${name}.star --outReadsUnmapped Fastx
+                    mv ${name}.starAligned.sortedByCoord.out.bam \${rna_set}_${name}_alignment.bam
                     mv ${name}.starUnmapped.out.mate1 unmapped/${name}.unmapped.fastq
                     mv ${name}.starLog.final.out \${k2}_${name}.star_\${rna_set}
                     gzip unmapped/${name}.unmapped.fastq
@@ -2019,11 +2042,11 @@ if [ -n "${mappingList}" ]; then
                     bowtie \${paramsListAr[\$k-1]}  \${wrkDir}/\${indexesListAr[\$k-1]}\${basename}  --un  unmapped/${name}.unmapped.fastq  ${name}.fastq  -S \${rna_set}_${name}_alignment.sam 2>&1 | tee \${k2}_${name}.bow1_\${rna_set}  
                     gzip unmapped/${name}.unmapped.fastq
                     rm  ${name}.fastq
+                    samtools view -bT \${fasta} \${rna_set}_${name}_alignment.sam > \${rna_set}_${name}_alignment.bam && rm -f \${rna_set}_${name}_alignment.sam
                 fi
             fi
-            echo "INFO: samtools view -bT \${fasta} \${rna_set}_${name}_alignment.sam > \${rna_set}_${name}_alignment.bam"
-            samtools view -bT \${fasta} \${rna_set}_${name}_alignment.sam > \${rna_set}_${name}_alignment.bam
-            rm -f \${rna_set}_${name}_alignment.sam
+            
+            
             if [ "\${alignersListAr[\$k-1]}" == "bowtie" ]; then
                 mv \${rna_set}_${name}_alignment.bam \${rna_set}_${name}_tmp0.bam
                 echo "INFO: samtools view -F 0x04 -b \${rna_set}_${name}_tmp0.bam > \${rna_set}_${name}_alignment.bam"
@@ -2051,7 +2074,7 @@ if [ -n "${mappingList}" ]; then
 				echo "INFO: creating genome.sizes file"
 				cat \$fasta | awk '\$0 ~ ">" {print c; c=0;printf substr(\$0,2,100) "\\t"; } \$0 !~ ">" {c+=length(\$0);} END { print c; }' > \${rna_set}.chrom.sizes && sed -i '1{/^\$/d}' \${rna_set}.chrom.sizes
 				echo "INFO: creating bigWig file"
-				bedtools genomecov -split -bg -ibam \${rna_set}@${name}_sorted.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}.bg && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}.bg \${rna_set}.chrom.sizes \${rna_set}@${name}.bw 
+				bedtools genomecov -split -bg -ibam \${rna_set}@${name}_sorted.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}.bg && [ -s "\${rna_set}@${name}.bg" ] && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}.bg \${rna_set}.chrom.sizes \${rna_set}@${name}.bw 
 			fi
 			
              # split sense and antisense bam files. 
@@ -2073,8 +2096,8 @@ if [ -n "${mappingList}" ]; then
                 fi
                 if [ "${create_bigWig}" == "yes" ]; then
 					echo "INFO: creating bigWig file for sense antisense bam"
-					bedtools genomecov -split -bg -ibam \${rna_set}@${name}_sense_sorted.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}_sense.bg && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}_sense.bg \${rna_set}.chrom.sizes \${rna_set}@${name}_sense.bw 
-					bedtools genomecov -split -bg -ibam \${rna_set}@${name}_antisense_sorted.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}_antisense.bg && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}_antisense.bg \${rna_set}.chrom.sizes \${rna_set}@${name}_antisense.bw 
+					bedtools genomecov -split -bg -ibam \${rna_set}@${name}_sense_sorted.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}_sense.bg && [ -s "\${rna_set}@${name}_sense.bg" ] && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}_sense.bg \${rna_set}.chrom.sizes \${rna_set}@${name}_sense.bw 
+					bedtools genomecov -split -bg -ibam \${rna_set}@${name}_antisense_sorted.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}_antisense.bg && [ -s "\${rna_set}@${name}_antisense.bg" ] && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}_antisense.bg \${rna_set}.chrom.sizes \${rna_set}@${name}_antisense.bw 
 				fi
             fi
             
@@ -2110,7 +2133,7 @@ if [ -n "${mappingList}" ]; then
                 samtools flagstat \${rna_set}@${name}_sorted.dedup.bam >> \${k2}@\${rna_set}@${name}_duplicates_stats.log
                 if [ "${create_bigWig}" == "yes" ]; then
 					echo "INFO: creating bigWig file for dedup bam"
-					bedtools genomecov -split -bg -ibam \${rna_set}@${name}_sorted.dedup.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}_dedup.bg && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}_dedup.bg \${rna_set}.chrom.sizes \${rna_set}@${name}_dedup.bw 
+					bedtools genomecov -split -bg -ibam \${rna_set}@${name}_sorted.dedup.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}_dedup.bg && [ -s "\${rna_set}@${name}_dedup.bg" ] && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}_dedup.bg \${rna_set}.chrom.sizes \${rna_set}@${name}_dedup.bw 
 				fi
                 
                 # split sense and antisense bam files. 
@@ -2132,8 +2155,8 @@ if [ -n "${mappingList}" ]; then
 	                fi
 	                if [ "${create_bigWig}" == "yes" ]; then
 						echo "INFO: creating bigWig file for sense antisense bam"
-						bedtools genomecov -split -bg -ibam \${rna_set}@${name}_sense_sorted.dedup.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}_sense_sorted.dedup.bg && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}_sense_sorted.dedup.bg \${rna_set}.chrom.sizes \${rna_set}@${name}_sense_sorted.dedup.bw
-						bedtools genomecov -split -bg -ibam \${rna_set}@${name}_antisense_sorted.dedup.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}_antisense_sorted.dedup.bg && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}_antisense_sorted.dedup.bg \${rna_set}.chrom.sizes \${rna_set}@${name}_antisense_sorted.dedup.bw
+						bedtools genomecov -split -bg -ibam \${rna_set}@${name}_sense_sorted.dedup.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}_sense_sorted.dedup.bg && [ -s "\${rna_set}@${name}_sense_sorted.dedup.bg" ] && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}_sense_sorted.dedup.bg \${rna_set}.chrom.sizes \${rna_set}@${name}_sense_sorted.dedup.bw
+						bedtools genomecov -split -bg -ibam \${rna_set}@${name}_antisense_sorted.dedup.bam -g \${rna_set}.chrom.sizes > \${rna_set}@${name}_antisense_sorted.dedup.bg && [ -s "\${rna_set}@${name}_antisense_sorted.dedup.bg" ] && wigToBigWig -clip -itemsPerSlot=1 \${rna_set}@${name}_antisense_sorted.dedup.bg \${rna_set}.chrom.sizes \${rna_set}@${name}_antisense_sorted.dedup.bw
 					fi
 	            fi
             fi
@@ -2883,6 +2906,1050 @@ sub printFiles {
 
 }
 
+//* params.hisat2_index =  ""  //* @input
+
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 4
+    $MEMORY = 32
+}
+//* platform
+//* platform
+//* autofill
+
+process HISAT2_Module_Map_HISAT2 {
+
+input:
+ val mate
+ tuple val(name), file(reads)
+ path hisat2index
+
+output:
+ tuple val(name), file("*.bam")  ,emit:g249_14_mapped_reads00_g249_13 
+ tuple val(name), file("*.align_summary.txt")  ,emit:g249_14_outputFileTxt10_g249_2 
+ tuple val(name), file("*.flagstat.txt")  ,emit:g249_14_outputFileOut22 
+
+container 'quay.io/viascientific/hisat2:2.2.1.commit7e01700'
+when:
+(params.run_HISAT2 && (params.run_HISAT2 == "yes")) || !params.run_HISAT2
+
+script:
+HISAT2_parameters = params.HISAT2_Module_Map_HISAT2.HISAT2_parameters
+nameAll = reads.toString()
+nameArray = nameAll.split(' ')
+file2 = ""
+if (nameAll.contains('.gz')) {
+    file1 =  nameArray[0]
+    if (mate == "pair") {file2 =  nameArray[1] }
+} 
+
+"""
+basename=\$(basename ${hisat2index}/*.8.ht2 | cut -d. -f1)
+mkdir -p tmp
+if [ "${mate}" == "pair" ]; then
+    hisat2 --temp-directory tmp ${HISAT2_parameters} -x ${hisat2index}/\${basename} -1 ${file1} -2 ${file2} -S ${name}.sam &> ${name}.align_summary.txt
+else
+    hisat2 --temp-directory tmp ${HISAT2_parameters} -x ${hisat2index}/\${basename} -U ${file1} -S ${name}.sam &> ${name}.align_summary.txt
+fi
+samtools view -bS ${name}.sam > ${name}.bam
+rm -rf ${name}.sam tmp
+samtools flagstat ${name}.bam > ${name}.flagstat.txt
+"""
+
+}
+
+
+//* autofill
+//* platform
+//* platform
+//* autofill
+
+process HISAT2_Module_Merge_Bam {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*_sorted.*bai$/) "hisat2/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*_sorted.*bam$/) "hisat2/$filename"}
+input:
+ tuple val(oldname), file(bamfiles)
+
+output:
+ tuple val(oldname), file("${oldname}.bam")  ,emit:g249_13_merged_bams00 
+ tuple val(oldname), file("*_sorted*bai")  ,emit:g249_13_bam_index11 
+ tuple val(oldname), file("*_sorted*bam")  ,emit:g249_13_sorted_bam20_g280_1 
+
+shell:
+'''
+num=$(echo "!{bamfiles.join(" ")}" | awk -F" " '{print NF-1}')
+if [ "${num}" -gt 0 ]; then
+    samtools merge !{oldname}.bam !{bamfiles.join(" ")} && samtools sort -o !{oldname}_sorted.bam !{oldname}.bam && samtools index !{oldname}_sorted.bam
+else
+    mv !{bamfiles.join(" ")} !{oldname}.bam 2>/dev/null || true
+    samtools sort  -o !{oldname}_sorted.bam !{oldname}.bam && samtools index !{oldname}_sorted.bam
+fi
+'''
+}
+
+
+process BAM_Analysis_Module_HISAT2_bam_sort_index {
+
+input:
+ tuple val(name), file(bam)
+
+output:
+ tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g252_143_bam_bai00_g252_142 
+
+when:
+params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = "samtools index ${nameAll}"
+    nameFinal = nameAll
+} else {
+    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+
+"""
+$runSamtools
+mkdir -p bam
+mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
+"""
+}
+
+//* params.bed =  ""  //* @input
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 10
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_HISAT2_RSeQC {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "rseqc_hisat2/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path bed
+ val mate
+
+output:
+ path "*"  ,emit:g252_134_outputFileOut09_g_177 
+
+container 'quay.io/viascientific/rseqc:1.0'
+
+when:
+(params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
+
+script:
+run_bam_stat = params.BAM_Analysis_Module_HISAT2_RSeQC.run_bam_stat
+run_read_distribution = params.BAM_Analysis_Module_HISAT2_RSeQC.run_read_distribution
+run_inner_distance = params.BAM_Analysis_Module_HISAT2_RSeQC.run_inner_distance
+run_junction_annotation = params.BAM_Analysis_Module_HISAT2_RSeQC.run_junction_annotation
+run_junction_saturation = params.BAM_Analysis_Module_HISAT2_RSeQC.run_junction_saturation
+//run_geneBody_coverage and run_infer_experiment needs subsampling
+run_geneBody_coverage = params.BAM_Analysis_Module_HISAT2_RSeQC.run_geneBody_coverage
+run_infer_experiment = params.BAM_Analysis_Module_HISAT2_RSeQC.run_infer_experiment
+"""
+# junction_saturation is memory intensive process, so execute at first in case it hits the memory limit
+if [ "$run_junction_saturation" == "true" ]; then junction_saturation.py -i $bam  -r $bed -o ${name}; fi
+if [ "$run_bam_stat" == "true" ]; then bam_stat.py  -i ${bam} > ${name}.bam_stat.txt; fi
+if [ "$run_read_distribution" == "true" ]; then read_distribution.py  -i ${bam} -r ${bed}> ${name}.read_distribution.out; fi
+
+
+if [ "$run_infer_experiment" == "true" -o "$run_geneBody_coverage" == "true" ]; then
+	numAlignedReads=\$(samtools view -c -F 4 $bam)
+
+	if [ "\$numAlignedReads" -gt 1000000 ]; then
+    	echo "Read number is greater than 1000000. Subsampling..."
+    	finalRead=1000000
+    	fraction=\$(samtools idxstats  $bam | cut -f3 | awk -v ct=\$finalRead 'BEGIN {total=0} {total += \$1} END {print ct/total}')
+    	samtools view -b -s \${fraction} $bam > ${name}_sampled.bam
+    	samtools index ${name}_sampled.bam
+    	if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i ${name}_sampled.bam  -r $bed > ${name}; fi
+		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i ${name}_sampled.bam  -r $bed -o ${name}; fi
+	else
+		if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i $bam  -r $bed > ${name}; fi
+		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i $bam  -r $bed -o ${name}; fi
+	fi
+
+fi
+
+
+if [ "${mate}" == "pair" ]; then
+	if [ "$run_inner_distance" == "true" ]; then inner_distance.py -i $bam  -r $bed -o ${name}.inner_distance > stdout.txt; fi
+	if [ "$run_inner_distance" == "true" ]; then head -n 2 stdout.txt > ${name}.inner_distance_mean.txt; fi
+fi
+if [ "$run_junction_annotation" == "true" ]; then junction_annotation.py -i $bam  -r $bed -o ${name}.junction_annotation 2> ${name}.junction_annotation.log; fi
+if [ -e class.log ] ; then mv class.log ${name}_class.log; fi
+if [ -e log.txt ] ; then mv log.txt ${name}_log.txt; fi
+if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
+
+
+"""
+
+}
+
+
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 30
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_hisat2/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path genomeSizes
+
+output:
+ path "*.bw" ,optional:true  ,emit:g252_142_outputFileBw00 
+ path "publish/*.bw" ,optional:true  ,emit:g252_142_publishBw10_g252_145 
+
+container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
+
+when:
+params.run_BigWig_Conversion == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = ""
+    nameFinal = nameAll
+} else {
+    runSamtools = "mv $bam ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+deeptools_parameters = params.BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.deeptools_parameters
+visualize_bigwig_in_reports = params.BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
+
+"""
+$runSamtools
+bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
+
+if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
+	mkdir -p publish
+	mv ${name}.bw publish/.
+fi
+"""
+
+}
+
+
+process BAM_Analysis_Module_HISAT2_Genome_Browser {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_hisat2/$filename"}
+input:
+ path bigwigs
+ path "group.txt"
+
+output:
+ path "*"  ,emit:g252_145_bigWig_file00 
+
+container 'quay.io/viascientific/python-basics:3.0'
+
+when:
+(bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
+
+script:
+genome_build = ""
+group_file = "group.txt"
+try { bam_files = bams } catch (MissingPropertyException e) { bam_files = [] }
+try { bed_files = beds } catch (MissingPropertyException e) { bed_files = [] }
+try { bigwig_files = bigwigs } catch (MissingPropertyException e) { bigwig_files = [] }
+try { genome_build = params.genome_build ? params.genome_build : "genome" } catch (MissingPropertyException e) { genome_build = "genome" }
+try { gtf_source = params.gtf_source ? params.gtf_source : gtf_source } catch (MissingPropertyException e) { gtf_source = "" }
+
+if (params.genome_source){
+	genome_source_url = params.genome_source
+	genome_source_file = ""
+} else if (genome_src) {
+	genome_source_url ='{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_hisat2' + "/src/genome.fa"
+	genome_source_file = genome_src
+}
+
+
+sourceFiles=[]
+sourceFiles = bam_files + bed_files + bigwig_files
+sourceFiles = sourceFiles.findAll { !it.startsWith("NO_FILE") }
+sourceFiles = sourceFiles.join(" ")
+
+genome_build_map = [
+    "mm10": "mm10",
+    "hg19": "hg19",
+    "hg38": "hg38",
+    "rn6": "rn6",
+    "GRCz11": "GRCz11",
+    "ce11": "ce11",
+    "dm6": "dm6",
+    "sacCer3": "sacCer3",
+    "ASM294v2": "ASM294v2",
+    "ASM584v2": "ASM584v2",
+    "canFam3": "canFam3"
+]
+
+genome_build_short = ""
+genome_build_map.each { key, value ->
+    if (genome_build.contains(key)) {
+        genome_build_short = value
+    }
+}
+
+"""
+#!/usr/bin/env python3
+
+import glob,json,os,sys,csv,random,shutil,requests,subprocess
+from pathlib import Path
+from typing import Dict, List
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
+
+def is_valid_url_string(url):
+    try:
+        result = urlparse(url)
+        # A URL is considered valid if it has a scheme and netloc
+        return all([result.scheme, result.netloc])
+    except ValueError:
+        return False
+
+def check_url_existence(url):
+    if not is_valid_url_string(url):
+        print(f"Invalid URL: {url}")
+        return False
+    try:
+        response = requests.head(url, allow_redirects=True)
+        # Check if the status code is in the success range (200-399)
+        return 200 <= response.status_code < 400
+    except requests.RequestException as e:
+        print(f"Request failed: {e}")
+        return False
+
+def get_lib_val(str, libname):
+    locusLib = {}
+    # MYC locations
+    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
+    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
+    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
+    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
+    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
+    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
+
+    cytobandLib = {}
+    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
+    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
+    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
+    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
+    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
+    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
+    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
+    
+    lib = {}
+    if libname == "cytoband":
+        lib = cytobandLib
+    elif libname == "locus":
+        lib = locusLib
+    
+    for key, value in lib.items():
+        if key.lower() in str.lower():
+            return value
+    return None
+
+def find_and_move_folders_with_bw_files(start_dir):
+    source_dir = "src"
+    if os.path.exists(source_dir)!=True:
+        os.makedirs(source_dir)
+    subprocess.getoutput(f"cp ${sourceFiles} {source_dir}/. ")
+    if os.path.exists("${genome_source_file}")==True:
+        subprocess.getoutput(f"cp ${genome_source_file} {source_dir}/genome.fa")
+        cmd = ["samtools", "faidx", f"{source_dir}/genome.fa"]
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        stdout, stderr = p.communicate()
+        print(stdout.decode())
+        print(stderr.decode())
+        if p.returncode != 0:
+            sys.exit(p.returncode)
+
+def Generate_HubFile(groupfile):
+    # hub.txt
+    Hub = open("hub.txt", "w")
+    Hub.write("hub UCSCHub \\n")
+    Hub.write("shortLabel UCSCHub \\n")
+    Hub.write("longLabel UCSCHub \\n")
+    Hub.write("genomesFile genomes.txt \\n")
+    Hub.write("email support@viascientific.com \\n")
+    Hub.write("\\n")
+    Hub.close()
+
+    # genomes.txt
+    genomes = open("genomes.txt", "w")
+    genomes.write("genome ${genome_build_short} \\n")
+    genomes.write("trackDb src/trackDb.txt \\n")
+    genomes.write("\\n")
+    genomes.close()
+    #trackDb = open("src/trackDb.txt", "w")
+    path = r'src/*.bw'
+    files = glob.glob(path)
+    files.sort()
+    sample={}
+    for i in files:
+        temp=i.split('.')[0]
+        temp=temp.replace('src/','')
+        if temp in sample.keys():
+            sample[temp].append(i.replace('src/',''))
+        else:
+            sample[temp]=[]
+            sample[temp].append(i.replace('src/',''))
+    second_layer_indent=" "*2
+    third_layer_indent = " " * 14
+    if not groupfile or not os.path.isfile(groupfile) or os.stat(groupfile).st_size == 0:
+        #No GroupFile
+        trackDb = open("src/trackDb.txt", "w")
+        for i in sample.keys():
+            trackDb.write('track %s\\n' %i)
+            trackDb.write('shortLabel %s\\n' %i)
+            trackDb.write('longLabel %s\\n' %i)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for j in sample[i]:
+                trackDb.write(second_layer_indent+'track %s\\n' % j)
+                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %i)
+                trackDb.write('\\n')
+        trackDb.close()
+    else:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_to_sample={}
+        for cond in condition:
+            if cond not in condition_to_sample.keys():
+                condition_to_sample[cond]=[]
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+            else:
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+        trackDb = open("src/trackDb.txt", "w")
+        for cond in condition:
+            trackDb.write('track %s\\n' %cond)
+            trackDb.write('shortLabel %s\\n' %cond)
+            trackDb.write('longLabel %s\\n' %cond)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for samp in condition_to_sample[cond]:
+                trackDb.write(second_layer_indent+'track %s\\n' % samp)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'view Signal \\n')
+                trackDb.write(second_layer_indent+'visibility full \\n')
+                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
+                trackDb.write(second_layer_indent+'autoScale on \\n')
+                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
+                trackDb.write(second_layer_indent+'configurable on \\n')
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
+                trackDb.write('\\n')
+                for file in sample[samp]:
+                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'type bigWig\\n')
+                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
+
+                    trackDb.write('\\n')
+
+        trackDb.close()
+
+
+
+def getFileFormat(file, type):
+    format = ""
+    parts = file.rsplit('.', 1)
+    if type == "igv_json":
+        if parts[-1] == "bw":
+            format =  "bigwig"
+        elif parts[-1] == "bam":
+            format = "bam"
+        elif parts[-1] == "bed":
+            format = "bed"
+        elif parts[-1] == "bedgraph":
+            format = "bedgraph"
+        elif parts[-1] == "gff":
+            format = "gff"
+        elif parts[-1] == "gtf":
+            format = "gtf"
+    
+    return format
+
+
+def getUrlLib():
+    # Get the basename of the original path
+    gtf_source_base_name = os.path.basename("${gtf_source}")
+    gtf_source_sorted = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
+    print(gtf_source_sorted)
+    gtf_source_sorted_index = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
+    print(gtf_source_sorted_index)
+    lib = {}
+    if check_url_existence(gtf_source_sorted):
+        lib["gtfURL"] = gtf_source_sorted
+    else:
+        lib["gtfURL"] = "${gtf_source}"
+    if check_url_existence(gtf_source_sorted_index):
+        lib["gtfIndexURL"] = gtf_source_sorted_index
+    lib["fastaURL"] = "${genome_source_url}"
+    lib["fastaIndexURL"] = "${genome_source_url}.fai"
+    
+    return lib
+
+
+
+
+def Generating_Json_files(groupfile, publishWebDir):
+    urlLib = getUrlLib()
+    
+    data = {}
+    data["reference"] = {}
+    data["reference"]["id"] = "${genome_build}"
+    data["reference"]["name"] = "${genome_build}"
+    data["reference"]["fastaURL"] = urlLib["fastaURL"]
+    data["reference"]["indexURL"] = urlLib["fastaIndexURL"]
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    if cytobandurl is not None:
+        data["reference"]["cytobandURL"] = cytobandurl
+    if locusStr is not None:
+        data["locus"] = []
+        data["locus"].append(locusStr)
+    data["tracks"] = []
+    # prepare gtf Track
+    gtfTrack = {}
+    gtfTrack["name"] = "${genome_build}"
+    gtfTrack["gtf"] = "gtf"
+    gtfTrack["url"] = urlLib["gtfURL"]
+    if "gtfIndexURL" in urlLib:
+        gtfTrack["indexURL"] = urlLib["gtfIndexURL"]
+
+    # prepare cytobands Track
+    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_color_dict = dict()
+        for cond in condition:
+            r = lambda: random.randint(0, 255)
+            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
+
+    # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                if basename in data_parsed:
+                    newdata[file] = data_parsed[basename]
+                    newdata[file]["fullname"] = file
+
+        tracks = []
+        for j in newdata.keys():
+            parts = j.split(".")
+            format = getFileFormat(j, "igv_json")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": condition_color_dict[newdata[j]['group']],
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+    else:
+
+        # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                newdata[file] = basename
+                newdata[file] = file
+        tracks = []
+        for j in newdata.keys():
+            format = getFileFormat(j, "igv_json")
+            parts = j.split(".")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            r = lambda: random.randint(0, 255)
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": '#%02X%02X%02X' % (r(), r(), r()),
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+        
+def read_group_file(groupfile: Path) -> Dict[str, Dict[str, str]]:
+    if os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        groupfile = Path(groupfile)
+        with groupfile.open("r") as file:
+            reader = csv.DictReader(file, delimiter="\t")
+            return {row["sample_name"]: row for row in reader}
+    else:
+        return 0
+
+def generate_color_dict(groups: List[str]) -> Dict[str, str]:
+    return {
+        group: f"#{random.randint(0, 255):02X}{random.randint(0, 255):02X}{random.randint(0, 255):02X}"
+        for group in groups
+    }
+
+def create_igv_session(
+    data: Dict[str, Dict[str, str]], publish_web_dir: Path
+) -> str:
+    urlLib = getUrlLib()
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    locusStrAll = ""
+    indexUrlText = ""
+    cytobandURLText = ""
+    gtfIndexText = ""
+    
+    if "fastaIndexURL" in urlLib:
+        indexUrlText = f'index="{urlLib["fastaIndexURL"]}"'
+    if cytobandurl is not None:
+        cytobandURLText = f'cytoband="{cytobandurl}"'
+    if locusStr is not None:
+        locusStrAll = f'locus="{locusStr}"'
+    if "gtfIndexURL" in urlLib:
+        gtfIndexText = f'index="{urlLib["gtfIndexURL"]}"'
+        
+        
+    header = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'
+    session_start = f'<Session {indexUrlText} {cytobandURLText} genome="{urlLib["fastaURL"]}"  {locusStrAll} nextAutoscaleGroup="9" version="8">'
+    resource_start = '<Resources>'
+    resource_end = '</Resources>'
+    resources = []
+    tracks = []
+    panel_start = '<Panel height="622" name="DataPanel" width="1456">'
+    if "gtfURL" in urlLib and check_url_existence(urlLib["gtfURL"]):
+        resources.append(f'<Resource {gtfIndexText} path="{urlLib["gtfURL"]}" type="gtf" name="${genome_build}"/>')
+        track = f'<Track attributeKey="{urlLib["gtfURL"]}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{urlLib["gtfURL"]}" name="${genome_build}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false" type="LOG"/></Track>'
+        tracks.append(track)
+    if data!=0:
+        groups = set(sample_data["group"] for sample_data in data.values())
+        color_dict = generate_color_dict(list(groups))
+        for filepath in Path('./src').glob('*'):
+            print("suffix:")
+            print(filepath.suffix)
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                print("2")
+                if filepath.stem in data:
+                    track_info = data[filepath.stem]
+                    track_color = color_dict[track_info["group"]]
+                    track = f'<Track altColor="{track_color}" attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" color="{track_color}" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+                else:
+                    track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+    else:
+        for filepath in Path('./src').glob('*'):
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                tracks.append(track)
+                resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}" />'
+                resources.append(resource)
+
+    panel_end = "</Panel>"
+    hidden_attributes = '<HiddenAttributes><Attribute name="DATA FILE"/><Attribute name="DATA TYPE"/><Attribute name="NAME"/></HiddenAttributes>'
+    session_end = "</Session>"
+    if len(resources) == 1:
+        resources.insert(0, resources[0])
+    if len(tracks) == 1:
+        tracks.insert(0, '<Track></Track>')
+
+    xml_content = header + session_start + resource_start + "".join(resources) + resource_end + panel_start + "".join(tracks) + panel_end + hidden_attributes + session_end
+    write_xml_file(xml_content, Path("./access_IGV.xml"))
+
+
+def write_xml_file(xml_content: str, output_path: Path):
+    with output_path.open("w") as file:
+        file.write(xml_content)
+
+if __name__ == "__main__":
+    publish_web_dir = '{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_hisat2' + "/src"
+    find_and_move_folders_with_bw_files(".")
+    if "${genome_build_short}" != "":
+        Generate_HubFile("${group_file}")
+    # Generating_Json_files("${group_file}", publish_web_dir)
+    # XML File Generation
+    group_data = read_group_file("${group_file}")
+    create_igv_session(group_data, publish_web_dir)
+    
+"""
+}
+
+//* params.pdfbox_path =  ""  //* @input
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 32
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_HISAT2_Picard {
+
+input:
+ tuple val(name), file(bam)
+
+output:
+ path "*_metrics"  ,emit:g252_121_outputFileOut00_g252_82 
+ path "results/*.pdf"  ,emit:g252_121_outputFilePdf12_g252_82 
+
+container 'quay.io/viascientific/picard:1.0'
+
+when:
+(params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
+
+script:
+"""
+picard CollectMultipleMetrics OUTPUT=${name}_multiple.out VALIDATION_STRINGENCY=LENIENT INPUT=${bam}
+mkdir results && java -jar ${params.pdfbox_path} PDFMerger *.pdf results/${name}_multi_metrics.pdf
+"""
+}
+
+
+process BAM_Analysis_Module_HISAT2_Picard_Summary {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "picard_summary_hisat2/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rseqc_summary_hisat2/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /results\/.*.pdf$/) "picard_summary_pdf_hisat2/$filename"}
+input:
+ path picardOut
+ val mate
+ path picardPdf
+
+output:
+ path "*.tsv"  ,emit:g252_82_outputFileTSV00 
+ path "results/*.pdf"  ,emit:g252_82_outputFilePdf11 
+
+shell:
+'''
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use strict;
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage; 
+use Data::Dumper;
+
+runCommand("mkdir results && mv *.pdf results/. ");
+
+my $indir = $ENV{'PWD'};
+my $outd = $ENV{'PWD'};
+my @files = ();
+my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
+
+foreach my $outtype (@outtypes)
+{
+my $ext="_multiple.out";
+$ext.=".$outtype" if ($outtype ne "CollectRnaSeqMetrics");
+@files = <$indir/*$ext>;
+
+my @rowheaders=();
+my @libs=();
+my %metricvals=();
+my %histvals=();
+
+my $pdffile="";
+my $libname="";
+foreach my $d (@files){
+  my $libname=basename($d, $ext);
+  print $libname."\\n";
+  push(@libs, $libname); 
+  getMetricVals($d, $libname, \\%metricvals, \\%histvals, \\@rowheaders);
+}
+
+my $sizemetrics = keys %metricvals;
+write_results("$outd/$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if ($sizemetrics>0);
+my $sizehist = keys %histvals;
+write_results("$outd/$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if ($sizehist>0);
+
+}
+
+sub write_results
+{
+  my ($outfile, $libs, $vals, $rowheaders, $name )=@_;
+  open(OUT, ">$outfile");
+  print OUT "$name\\t".join("\\t", @{$libs})."\\n";
+  my $size=0;
+  $size=scalar(@{${$vals}{${$libs}[0]}}) if(exists ${$libs}[0] and exists ${$vals}{${$libs}[0]} );
+  
+  for (my $i=0; $i<$size;$i++)
+  { 
+    my $rowname=$i;
+    $rowname = ${$rowheaders}[$i] if ($name=~/metric/);
+    print OUT $rowname;
+    foreach my $lib (@{$libs})
+    {
+      print OUT "\\t".${${$vals}{$lib}}[$i];
+    } 
+    print OUT "\\n";
+  }
+  close(OUT);
+}
+
+sub getMetricVals{
+  my ($filename, $libname, $metricvals, $histvals,$rowheaders)=@_;
+  if (-e $filename){
+     my $nextisheader=0;
+     my $nextisvals=0;
+     my $nexthist=0;
+     open(IN, $filename);
+     while(my $line=<IN>)
+     {
+       chomp($line);
+       @{$rowheaders}=split(/\\t/, $line) if ($nextisheader && !scalar(@{$rowheaders})); 
+       if ($nextisvals) {
+         @{${$metricvals}{$libname}}=split(/\\t/, $line);
+         $nextisvals=0;
+       }
+       if($nexthist){
+          my @vals=split(/[\\s\\t]+/,$line); 
+          push(@{${$histvals}{$libname}}, $vals[1]) if (exists $vals[1]);
+       }
+       $nextisvals=1 if ($nextisheader); $nextisheader=0;
+       $nextisheader=1 if ($line=~/METRICS CLASS/);
+       $nexthist=1 if ($line=~/normalized_position/);
+     } 
+  }
+  
+}
+
+
+sub runCommand {
+	my ($com) = @_;
+	if ($com eq ""){
+		return "";
+    }
+    my $error = system(@_);
+	if   ($error) { die "Command failed: $error $com\\n"; }
+    else          { print "Command successful: $com\\n"; }
+}
+'''
+
+}
+
+igv_extention_factor = params.BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.igv_extention_factor
+igv_window_size = params.BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.igv_window_size
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 24
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tdf$/) "igvtools_hisat2/$filename"}
+input:
+ val mate
+ tuple val(name), file(bam)
+ path genomeSizes
+
+output:
+ path "*.tdf"  ,emit:g252_131_outputFileOut00 
+
+when:
+(params.run_IGV_TDF_Conversion && (params.run_IGV_TDF_Conversion == "yes")) || !params.run_IGV_TDF_Conversion
+
+script:
+pairedText = (params.nucleicAcidType == "dna" && mate == "pair") ? " --pairs " : ""
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = "samtools index ${nameAll}"
+    nameFinal = nameAll
+} else {
+    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+"""
+$runSamtools
+igvtools count -w ${igv_window_size} -e ${igv_extention_factor} ${pairedText} ${nameFinal} ${name}.tdf ${genomeSizes}
+"""
+}
+
+
+process HISAT2_Module_HISAT2_Summary {
+
+input:
+ tuple val(name), file(alignSum)
+
+output:
+ path "*.tsv"  ,emit:g249_2_outputFile00_g249_10 
+ val "hisat2_alignment_sum"  ,emit:g249_2_name11_g249_10 
+
+shell:
+'''
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use strict;
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage; 
+use Data::Dumper;
+
+my %tsv;
+my @headers = ();
+my $name = "!{name}";
+
+
+alteredAligned();
+
+my @keys = keys %tsv;
+my $summary = "$name"."_hisat_sum.tsv";
+my $header_string = join("\\t", @headers);
+`echo "$header_string" > $summary`;
+foreach my $key (@keys){
+	my $values = join("\\t", @{ $tsv{$key} });
+	`echo "$values" >> $summary`;
+}
+
+
+sub alteredAligned
+{
+	my @files = qw(!{alignSum});
+	my $multimappedSum;
+	my $alignedSum;
+	my $inputCountSum;
+	push(@headers, "Sample");
+    push(@headers, "Total Reads");
+	push(@headers, "Multimapped Reads Aligned (HISAT2)");
+	push(@headers, "Unique Reads Aligned (HISAT2)");
+	foreach my $file (@files){
+		my $multimapped;
+		my $aligned;
+		my $inputCount;
+		chomp($inputCount = `cat $file | grep 'reads; of these:' | awk '{sum+=\\$1} END {print sum}'`);
+		chomp($aligned = `cat $file | grep 'aligned.*exactly 1 time' | awk '{sum+=\\$1} END {print sum}'`);
+		chomp($multimapped = `cat $file | grep 'aligned.*>1 times' | awk '{sum+=\\$1} END {print sum}'`);
+		$multimappedSum += int($multimapped);
+        $alignedSum += int($aligned);
+        $inputCountSum += int($inputCount);
+	}
+	$tsv{$name} = [$name, $inputCountSum];
+	push(@{$tsv{$name}}, $multimappedSum);
+	push(@{$tsv{$name}}, $alignedSum);
+}
+'''
+
+}
+
+
+process HISAT2_Module_Merge_TSV_Files {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /${name}.tsv$/) "hisat2_summary/$filename"}
+input:
+ path tsv
+ val outputFileName
+
+output:
+ path "${name}.tsv"  ,emit:g249_10_outputFileTSV02_g_198 
+
+errorStrategy 'retry'
+maxRetries 3
+
+script:
+name = outputFileName[0]
+"""    
+awk 'FNR==1 && NR!=1 {  getline; } 1 {print} ' *.tsv > ${name}.tsv
+"""
+}
+
 //* params.rsem_ref_using_star_index =  ""  //* @input
 //* params.rsem_ref_using_bowtie2_index =  ""  //* @input
 //* params.rsem_ref_using_bowtie_index =  ""  //* @input
@@ -3009,7 +4076,7 @@ input:
  path rsemOut
 
 output:
- path "*.tsv"  ,emit:g250_21_outputFile00_g292_24 
+ path "*.tsv"  ,emit:g250_21_outputFile00_g292_42 
 
 shell:
 if (params.gtf){
@@ -3182,7 +4249,7 @@ input:
  tuple val(name), file(bam)
 
 output:
- tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g251_143_bam_bai00_g251_134 
+ tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g251_143_bam_bai00_g251_142 
 
 when:
 params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
@@ -3201,420 +4268,6 @@ if (nameAll.contains('_sorted.bam')) {
 $runSamtools
 mkdir -p bam
 mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
-"""
-}
-
-
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 30
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_rsem/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path genomeSizes
-
-output:
- path "*.bw" ,optional:true  ,emit:g251_142_outputFileBw00 
- path "publish/*.bw" ,optional:true  ,emit:g251_142_publishBw10_g251_145 
-
-container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
-
-when:
-params.run_BigWig_Conversion == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = ""
-    nameFinal = nameAll
-} else {
-    runSamtools = "mv $bam ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-deeptools_parameters = params.BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.deeptools_parameters
-visualize_bigwig_in_reports = params.BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
-
-"""
-$runSamtools
-bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
-
-if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
-	mkdir -p publish
-	mv ${name}.bw publish/.
-fi
-"""
-
-}
-
-
-process BAM_Analysis_Module_RSEM_Genome_Browser {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_rsem/$filename"}
-input:
- path bigwigs
- path group_file
-
-output:
- path "*"  ,emit:g251_145_bigWig_file00 
-
-container 'quay.io/viascientific/python-basics:2.0'
-
-
-script:
-try {
-    myVariable = group_file
-} catch (MissingPropertyException e) {
-    group_file = ""
-}
-
-genome_build_short= ""
-if (params.genome_build == "mousetest_mm10"){
-    genome_build_short= "mm10"
-} else if (params.genome_build == "human_hg19_refseq"){
-    genome_build_short = "hg19"
-} else if (params.genome_build == "human_hg38_gencode_v28"){
-    genome_build_short = "hg38"
-} else if (params.genome_build == "human_hg38_gencode_v34"){
-    genome_build_short = "hg38"
-} else if (params.genome_build == "mouse_mm10_refseq"){
-    genome_build_short = "mm10"
-} else if (params.genome_build == "mouse_mm10_gencode_m25"){
-    genome_build_short = "mm10"
-} else if (params.genome_build == "rat_rn6_refseq"){
-    genome_build_short = "rn6"
-} else if (params.genome_build == "rat_rn6_ensembl_v86"){
-    genome_build_short = "rn6"
-} else if (params.genome_build == "zebrafish_GRCz11_ensembl_v95"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "zebrafish_GRCz11_refseq"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "zebrafish_GRCz11_v4.3.2"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "c_elegans_ce11_ensembl_ws245"){
-    genome_build_short = "ce11"
-} else if (params.genome_build == "d_melanogaster_dm6_refseq"){
-    genome_build_short = "dm6"
-} else if (params.genome_build == "s_cerevisiae_sacCer3_refseq"){
-    genome_build_short = "sacCer3"
-} else if (params.genome_build == "s_pombe_ASM294v2_ensembl_v31"){
-    genome_build_short = "ASM294v2"
-} else if (params.genome_build == "s_pombe_ASM294v2_ensembl_v51"){
-    genome_build_short = "ASM294v2"
-} else if (params.genome_build == "e_coli_ASM584v2_refseq"){
-    genome_build_short = "ASM584v2"
-} else if (params.genome_build == "dog_canFam3_refseq"){
-    genome_build_short = "canFam3"
-} 
-
-"""
-
-#!/usr/bin/env python
-
-import glob,json,os,sys,csv,random,shutil,requests,subprocess
-
-def check_url_existence(url):
-    try:
-        response = requests.head(url, allow_redirects=True)
-        # Check if the status code is in the success range (200-399)
-        return 200 <= response.status_code < 400
-    except requests.ConnectionError:
-        return False
-
-def get_lib_val(str, lib):
-    for key, value in lib.items():
-        if key.lower() in str.lower():
-            return value
-    return None
-
-def find_and_move_folders_with_bw_files(start_dir):
-    bigwig_dir = "bigwigs"
-    if os.path.exists(bigwig_dir)!=True:
-        os.makedirs(bigwig_dir)
-    subprocess.getoutput("cp ${bigwigs} bigwigs/. ")
-
-def Generate_HubFile(groupfile):
-    # hub.txt
-    Hub = open("hub.txt", "w")
-    Hub.write("hub UCSCHub \\n")
-    Hub.write("shortLabel UCSCHub \\n")
-    Hub.write("longLabel UCSCHub \\n")
-    Hub.write("genomesFile genomes.txt \\n")
-    Hub.write("email support@viascientific.com \\n")
-    Hub.write("\\n")
-    Hub.close()
-
-    # genomes.txt
-    genomes = open("genomes.txt", "w")
-    genomes.write("genome ${genome_build_short} \\n")
-    genomes.write("trackDb bigwigs/trackDb.txt \\n")
-    genomes.write("\\n")
-    genomes.close()
-    #trackDb = open("bigwigs/trackDb.txt", "w")
-    path = r'bigwigs/*.bw'
-    files = glob.glob(path)
-    files.sort()
-    sample={}
-    for i in files:
-        temp=i.split('.')[0]
-        temp=temp.replace('bigwigs/','')
-        if temp in sample.keys():
-            sample[temp].append(i.replace('bigwigs/',''))
-        else:
-            sample[temp]=[]
-            sample[temp].append(i.replace('bigwigs/',''))
-    second_layer_indent=" "*2
-    third_layer_indent = " " * 14
-    if groupfile == "" or os.stat(groupfile).st_size == 0:
-        #No GroupFile
-        trackDb = open("bigwigs/trackDb.txt", "w")
-        for i in sample.keys():
-            trackDb.write('track %s\\n' %i)
-            trackDb.write('shortLabel %s\\n' %i)
-            trackDb.write('longLabel %s\\n' %i)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for j in sample[i]:
-                trackDb.write(second_layer_indent+'track %s\\n' % j)
-                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %i)
-                trackDb.write('\\n')
-        trackDb.close()
-    else:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_to_sample={}
-        for cond in condition:
-            if cond not in condition_to_sample.keys():
-                condition_to_sample[cond]=[]
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-            else:
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-        trackDb = open("bigwigs/trackDb.txt", "w")
-        for cond in condition:
-            trackDb.write('track %s\\n' %cond)
-            trackDb.write('shortLabel %s\\n' %cond)
-            trackDb.write('longLabel %s\\n' %cond)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for samp in condition_to_sample[cond]:
-                trackDb.write(second_layer_indent+'track %s\\n' % samp)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'view Signal \\n')
-                trackDb.write(second_layer_indent+'visibility full \\n')
-                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
-                trackDb.write(second_layer_indent+'autoScale on \\n')
-                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
-                trackDb.write(second_layer_indent+'configurable on \\n')
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
-                trackDb.write('\\n')
-                for file in sample[samp]:
-                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'type bigWig\\n')
-                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
-
-                    trackDb.write('\\n')
-
-        trackDb.close()
-
-
-def Generating_Json_files(groupfile):
-    publishWebDir = '{{DNEXT_WEB_REPORT_DIR}}/' + 'genome_browser_rsem' + "/bigwigs"
-    locusLib = {}
-    # MYC locations
-    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
-    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
-    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
-    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
-    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
-    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
-
-    cytobandLib = {}
-    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
-    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
-    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
-    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
-    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
-    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
-    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
-
-    # Get the basename of the original path
-    gtf_source_base_name = os.path.basename("${params.gtf_source}")
-    gtf_source_sorted = os.path.join(os.path.dirname("${params.gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
-    print(gtf_source_sorted)
-    gtf_source_sorted_index = os.path.join(os.path.dirname("${params.gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
-    print(gtf_source_sorted_index)
-
-
-    data = {}
-    data["reference"] = {}
-    data["reference"]["id"] = "${params.genome_build}"
-    data["reference"]["name"] = "${params.genome_build}"
-    data["reference"]["fastaURL"] = "${params.genome_source}"
-    data["reference"]["indexURL"] = "${params.genome_source}.fai"
-    cytobandurl = get_lib_val("${params.genome_build}", cytobandLib)
-    locusStr = get_lib_val("${params.genome_build}", locusLib)
-    if cytobandurl is not None:
-        data["reference"]["cytobandURL"] = cytobandurl
-    if locusStr is not None:
-        data["locus"] = []
-        data["locus"].append(locusStr)
-    data["tracks"] = []
-    # prepare gtf Track
-    gtfTrack = {}
-    gtfTrack["name"] = "${params.genome_build}"
-    gtfTrack["gtf"] = "gtf"
-    if check_url_existence(gtf_source_sorted):
-        gtfTrack["url"] = gtf_source_sorted
-    else:
-        gtfTrack["url"] = "${params.gtf_source}"
-    if check_url_existence(gtf_source_sorted_index):
-        gtfTrack["indexURL"] = gtf_source_sorted_index
-
-    # prepare cytobands Track
-    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_color_dict = dict()
-        for cond in condition:
-            r = lambda: random.randint(0, 255)
-            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
-
-    # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./bigwigs/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                if basename in data_parsed:
-                    newdata[file] = data_parsed[basename]
-                    newdata[file]["fullname"] = file
-
-        tracks = []
-        for j in newdata.keys():
-            parts = j.split(".")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": condition_color_dict[newdata[j]['group']],
-                "format": "bigwig",
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-    else:
-
-        # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./bigwigs/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                newdata[file] = basename
-                newdata[file] = file
-        tracks = []
-        for j in newdata.keys():
-            parts = j.split(".")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            r = lambda: random.randint(0, 255)
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": '#%02X%02X%02X' % (r(), r(), r()),
-                "format": "bigwig",
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-
-if __name__ == "__main__":
-    find_and_move_folders_with_bw_files(".")
-    Generate_HubFile(groupfile="${group_file}")
-    Generating_Json_files(groupfile="${group_file}")
-
 """
 }
 
@@ -3691,6 +4344,581 @@ if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
 
 """
 
+}
+
+
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 30
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_rsem/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path genomeSizes
+
+output:
+ path "*.bw" ,optional:true  ,emit:g251_142_outputFileBw00 
+ path "publish/*.bw" ,optional:true  ,emit:g251_142_publishBw10_g251_145 
+
+container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
+
+when:
+params.run_BigWig_Conversion == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = ""
+    nameFinal = nameAll
+} else {
+    runSamtools = "mv $bam ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+deeptools_parameters = params.BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.deeptools_parameters
+visualize_bigwig_in_reports = params.BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
+
+"""
+$runSamtools
+bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
+
+if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
+	mkdir -p publish
+	mv ${name}.bw publish/.
+fi
+"""
+
+}
+
+
+process BAM_Analysis_Module_RSEM_Genome_Browser {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_rsem/$filename"}
+input:
+ path bigwigs
+ path "group.txt"
+
+output:
+ path "*"  ,emit:g251_145_bigWig_file00 
+
+container 'quay.io/viascientific/python-basics:3.0'
+
+when:
+(bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
+
+script:
+genome_build = ""
+group_file = "group.txt"
+try { bam_files = bams } catch (MissingPropertyException e) { bam_files = [] }
+try { bed_files = beds } catch (MissingPropertyException e) { bed_files = [] }
+try { bigwig_files = bigwigs } catch (MissingPropertyException e) { bigwig_files = [] }
+try { genome_build = params.genome_build ? params.genome_build : "genome" } catch (MissingPropertyException e) { genome_build = "genome" }
+try { gtf_source = params.gtf_source ? params.gtf_source : gtf_source } catch (MissingPropertyException e) { gtf_source = "" }
+
+if (params.genome_source){
+	genome_source_url = params.genome_source
+	genome_source_file = ""
+} else if (genome_src) {
+	genome_source_url ='{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_rsem' + "/src/genome.fa"
+	genome_source_file = genome_src
+}
+
+
+sourceFiles=[]
+sourceFiles = bam_files + bed_files + bigwig_files
+sourceFiles = sourceFiles.findAll { !it.startsWith("NO_FILE") }
+sourceFiles = sourceFiles.join(" ")
+
+genome_build_map = [
+    "mm10": "mm10",
+    "hg19": "hg19",
+    "hg38": "hg38",
+    "rn6": "rn6",
+    "GRCz11": "GRCz11",
+    "ce11": "ce11",
+    "dm6": "dm6",
+    "sacCer3": "sacCer3",
+    "ASM294v2": "ASM294v2",
+    "ASM584v2": "ASM584v2",
+    "canFam3": "canFam3"
+]
+
+genome_build_short = ""
+genome_build_map.each { key, value ->
+    if (genome_build.contains(key)) {
+        genome_build_short = value
+    }
+}
+
+"""
+#!/usr/bin/env python3
+
+import glob,json,os,sys,csv,random,shutil,requests,subprocess
+from pathlib import Path
+from typing import Dict, List
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
+
+def is_valid_url_string(url):
+    try:
+        result = urlparse(url)
+        # A URL is considered valid if it has a scheme and netloc
+        return all([result.scheme, result.netloc])
+    except ValueError:
+        return False
+
+def check_url_existence(url):
+    if not is_valid_url_string(url):
+        print(f"Invalid URL: {url}")
+        return False
+    try:
+        response = requests.head(url, allow_redirects=True)
+        # Check if the status code is in the success range (200-399)
+        return 200 <= response.status_code < 400
+    except requests.RequestException as e:
+        print(f"Request failed: {e}")
+        return False
+
+def get_lib_val(str, libname):
+    locusLib = {}
+    # MYC locations
+    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
+    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
+    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
+    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
+    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
+    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
+
+    cytobandLib = {}
+    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
+    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
+    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
+    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
+    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
+    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
+    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
+    
+    lib = {}
+    if libname == "cytoband":
+        lib = cytobandLib
+    elif libname == "locus":
+        lib = locusLib
+    
+    for key, value in lib.items():
+        if key.lower() in str.lower():
+            return value
+    return None
+
+def find_and_move_folders_with_bw_files(start_dir):
+    source_dir = "src"
+    if os.path.exists(source_dir)!=True:
+        os.makedirs(source_dir)
+    subprocess.getoutput(f"cp ${sourceFiles} {source_dir}/. ")
+    if os.path.exists("${genome_source_file}")==True:
+        subprocess.getoutput(f"cp ${genome_source_file} {source_dir}/genome.fa")
+        cmd = ["samtools", "faidx", f"{source_dir}/genome.fa"]
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        stdout, stderr = p.communicate()
+        print(stdout.decode())
+        print(stderr.decode())
+        if p.returncode != 0:
+            sys.exit(p.returncode)
+
+def Generate_HubFile(groupfile):
+    # hub.txt
+    Hub = open("hub.txt", "w")
+    Hub.write("hub UCSCHub \\n")
+    Hub.write("shortLabel UCSCHub \\n")
+    Hub.write("longLabel UCSCHub \\n")
+    Hub.write("genomesFile genomes.txt \\n")
+    Hub.write("email support@viascientific.com \\n")
+    Hub.write("\\n")
+    Hub.close()
+
+    # genomes.txt
+    genomes = open("genomes.txt", "w")
+    genomes.write("genome ${genome_build_short} \\n")
+    genomes.write("trackDb src/trackDb.txt \\n")
+    genomes.write("\\n")
+    genomes.close()
+    #trackDb = open("src/trackDb.txt", "w")
+    path = r'src/*.bw'
+    files = glob.glob(path)
+    files.sort()
+    sample={}
+    for i in files:
+        temp=i.split('.')[0]
+        temp=temp.replace('src/','')
+        if temp in sample.keys():
+            sample[temp].append(i.replace('src/',''))
+        else:
+            sample[temp]=[]
+            sample[temp].append(i.replace('src/',''))
+    second_layer_indent=" "*2
+    third_layer_indent = " " * 14
+    if not groupfile or not os.path.isfile(groupfile) or os.stat(groupfile).st_size == 0:
+        #No GroupFile
+        trackDb = open("src/trackDb.txt", "w")
+        for i in sample.keys():
+            trackDb.write('track %s\\n' %i)
+            trackDb.write('shortLabel %s\\n' %i)
+            trackDb.write('longLabel %s\\n' %i)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for j in sample[i]:
+                trackDb.write(second_layer_indent+'track %s\\n' % j)
+                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %i)
+                trackDb.write('\\n')
+        trackDb.close()
+    else:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_to_sample={}
+        for cond in condition:
+            if cond not in condition_to_sample.keys():
+                condition_to_sample[cond]=[]
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+            else:
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+        trackDb = open("src/trackDb.txt", "w")
+        for cond in condition:
+            trackDb.write('track %s\\n' %cond)
+            trackDb.write('shortLabel %s\\n' %cond)
+            trackDb.write('longLabel %s\\n' %cond)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for samp in condition_to_sample[cond]:
+                trackDb.write(second_layer_indent+'track %s\\n' % samp)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'view Signal \\n')
+                trackDb.write(second_layer_indent+'visibility full \\n')
+                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
+                trackDb.write(second_layer_indent+'autoScale on \\n')
+                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
+                trackDb.write(second_layer_indent+'configurable on \\n')
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
+                trackDb.write('\\n')
+                for file in sample[samp]:
+                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'type bigWig\\n')
+                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
+
+                    trackDb.write('\\n')
+
+        trackDb.close()
+
+
+
+def getFileFormat(file, type):
+    format = ""
+    parts = file.rsplit('.', 1)
+    if type == "igv_json":
+        if parts[-1] == "bw":
+            format =  "bigwig"
+        elif parts[-1] == "bam":
+            format = "bam"
+        elif parts[-1] == "bed":
+            format = "bed"
+        elif parts[-1] == "bedgraph":
+            format = "bedgraph"
+        elif parts[-1] == "gff":
+            format = "gff"
+        elif parts[-1] == "gtf":
+            format = "gtf"
+    
+    return format
+
+
+def getUrlLib():
+    # Get the basename of the original path
+    gtf_source_base_name = os.path.basename("${gtf_source}")
+    gtf_source_sorted = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
+    print(gtf_source_sorted)
+    gtf_source_sorted_index = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
+    print(gtf_source_sorted_index)
+    lib = {}
+    if check_url_existence(gtf_source_sorted):
+        lib["gtfURL"] = gtf_source_sorted
+    else:
+        lib["gtfURL"] = "${gtf_source}"
+    if check_url_existence(gtf_source_sorted_index):
+        lib["gtfIndexURL"] = gtf_source_sorted_index
+    lib["fastaURL"] = "${genome_source_url}"
+    lib["fastaIndexURL"] = "${genome_source_url}.fai"
+    
+    return lib
+
+
+
+
+def Generating_Json_files(groupfile, publishWebDir):
+    urlLib = getUrlLib()
+    
+    data = {}
+    data["reference"] = {}
+    data["reference"]["id"] = "${genome_build}"
+    data["reference"]["name"] = "${genome_build}"
+    data["reference"]["fastaURL"] = urlLib["fastaURL"]
+    data["reference"]["indexURL"] = urlLib["fastaIndexURL"]
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    if cytobandurl is not None:
+        data["reference"]["cytobandURL"] = cytobandurl
+    if locusStr is not None:
+        data["locus"] = []
+        data["locus"].append(locusStr)
+    data["tracks"] = []
+    # prepare gtf Track
+    gtfTrack = {}
+    gtfTrack["name"] = "${genome_build}"
+    gtfTrack["gtf"] = "gtf"
+    gtfTrack["url"] = urlLib["gtfURL"]
+    if "gtfIndexURL" in urlLib:
+        gtfTrack["indexURL"] = urlLib["gtfIndexURL"]
+
+    # prepare cytobands Track
+    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_color_dict = dict()
+        for cond in condition:
+            r = lambda: random.randint(0, 255)
+            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
+
+    # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                if basename in data_parsed:
+                    newdata[file] = data_parsed[basename]
+                    newdata[file]["fullname"] = file
+
+        tracks = []
+        for j in newdata.keys():
+            parts = j.split(".")
+            format = getFileFormat(j, "igv_json")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": condition_color_dict[newdata[j]['group']],
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+    else:
+
+        # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                newdata[file] = basename
+                newdata[file] = file
+        tracks = []
+        for j in newdata.keys():
+            format = getFileFormat(j, "igv_json")
+            parts = j.split(".")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            r = lambda: random.randint(0, 255)
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": '#%02X%02X%02X' % (r(), r(), r()),
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+        
+def read_group_file(groupfile: Path) -> Dict[str, Dict[str, str]]:
+    if os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        groupfile = Path(groupfile)
+        with groupfile.open("r") as file:
+            reader = csv.DictReader(file, delimiter="\t")
+            return {row["sample_name"]: row for row in reader}
+    else:
+        return 0
+
+def generate_color_dict(groups: List[str]) -> Dict[str, str]:
+    return {
+        group: f"#{random.randint(0, 255):02X}{random.randint(0, 255):02X}{random.randint(0, 255):02X}"
+        for group in groups
+    }
+
+def create_igv_session(
+    data: Dict[str, Dict[str, str]], publish_web_dir: Path
+) -> str:
+    urlLib = getUrlLib()
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    locusStrAll = ""
+    indexUrlText = ""
+    cytobandURLText = ""
+    gtfIndexText = ""
+    
+    if "fastaIndexURL" in urlLib:
+        indexUrlText = f'index="{urlLib["fastaIndexURL"]}"'
+    if cytobandurl is not None:
+        cytobandURLText = f'cytoband="{cytobandurl}"'
+    if locusStr is not None:
+        locusStrAll = f'locus="{locusStr}"'
+    if "gtfIndexURL" in urlLib:
+        gtfIndexText = f'index="{urlLib["gtfIndexURL"]}"'
+        
+        
+    header = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'
+    session_start = f'<Session {indexUrlText} {cytobandURLText} genome="{urlLib["fastaURL"]}"  {locusStrAll} nextAutoscaleGroup="9" version="8">'
+    resource_start = '<Resources>'
+    resource_end = '</Resources>'
+    resources = []
+    tracks = []
+    panel_start = '<Panel height="622" name="DataPanel" width="1456">'
+    if "gtfURL" in urlLib and check_url_existence(urlLib["gtfURL"]):
+        resources.append(f'<Resource {gtfIndexText} path="{urlLib["gtfURL"]}" type="gtf" name="${genome_build}"/>')
+        track = f'<Track attributeKey="{urlLib["gtfURL"]}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{urlLib["gtfURL"]}" name="${genome_build}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false" type="LOG"/></Track>'
+        tracks.append(track)
+    if data!=0:
+        groups = set(sample_data["group"] for sample_data in data.values())
+        color_dict = generate_color_dict(list(groups))
+        for filepath in Path('./src').glob('*'):
+            print("suffix:")
+            print(filepath.suffix)
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                print("2")
+                if filepath.stem in data:
+                    track_info = data[filepath.stem]
+                    track_color = color_dict[track_info["group"]]
+                    track = f'<Track altColor="{track_color}" attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" color="{track_color}" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+                else:
+                    track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+    else:
+        for filepath in Path('./src').glob('*'):
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                tracks.append(track)
+                resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}" />'
+                resources.append(resource)
+
+    panel_end = "</Panel>"
+    hidden_attributes = '<HiddenAttributes><Attribute name="DATA FILE"/><Attribute name="DATA TYPE"/><Attribute name="NAME"/></HiddenAttributes>'
+    session_end = "</Session>"
+    if len(resources) == 1:
+        resources.insert(0, resources[0])
+    if len(tracks) == 1:
+        tracks.insert(0, '<Track></Track>')
+
+    xml_content = header + session_start + resource_start + "".join(resources) + resource_end + panel_start + "".join(tracks) + panel_end + hidden_attributes + session_end
+    write_xml_file(xml_content, Path("./access_IGV.xml"))
+
+
+def write_xml_file(xml_content: str, output_path: Path):
+    with output_path.open("w") as file:
+        file.write(xml_content)
+
+if __name__ == "__main__":
+    publish_web_dir = '{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_rsem' + "/src"
+    find_and_move_folders_with_bw_files(".")
+    if "${genome_build_short}" != "":
+        Generate_HubFile("${group_file}")
+    # Generating_Json_files("${group_file}", publish_web_dir)
+    # XML File Generation
+    group_data = read_group_file("${group_file}")
+    create_igv_session(group_data, publish_web_dir)
+    
+"""
 }
 
 //* params.pdfbox_path =  ""  //* @input
@@ -4133,7 +5361,7 @@ input:
  path gtf
 
 output:
- path "*.tsv"  ,emit:g248_39_outputFile00_g303_24 
+ path "*.tsv"  ,emit:g248_39_outputFile00_g303_42 
 
 shell:
 '''
@@ -4338,7 +5566,7 @@ input:
  tuple val(name), file(bam)
 
 output:
- tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g255_143_bam_bai00_g255_134 
+ tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g255_143_bam_bai00_g255_142 
 
 when:
 params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
@@ -4357,420 +5585,6 @@ if (nameAll.contains('_sorted.bam')) {
 $runSamtools
 mkdir -p bam
 mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
-"""
-}
-
-
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 30
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_Kallisto_UCSC_BAM2BigWig_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_kallisto/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path genomeSizes
-
-output:
- path "*.bw" ,optional:true  ,emit:g255_142_outputFileBw00 
- path "publish/*.bw" ,optional:true  ,emit:g255_142_publishBw10_g255_145 
-
-container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
-
-when:
-params.run_BigWig_Conversion == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = ""
-    nameFinal = nameAll
-} else {
-    runSamtools = "mv $bam ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-deeptools_parameters = params.BAM_Analysis_Module_Kallisto_UCSC_BAM2BigWig_converter.deeptools_parameters
-visualize_bigwig_in_reports = params.BAM_Analysis_Module_Kallisto_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
-
-"""
-$runSamtools
-bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
-
-if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
-	mkdir -p publish
-	mv ${name}.bw publish/.
-fi
-"""
-
-}
-
-
-process BAM_Analysis_Module_Kallisto_Genome_Browser {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_kallisto/$filename"}
-input:
- path bigwigs
- path group_file
-
-output:
- path "*"  ,emit:g255_145_bigWig_file00 
-
-container 'quay.io/viascientific/python-basics:2.0'
-
-
-script:
-try {
-    myVariable = group_file
-} catch (MissingPropertyException e) {
-    group_file = ""
-}
-
-genome_build_short= ""
-if (params.genome_build == "mousetest_mm10"){
-    genome_build_short= "mm10"
-} else if (params.genome_build == "human_hg19_refseq"){
-    genome_build_short = "hg19"
-} else if (params.genome_build == "human_hg38_gencode_v28"){
-    genome_build_short = "hg38"
-} else if (params.genome_build == "human_hg38_gencode_v34"){
-    genome_build_short = "hg38"
-} else if (params.genome_build == "mouse_mm10_refseq"){
-    genome_build_short = "mm10"
-} else if (params.genome_build == "mouse_mm10_gencode_m25"){
-    genome_build_short = "mm10"
-} else if (params.genome_build == "rat_rn6_refseq"){
-    genome_build_short = "rn6"
-} else if (params.genome_build == "rat_rn6_ensembl_v86"){
-    genome_build_short = "rn6"
-} else if (params.genome_build == "zebrafish_GRCz11_ensembl_v95"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "zebrafish_GRCz11_refseq"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "zebrafish_GRCz11_v4.3.2"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "c_elegans_ce11_ensembl_ws245"){
-    genome_build_short = "ce11"
-} else if (params.genome_build == "d_melanogaster_dm6_refseq"){
-    genome_build_short = "dm6"
-} else if (params.genome_build == "s_cerevisiae_sacCer3_refseq"){
-    genome_build_short = "sacCer3"
-} else if (params.genome_build == "s_pombe_ASM294v2_ensembl_v31"){
-    genome_build_short = "ASM294v2"
-} else if (params.genome_build == "s_pombe_ASM294v2_ensembl_v51"){
-    genome_build_short = "ASM294v2"
-} else if (params.genome_build == "e_coli_ASM584v2_refseq"){
-    genome_build_short = "ASM584v2"
-} else if (params.genome_build == "dog_canFam3_refseq"){
-    genome_build_short = "canFam3"
-} 
-
-"""
-
-#!/usr/bin/env python
-
-import glob,json,os,sys,csv,random,shutil,requests,subprocess
-
-def check_url_existence(url):
-    try:
-        response = requests.head(url, allow_redirects=True)
-        # Check if the status code is in the success range (200-399)
-        return 200 <= response.status_code < 400
-    except requests.ConnectionError:
-        return False
-
-def get_lib_val(str, lib):
-    for key, value in lib.items():
-        if key.lower() in str.lower():
-            return value
-    return None
-
-def find_and_move_folders_with_bw_files(start_dir):
-    bigwig_dir = "bigwigs"
-    if os.path.exists(bigwig_dir)!=True:
-        os.makedirs(bigwig_dir)
-    subprocess.getoutput("cp ${bigwigs} bigwigs/. ")
-
-def Generate_HubFile(groupfile):
-    # hub.txt
-    Hub = open("hub.txt", "w")
-    Hub.write("hub UCSCHub \\n")
-    Hub.write("shortLabel UCSCHub \\n")
-    Hub.write("longLabel UCSCHub \\n")
-    Hub.write("genomesFile genomes.txt \\n")
-    Hub.write("email support@viascientific.com \\n")
-    Hub.write("\\n")
-    Hub.close()
-
-    # genomes.txt
-    genomes = open("genomes.txt", "w")
-    genomes.write("genome ${genome_build_short} \\n")
-    genomes.write("trackDb bigwigs/trackDb.txt \\n")
-    genomes.write("\\n")
-    genomes.close()
-    #trackDb = open("bigwigs/trackDb.txt", "w")
-    path = r'bigwigs/*.bw'
-    files = glob.glob(path)
-    files.sort()
-    sample={}
-    for i in files:
-        temp=i.split('.')[0]
-        temp=temp.replace('bigwigs/','')
-        if temp in sample.keys():
-            sample[temp].append(i.replace('bigwigs/',''))
-        else:
-            sample[temp]=[]
-            sample[temp].append(i.replace('bigwigs/',''))
-    second_layer_indent=" "*2
-    third_layer_indent = " " * 14
-    if groupfile == "" or os.stat(groupfile).st_size == 0:
-        #No GroupFile
-        trackDb = open("bigwigs/trackDb.txt", "w")
-        for i in sample.keys():
-            trackDb.write('track %s\\n' %i)
-            trackDb.write('shortLabel %s\\n' %i)
-            trackDb.write('longLabel %s\\n' %i)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for j in sample[i]:
-                trackDb.write(second_layer_indent+'track %s\\n' % j)
-                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %i)
-                trackDb.write('\\n')
-        trackDb.close()
-    else:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_to_sample={}
-        for cond in condition:
-            if cond not in condition_to_sample.keys():
-                condition_to_sample[cond]=[]
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-            else:
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-        trackDb = open("bigwigs/trackDb.txt", "w")
-        for cond in condition:
-            trackDb.write('track %s\\n' %cond)
-            trackDb.write('shortLabel %s\\n' %cond)
-            trackDb.write('longLabel %s\\n' %cond)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for samp in condition_to_sample[cond]:
-                trackDb.write(second_layer_indent+'track %s\\n' % samp)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'view Signal \\n')
-                trackDb.write(second_layer_indent+'visibility full \\n')
-                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
-                trackDb.write(second_layer_indent+'autoScale on \\n')
-                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
-                trackDb.write(second_layer_indent+'configurable on \\n')
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
-                trackDb.write('\\n')
-                for file in sample[samp]:
-                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'type bigWig\\n')
-                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
-
-                    trackDb.write('\\n')
-
-        trackDb.close()
-
-
-def Generating_Json_files(groupfile):
-    publishWebDir = '{{DNEXT_WEB_REPORT_DIR}}/' + 'genome_browser_kallisto' + "/bigwigs"
-    locusLib = {}
-    # MYC locations
-    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
-    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
-    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
-    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
-    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
-    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
-
-    cytobandLib = {}
-    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
-    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
-    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
-    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
-    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
-    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
-    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
-
-    # Get the basename of the original path
-    gtf_source_base_name = os.path.basename("${params.gtf_source}")
-    gtf_source_sorted = os.path.join(os.path.dirname("${params.gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
-    print(gtf_source_sorted)
-    gtf_source_sorted_index = os.path.join(os.path.dirname("${params.gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
-    print(gtf_source_sorted_index)
-
-
-    data = {}
-    data["reference"] = {}
-    data["reference"]["id"] = "${params.genome_build}"
-    data["reference"]["name"] = "${params.genome_build}"
-    data["reference"]["fastaURL"] = "${params.genome_source}"
-    data["reference"]["indexURL"] = "${params.genome_source}.fai"
-    cytobandurl = get_lib_val("${params.genome_build}", cytobandLib)
-    locusStr = get_lib_val("${params.genome_build}", locusLib)
-    if cytobandurl is not None:
-        data["reference"]["cytobandURL"] = cytobandurl
-    if locusStr is not None:
-        data["locus"] = []
-        data["locus"].append(locusStr)
-    data["tracks"] = []
-    # prepare gtf Track
-    gtfTrack = {}
-    gtfTrack["name"] = "${params.genome_build}"
-    gtfTrack["gtf"] = "gtf"
-    if check_url_existence(gtf_source_sorted):
-        gtfTrack["url"] = gtf_source_sorted
-    else:
-        gtfTrack["url"] = "${params.gtf_source}"
-    if check_url_existence(gtf_source_sorted_index):
-        gtfTrack["indexURL"] = gtf_source_sorted_index
-
-    # prepare cytobands Track
-    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_color_dict = dict()
-        for cond in condition:
-            r = lambda: random.randint(0, 255)
-            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
-
-    # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./bigwigs/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                if basename in data_parsed:
-                    newdata[file] = data_parsed[basename]
-                    newdata[file]["fullname"] = file
-
-        tracks = []
-        for j in newdata.keys():
-            parts = j.split(".")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": condition_color_dict[newdata[j]['group']],
-                "format": "bigwig",
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-    else:
-
-        # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./bigwigs/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                newdata[file] = basename
-                newdata[file] = file
-        tracks = []
-        for j in newdata.keys():
-            parts = j.split(".")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            r = lambda: random.randint(0, 255)
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": '#%02X%02X%02X' % (r(), r(), r()),
-                "format": "bigwig",
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-
-if __name__ == "__main__":
-    find_and_move_folders_with_bw_files(".")
-    Generate_HubFile(groupfile="${group_file}")
-    Generating_Json_files(groupfile="${group_file}")
-
 """
 }
 
@@ -4847,6 +5661,581 @@ if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
 
 """
 
+}
+
+
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 30
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_Kallisto_UCSC_BAM2BigWig_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_kallisto/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path genomeSizes
+
+output:
+ path "*.bw" ,optional:true  ,emit:g255_142_outputFileBw00 
+ path "publish/*.bw" ,optional:true  ,emit:g255_142_publishBw10_g255_145 
+
+container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
+
+when:
+params.run_BigWig_Conversion == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = ""
+    nameFinal = nameAll
+} else {
+    runSamtools = "mv $bam ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+deeptools_parameters = params.BAM_Analysis_Module_Kallisto_UCSC_BAM2BigWig_converter.deeptools_parameters
+visualize_bigwig_in_reports = params.BAM_Analysis_Module_Kallisto_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
+
+"""
+$runSamtools
+bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
+
+if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
+	mkdir -p publish
+	mv ${name}.bw publish/.
+fi
+"""
+
+}
+
+
+process BAM_Analysis_Module_Kallisto_Genome_Browser {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_kallisto/$filename"}
+input:
+ path bigwigs
+ path "group.txt"
+
+output:
+ path "*"  ,emit:g255_145_bigWig_file00 
+
+container 'quay.io/viascientific/python-basics:3.0'
+
+when:
+(bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
+
+script:
+genome_build = ""
+group_file = "group.txt"
+try { bam_files = bams } catch (MissingPropertyException e) { bam_files = [] }
+try { bed_files = beds } catch (MissingPropertyException e) { bed_files = [] }
+try { bigwig_files = bigwigs } catch (MissingPropertyException e) { bigwig_files = [] }
+try { genome_build = params.genome_build ? params.genome_build : "genome" } catch (MissingPropertyException e) { genome_build = "genome" }
+try { gtf_source = params.gtf_source ? params.gtf_source : gtf_source } catch (MissingPropertyException e) { gtf_source = "" }
+
+if (params.genome_source){
+	genome_source_url = params.genome_source
+	genome_source_file = ""
+} else if (genome_src) {
+	genome_source_url ='{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_kallisto' + "/src/genome.fa"
+	genome_source_file = genome_src
+}
+
+
+sourceFiles=[]
+sourceFiles = bam_files + bed_files + bigwig_files
+sourceFiles = sourceFiles.findAll { !it.startsWith("NO_FILE") }
+sourceFiles = sourceFiles.join(" ")
+
+genome_build_map = [
+    "mm10": "mm10",
+    "hg19": "hg19",
+    "hg38": "hg38",
+    "rn6": "rn6",
+    "GRCz11": "GRCz11",
+    "ce11": "ce11",
+    "dm6": "dm6",
+    "sacCer3": "sacCer3",
+    "ASM294v2": "ASM294v2",
+    "ASM584v2": "ASM584v2",
+    "canFam3": "canFam3"
+]
+
+genome_build_short = ""
+genome_build_map.each { key, value ->
+    if (genome_build.contains(key)) {
+        genome_build_short = value
+    }
+}
+
+"""
+#!/usr/bin/env python3
+
+import glob,json,os,sys,csv,random,shutil,requests,subprocess
+from pathlib import Path
+from typing import Dict, List
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
+
+def is_valid_url_string(url):
+    try:
+        result = urlparse(url)
+        # A URL is considered valid if it has a scheme and netloc
+        return all([result.scheme, result.netloc])
+    except ValueError:
+        return False
+
+def check_url_existence(url):
+    if not is_valid_url_string(url):
+        print(f"Invalid URL: {url}")
+        return False
+    try:
+        response = requests.head(url, allow_redirects=True)
+        # Check if the status code is in the success range (200-399)
+        return 200 <= response.status_code < 400
+    except requests.RequestException as e:
+        print(f"Request failed: {e}")
+        return False
+
+def get_lib_val(str, libname):
+    locusLib = {}
+    # MYC locations
+    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
+    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
+    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
+    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
+    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
+    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
+
+    cytobandLib = {}
+    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
+    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
+    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
+    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
+    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
+    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
+    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
+    
+    lib = {}
+    if libname == "cytoband":
+        lib = cytobandLib
+    elif libname == "locus":
+        lib = locusLib
+    
+    for key, value in lib.items():
+        if key.lower() in str.lower():
+            return value
+    return None
+
+def find_and_move_folders_with_bw_files(start_dir):
+    source_dir = "src"
+    if os.path.exists(source_dir)!=True:
+        os.makedirs(source_dir)
+    subprocess.getoutput(f"cp ${sourceFiles} {source_dir}/. ")
+    if os.path.exists("${genome_source_file}")==True:
+        subprocess.getoutput(f"cp ${genome_source_file} {source_dir}/genome.fa")
+        cmd = ["samtools", "faidx", f"{source_dir}/genome.fa"]
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        stdout, stderr = p.communicate()
+        print(stdout.decode())
+        print(stderr.decode())
+        if p.returncode != 0:
+            sys.exit(p.returncode)
+
+def Generate_HubFile(groupfile):
+    # hub.txt
+    Hub = open("hub.txt", "w")
+    Hub.write("hub UCSCHub \\n")
+    Hub.write("shortLabel UCSCHub \\n")
+    Hub.write("longLabel UCSCHub \\n")
+    Hub.write("genomesFile genomes.txt \\n")
+    Hub.write("email support@viascientific.com \\n")
+    Hub.write("\\n")
+    Hub.close()
+
+    # genomes.txt
+    genomes = open("genomes.txt", "w")
+    genomes.write("genome ${genome_build_short} \\n")
+    genomes.write("trackDb src/trackDb.txt \\n")
+    genomes.write("\\n")
+    genomes.close()
+    #trackDb = open("src/trackDb.txt", "w")
+    path = r'src/*.bw'
+    files = glob.glob(path)
+    files.sort()
+    sample={}
+    for i in files:
+        temp=i.split('.')[0]
+        temp=temp.replace('src/','')
+        if temp in sample.keys():
+            sample[temp].append(i.replace('src/',''))
+        else:
+            sample[temp]=[]
+            sample[temp].append(i.replace('src/',''))
+    second_layer_indent=" "*2
+    third_layer_indent = " " * 14
+    if not groupfile or not os.path.isfile(groupfile) or os.stat(groupfile).st_size == 0:
+        #No GroupFile
+        trackDb = open("src/trackDb.txt", "w")
+        for i in sample.keys():
+            trackDb.write('track %s\\n' %i)
+            trackDb.write('shortLabel %s\\n' %i)
+            trackDb.write('longLabel %s\\n' %i)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for j in sample[i]:
+                trackDb.write(second_layer_indent+'track %s\\n' % j)
+                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %i)
+                trackDb.write('\\n')
+        trackDb.close()
+    else:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_to_sample={}
+        for cond in condition:
+            if cond not in condition_to_sample.keys():
+                condition_to_sample[cond]=[]
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+            else:
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+        trackDb = open("src/trackDb.txt", "w")
+        for cond in condition:
+            trackDb.write('track %s\\n' %cond)
+            trackDb.write('shortLabel %s\\n' %cond)
+            trackDb.write('longLabel %s\\n' %cond)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for samp in condition_to_sample[cond]:
+                trackDb.write(second_layer_indent+'track %s\\n' % samp)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'view Signal \\n')
+                trackDb.write(second_layer_indent+'visibility full \\n')
+                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
+                trackDb.write(second_layer_indent+'autoScale on \\n')
+                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
+                trackDb.write(second_layer_indent+'configurable on \\n')
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
+                trackDb.write('\\n')
+                for file in sample[samp]:
+                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'type bigWig\\n')
+                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
+
+                    trackDb.write('\\n')
+
+        trackDb.close()
+
+
+
+def getFileFormat(file, type):
+    format = ""
+    parts = file.rsplit('.', 1)
+    if type == "igv_json":
+        if parts[-1] == "bw":
+            format =  "bigwig"
+        elif parts[-1] == "bam":
+            format = "bam"
+        elif parts[-1] == "bed":
+            format = "bed"
+        elif parts[-1] == "bedgraph":
+            format = "bedgraph"
+        elif parts[-1] == "gff":
+            format = "gff"
+        elif parts[-1] == "gtf":
+            format = "gtf"
+    
+    return format
+
+
+def getUrlLib():
+    # Get the basename of the original path
+    gtf_source_base_name = os.path.basename("${gtf_source}")
+    gtf_source_sorted = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
+    print(gtf_source_sorted)
+    gtf_source_sorted_index = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
+    print(gtf_source_sorted_index)
+    lib = {}
+    if check_url_existence(gtf_source_sorted):
+        lib["gtfURL"] = gtf_source_sorted
+    else:
+        lib["gtfURL"] = "${gtf_source}"
+    if check_url_existence(gtf_source_sorted_index):
+        lib["gtfIndexURL"] = gtf_source_sorted_index
+    lib["fastaURL"] = "${genome_source_url}"
+    lib["fastaIndexURL"] = "${genome_source_url}.fai"
+    
+    return lib
+
+
+
+
+def Generating_Json_files(groupfile, publishWebDir):
+    urlLib = getUrlLib()
+    
+    data = {}
+    data["reference"] = {}
+    data["reference"]["id"] = "${genome_build}"
+    data["reference"]["name"] = "${genome_build}"
+    data["reference"]["fastaURL"] = urlLib["fastaURL"]
+    data["reference"]["indexURL"] = urlLib["fastaIndexURL"]
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    if cytobandurl is not None:
+        data["reference"]["cytobandURL"] = cytobandurl
+    if locusStr is not None:
+        data["locus"] = []
+        data["locus"].append(locusStr)
+    data["tracks"] = []
+    # prepare gtf Track
+    gtfTrack = {}
+    gtfTrack["name"] = "${genome_build}"
+    gtfTrack["gtf"] = "gtf"
+    gtfTrack["url"] = urlLib["gtfURL"]
+    if "gtfIndexURL" in urlLib:
+        gtfTrack["indexURL"] = urlLib["gtfIndexURL"]
+
+    # prepare cytobands Track
+    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_color_dict = dict()
+        for cond in condition:
+            r = lambda: random.randint(0, 255)
+            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
+
+    # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                if basename in data_parsed:
+                    newdata[file] = data_parsed[basename]
+                    newdata[file]["fullname"] = file
+
+        tracks = []
+        for j in newdata.keys():
+            parts = j.split(".")
+            format = getFileFormat(j, "igv_json")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": condition_color_dict[newdata[j]['group']],
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+    else:
+
+        # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                newdata[file] = basename
+                newdata[file] = file
+        tracks = []
+        for j in newdata.keys():
+            format = getFileFormat(j, "igv_json")
+            parts = j.split(".")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            r = lambda: random.randint(0, 255)
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": '#%02X%02X%02X' % (r(), r(), r()),
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+        
+def read_group_file(groupfile: Path) -> Dict[str, Dict[str, str]]:
+    if os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        groupfile = Path(groupfile)
+        with groupfile.open("r") as file:
+            reader = csv.DictReader(file, delimiter="\t")
+            return {row["sample_name"]: row for row in reader}
+    else:
+        return 0
+
+def generate_color_dict(groups: List[str]) -> Dict[str, str]:
+    return {
+        group: f"#{random.randint(0, 255):02X}{random.randint(0, 255):02X}{random.randint(0, 255):02X}"
+        for group in groups
+    }
+
+def create_igv_session(
+    data: Dict[str, Dict[str, str]], publish_web_dir: Path
+) -> str:
+    urlLib = getUrlLib()
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    locusStrAll = ""
+    indexUrlText = ""
+    cytobandURLText = ""
+    gtfIndexText = ""
+    
+    if "fastaIndexURL" in urlLib:
+        indexUrlText = f'index="{urlLib["fastaIndexURL"]}"'
+    if cytobandurl is not None:
+        cytobandURLText = f'cytoband="{cytobandurl}"'
+    if locusStr is not None:
+        locusStrAll = f'locus="{locusStr}"'
+    if "gtfIndexURL" in urlLib:
+        gtfIndexText = f'index="{urlLib["gtfIndexURL"]}"'
+        
+        
+    header = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'
+    session_start = f'<Session {indexUrlText} {cytobandURLText} genome="{urlLib["fastaURL"]}"  {locusStrAll} nextAutoscaleGroup="9" version="8">'
+    resource_start = '<Resources>'
+    resource_end = '</Resources>'
+    resources = []
+    tracks = []
+    panel_start = '<Panel height="622" name="DataPanel" width="1456">'
+    if "gtfURL" in urlLib and check_url_existence(urlLib["gtfURL"]):
+        resources.append(f'<Resource {gtfIndexText} path="{urlLib["gtfURL"]}" type="gtf" name="${genome_build}"/>')
+        track = f'<Track attributeKey="{urlLib["gtfURL"]}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{urlLib["gtfURL"]}" name="${genome_build}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false" type="LOG"/></Track>'
+        tracks.append(track)
+    if data!=0:
+        groups = set(sample_data["group"] for sample_data in data.values())
+        color_dict = generate_color_dict(list(groups))
+        for filepath in Path('./src').glob('*'):
+            print("suffix:")
+            print(filepath.suffix)
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                print("2")
+                if filepath.stem in data:
+                    track_info = data[filepath.stem]
+                    track_color = color_dict[track_info["group"]]
+                    track = f'<Track altColor="{track_color}" attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" color="{track_color}" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+                else:
+                    track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+    else:
+        for filepath in Path('./src').glob('*'):
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                tracks.append(track)
+                resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}" />'
+                resources.append(resource)
+
+    panel_end = "</Panel>"
+    hidden_attributes = '<HiddenAttributes><Attribute name="DATA FILE"/><Attribute name="DATA TYPE"/><Attribute name="NAME"/></HiddenAttributes>'
+    session_end = "</Session>"
+    if len(resources) == 1:
+        resources.insert(0, resources[0])
+    if len(tracks) == 1:
+        tracks.insert(0, '<Track></Track>')
+
+    xml_content = header + session_start + resource_start + "".join(resources) + resource_end + panel_start + "".join(tracks) + panel_end + hidden_attributes + session_end
+    write_xml_file(xml_content, Path("./access_IGV.xml"))
+
+
+def write_xml_file(xml_content: str, output_path: Path):
+    with output_path.open("w") as file:
+        file.write(xml_content)
+
+if __name__ == "__main__":
+    publish_web_dir = '{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_kallisto' + "/src"
+    find_and_move_folders_with_bw_files(".")
+    if "${genome_build_short}" != "":
+        Generate_HubFile("${group_file}")
+    # Generating_Json_files("${group_file}", publish_web_dir)
+    # XML File Generation
+    group_data = read_group_file("${group_file}")
+    create_igv_session(group_data, publish_web_dir)
+    
+"""
 }
 
 //* params.pdfbox_path =  ""  //* @input
@@ -5041,887 +6430,6 @@ if (nameAll.contains('_sorted.bam')) {
 """
 $runSamtools
 igvtools count -w ${igv_window_size} -e ${igv_extention_factor} ${pairedText} ${nameFinal} ${name}.tdf ${genomeSizes}
-"""
-}
-
-//* params.hisat2_index =  ""  //* @input
-
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 4
-    $MEMORY = 32
-}
-//* platform
-//* platform
-//* autofill
-
-process HISAT2_Module_Map_HISAT2 {
-
-input:
- val mate
- tuple val(name), file(reads)
- path hisat2index
-
-output:
- tuple val(name), file("*.bam")  ,emit:g249_14_mapped_reads00_g249_13 
- tuple val(name), file("*.align_summary.txt")  ,emit:g249_14_outputFileTxt10_g249_2 
- tuple val(name), file("*.flagstat.txt")  ,emit:g249_14_outputFileOut22 
-
-when:
-(params.run_HISAT2 && (params.run_HISAT2 == "yes")) || !params.run_HISAT2
-
-script:
-HISAT2_parameters = params.HISAT2_Module_Map_HISAT2.HISAT2_parameters
-nameAll = reads.toString()
-nameArray = nameAll.split(' ')
-file2 = ""
-if (nameAll.contains('.gz')) {
-    file1 =  nameArray[0]
-    if (mate == "pair") {file2 =  nameArray[1] }
-} 
-
-"""
-basename=\$(basename ${hisat2index}/*.8.ht2 | cut -d. -f1)
-if [ "${mate}" == "pair" ]; then
-    hisat2 ${HISAT2_parameters} -x ${hisat2index}/\${basename} -1 ${file1} -2 ${file2} -S ${name}.sam &> ${name}.align_summary.txt
-else
-    hisat2 ${HISAT2_parameters} -x ${hisat2index}/\${basename} -U ${file1} -S ${name}.sam &> ${name}.align_summary.txt
-fi
-samtools view -bS ${name}.sam > ${name}.bam
-rm ${name}.sam
-samtools flagstat ${name}.bam > ${name}.flagstat.txt
-"""
-
-}
-
-
-//* autofill
-//* platform
-//* platform
-//* autofill
-
-process HISAT2_Module_Merge_Bam {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*_sorted.*bai$/) "hisat2/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*_sorted.*bam$/) "hisat2/$filename"}
-input:
- tuple val(oldname), file(bamfiles)
-
-output:
- tuple val(oldname), file("${oldname}.bam")  ,emit:g249_13_merged_bams00 
- tuple val(oldname), file("*_sorted*bai")  ,emit:g249_13_bam_index11 
- tuple val(oldname), file("*_sorted*bam")  ,emit:g249_13_sorted_bam20_g280_1 
-
-shell:
-'''
-num=$(echo "!{bamfiles.join(" ")}" | awk -F" " '{print NF-1}')
-if [ "${num}" -gt 0 ]; then
-    samtools merge !{oldname}.bam !{bamfiles.join(" ")} && samtools sort -o !{oldname}_sorted.bam !{oldname}.bam && samtools index !{oldname}_sorted.bam
-else
-    mv !{bamfiles.join(" ")} !{oldname}.bam 2>/dev/null || true
-    samtools sort  -o !{oldname}_sorted.bam !{oldname}.bam && samtools index !{oldname}_sorted.bam
-fi
-'''
-}
-
-
-process BAM_Analysis_Module_HISAT2_bam_sort_index {
-
-input:
- tuple val(name), file(bam)
-
-output:
- tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g252_143_bam_bai00_g252_134 
-
-when:
-params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = "samtools index ${nameAll}"
-    nameFinal = nameAll
-} else {
-    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-
-"""
-$runSamtools
-mkdir -p bam
-mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
-"""
-}
-
-
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 30
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_hisat2/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path genomeSizes
-
-output:
- path "*.bw" ,optional:true  ,emit:g252_142_outputFileBw00 
- path "publish/*.bw" ,optional:true  ,emit:g252_142_publishBw10_g252_145 
-
-container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
-
-when:
-params.run_BigWig_Conversion == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = ""
-    nameFinal = nameAll
-} else {
-    runSamtools = "mv $bam ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-deeptools_parameters = params.BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.deeptools_parameters
-visualize_bigwig_in_reports = params.BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
-
-"""
-$runSamtools
-bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
-
-if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
-	mkdir -p publish
-	mv ${name}.bw publish/.
-fi
-"""
-
-}
-
-
-process BAM_Analysis_Module_HISAT2_Genome_Browser {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_hisat2/$filename"}
-input:
- path bigwigs
- path group_file
-
-output:
- path "*"  ,emit:g252_145_bigWig_file00 
-
-container 'quay.io/viascientific/python-basics:2.0'
-
-
-script:
-try {
-    myVariable = group_file
-} catch (MissingPropertyException e) {
-    group_file = ""
-}
-
-genome_build_short= ""
-if (params.genome_build == "mousetest_mm10"){
-    genome_build_short= "mm10"
-} else if (params.genome_build == "human_hg19_refseq"){
-    genome_build_short = "hg19"
-} else if (params.genome_build == "human_hg38_gencode_v28"){
-    genome_build_short = "hg38"
-} else if (params.genome_build == "human_hg38_gencode_v34"){
-    genome_build_short = "hg38"
-} else if (params.genome_build == "mouse_mm10_refseq"){
-    genome_build_short = "mm10"
-} else if (params.genome_build == "mouse_mm10_gencode_m25"){
-    genome_build_short = "mm10"
-} else if (params.genome_build == "rat_rn6_refseq"){
-    genome_build_short = "rn6"
-} else if (params.genome_build == "rat_rn6_ensembl_v86"){
-    genome_build_short = "rn6"
-} else if (params.genome_build == "zebrafish_GRCz11_ensembl_v95"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "zebrafish_GRCz11_refseq"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "zebrafish_GRCz11_v4.3.2"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "c_elegans_ce11_ensembl_ws245"){
-    genome_build_short = "ce11"
-} else if (params.genome_build == "d_melanogaster_dm6_refseq"){
-    genome_build_short = "dm6"
-} else if (params.genome_build == "s_cerevisiae_sacCer3_refseq"){
-    genome_build_short = "sacCer3"
-} else if (params.genome_build == "s_pombe_ASM294v2_ensembl_v31"){
-    genome_build_short = "ASM294v2"
-} else if (params.genome_build == "s_pombe_ASM294v2_ensembl_v51"){
-    genome_build_short = "ASM294v2"
-} else if (params.genome_build == "e_coli_ASM584v2_refseq"){
-    genome_build_short = "ASM584v2"
-} else if (params.genome_build == "dog_canFam3_refseq"){
-    genome_build_short = "canFam3"
-} 
-
-"""
-
-#!/usr/bin/env python
-
-import glob,json,os,sys,csv,random,shutil,requests,subprocess
-
-def check_url_existence(url):
-    try:
-        response = requests.head(url, allow_redirects=True)
-        # Check if the status code is in the success range (200-399)
-        return 200 <= response.status_code < 400
-    except requests.ConnectionError:
-        return False
-
-def get_lib_val(str, lib):
-    for key, value in lib.items():
-        if key.lower() in str.lower():
-            return value
-    return None
-
-def find_and_move_folders_with_bw_files(start_dir):
-    bigwig_dir = "bigwigs"
-    if os.path.exists(bigwig_dir)!=True:
-        os.makedirs(bigwig_dir)
-    subprocess.getoutput("cp ${bigwigs} bigwigs/. ")
-
-def Generate_HubFile(groupfile):
-    # hub.txt
-    Hub = open("hub.txt", "w")
-    Hub.write("hub UCSCHub \\n")
-    Hub.write("shortLabel UCSCHub \\n")
-    Hub.write("longLabel UCSCHub \\n")
-    Hub.write("genomesFile genomes.txt \\n")
-    Hub.write("email support@viascientific.com \\n")
-    Hub.write("\\n")
-    Hub.close()
-
-    # genomes.txt
-    genomes = open("genomes.txt", "w")
-    genomes.write("genome ${genome_build_short} \\n")
-    genomes.write("trackDb bigwigs/trackDb.txt \\n")
-    genomes.write("\\n")
-    genomes.close()
-    #trackDb = open("bigwigs/trackDb.txt", "w")
-    path = r'bigwigs/*.bw'
-    files = glob.glob(path)
-    files.sort()
-    sample={}
-    for i in files:
-        temp=i.split('.')[0]
-        temp=temp.replace('bigwigs/','')
-        if temp in sample.keys():
-            sample[temp].append(i.replace('bigwigs/',''))
-        else:
-            sample[temp]=[]
-            sample[temp].append(i.replace('bigwigs/',''))
-    second_layer_indent=" "*2
-    third_layer_indent = " " * 14
-    if groupfile == "" or os.stat(groupfile).st_size == 0:
-        #No GroupFile
-        trackDb = open("bigwigs/trackDb.txt", "w")
-        for i in sample.keys():
-            trackDb.write('track %s\\n' %i)
-            trackDb.write('shortLabel %s\\n' %i)
-            trackDb.write('longLabel %s\\n' %i)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for j in sample[i]:
-                trackDb.write(second_layer_indent+'track %s\\n' % j)
-                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %i)
-                trackDb.write('\\n')
-        trackDb.close()
-    else:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_to_sample={}
-        for cond in condition:
-            if cond not in condition_to_sample.keys():
-                condition_to_sample[cond]=[]
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-            else:
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-        trackDb = open("bigwigs/trackDb.txt", "w")
-        for cond in condition:
-            trackDb.write('track %s\\n' %cond)
-            trackDb.write('shortLabel %s\\n' %cond)
-            trackDb.write('longLabel %s\\n' %cond)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for samp in condition_to_sample[cond]:
-                trackDb.write(second_layer_indent+'track %s\\n' % samp)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'view Signal \\n')
-                trackDb.write(second_layer_indent+'visibility full \\n')
-                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
-                trackDb.write(second_layer_indent+'autoScale on \\n')
-                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
-                trackDb.write(second_layer_indent+'configurable on \\n')
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
-                trackDb.write('\\n')
-                for file in sample[samp]:
-                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'type bigWig\\n')
-                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
-
-                    trackDb.write('\\n')
-
-        trackDb.close()
-
-
-def Generating_Json_files(groupfile):
-    publishWebDir = '{{DNEXT_WEB_REPORT_DIR}}/' + 'genome_browser_hisat2' + "/bigwigs"
-    locusLib = {}
-    # MYC locations
-    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
-    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
-    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
-    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
-    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
-    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
-
-    cytobandLib = {}
-    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
-    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
-    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
-    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
-    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
-    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
-    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
-
-    # Get the basename of the original path
-    gtf_source_base_name = os.path.basename("${params.gtf_source}")
-    gtf_source_sorted = os.path.join(os.path.dirname("${params.gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
-    print(gtf_source_sorted)
-    gtf_source_sorted_index = os.path.join(os.path.dirname("${params.gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
-    print(gtf_source_sorted_index)
-
-
-    data = {}
-    data["reference"] = {}
-    data["reference"]["id"] = "${params.genome_build}"
-    data["reference"]["name"] = "${params.genome_build}"
-    data["reference"]["fastaURL"] = "${params.genome_source}"
-    data["reference"]["indexURL"] = "${params.genome_source}.fai"
-    cytobandurl = get_lib_val("${params.genome_build}", cytobandLib)
-    locusStr = get_lib_val("${params.genome_build}", locusLib)
-    if cytobandurl is not None:
-        data["reference"]["cytobandURL"] = cytobandurl
-    if locusStr is not None:
-        data["locus"] = []
-        data["locus"].append(locusStr)
-    data["tracks"] = []
-    # prepare gtf Track
-    gtfTrack = {}
-    gtfTrack["name"] = "${params.genome_build}"
-    gtfTrack["gtf"] = "gtf"
-    if check_url_existence(gtf_source_sorted):
-        gtfTrack["url"] = gtf_source_sorted
-    else:
-        gtfTrack["url"] = "${params.gtf_source}"
-    if check_url_existence(gtf_source_sorted_index):
-        gtfTrack["indexURL"] = gtf_source_sorted_index
-
-    # prepare cytobands Track
-    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_color_dict = dict()
-        for cond in condition:
-            r = lambda: random.randint(0, 255)
-            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
-
-    # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./bigwigs/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                if basename in data_parsed:
-                    newdata[file] = data_parsed[basename]
-                    newdata[file]["fullname"] = file
-
-        tracks = []
-        for j in newdata.keys():
-            parts = j.split(".")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": condition_color_dict[newdata[j]['group']],
-                "format": "bigwig",
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-    else:
-
-        # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./bigwigs/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                newdata[file] = basename
-                newdata[file] = file
-        tracks = []
-        for j in newdata.keys():
-            parts = j.split(".")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            r = lambda: random.randint(0, 255)
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": '#%02X%02X%02X' % (r(), r(), r()),
-                "format": "bigwig",
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-
-if __name__ == "__main__":
-    find_and_move_folders_with_bw_files(".")
-    Generate_HubFile(groupfile="${group_file}")
-    Generating_Json_files(groupfile="${group_file}")
-
-"""
-}
-
-//* params.bed =  ""  //* @input
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 10
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_HISAT2_RSeQC {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "rseqc_hisat2/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path bed
- val mate
-
-output:
- path "*"  ,emit:g252_134_outputFileOut09_g_177 
-
-container 'quay.io/viascientific/rseqc:1.0'
-
-when:
-(params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
-
-script:
-run_bam_stat = params.BAM_Analysis_Module_HISAT2_RSeQC.run_bam_stat
-run_read_distribution = params.BAM_Analysis_Module_HISAT2_RSeQC.run_read_distribution
-run_inner_distance = params.BAM_Analysis_Module_HISAT2_RSeQC.run_inner_distance
-run_junction_annotation = params.BAM_Analysis_Module_HISAT2_RSeQC.run_junction_annotation
-run_junction_saturation = params.BAM_Analysis_Module_HISAT2_RSeQC.run_junction_saturation
-//run_geneBody_coverage and run_infer_experiment needs subsampling
-run_geneBody_coverage = params.BAM_Analysis_Module_HISAT2_RSeQC.run_geneBody_coverage
-run_infer_experiment = params.BAM_Analysis_Module_HISAT2_RSeQC.run_infer_experiment
-"""
-# junction_saturation is memory intensive process, so execute at first in case it hits the memory limit
-if [ "$run_junction_saturation" == "true" ]; then junction_saturation.py -i $bam  -r $bed -o ${name}; fi
-if [ "$run_bam_stat" == "true" ]; then bam_stat.py  -i ${bam} > ${name}.bam_stat.txt; fi
-if [ "$run_read_distribution" == "true" ]; then read_distribution.py  -i ${bam} -r ${bed}> ${name}.read_distribution.out; fi
-
-
-if [ "$run_infer_experiment" == "true" -o "$run_geneBody_coverage" == "true" ]; then
-	numAlignedReads=\$(samtools view -c -F 4 $bam)
-
-	if [ "\$numAlignedReads" -gt 1000000 ]; then
-    	echo "Read number is greater than 1000000. Subsampling..."
-    	finalRead=1000000
-    	fraction=\$(samtools idxstats  $bam | cut -f3 | awk -v ct=\$finalRead 'BEGIN {total=0} {total += \$1} END {print ct/total}')
-    	samtools view -b -s \${fraction} $bam > ${name}_sampled.bam
-    	samtools index ${name}_sampled.bam
-    	if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i ${name}_sampled.bam  -r $bed > ${name}; fi
-		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i ${name}_sampled.bam  -r $bed -o ${name}; fi
-	else
-		if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i $bam  -r $bed > ${name}; fi
-		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i $bam  -r $bed -o ${name}; fi
-	fi
-
-fi
-
-
-if [ "${mate}" == "pair" ]; then
-	if [ "$run_inner_distance" == "true" ]; then inner_distance.py -i $bam  -r $bed -o ${name}.inner_distance > stdout.txt; fi
-	if [ "$run_inner_distance" == "true" ]; then head -n 2 stdout.txt > ${name}.inner_distance_mean.txt; fi
-fi
-if [ "$run_junction_annotation" == "true" ]; then junction_annotation.py -i $bam  -r $bed -o ${name}.junction_annotation 2> ${name}.junction_annotation.log; fi
-if [ -e class.log ] ; then mv class.log ${name}_class.log; fi
-if [ -e log.txt ] ; then mv log.txt ${name}_log.txt; fi
-if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
-
-
-"""
-
-}
-
-//* params.pdfbox_path =  ""  //* @input
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 32
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_HISAT2_Picard {
-
-input:
- tuple val(name), file(bam)
-
-output:
- path "*_metrics"  ,emit:g252_121_outputFileOut00_g252_82 
- path "results/*.pdf"  ,emit:g252_121_outputFilePdf12_g252_82 
-
-container 'quay.io/viascientific/picard:1.0'
-
-when:
-(params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
-
-script:
-"""
-picard CollectMultipleMetrics OUTPUT=${name}_multiple.out VALIDATION_STRINGENCY=LENIENT INPUT=${bam}
-mkdir results && java -jar ${params.pdfbox_path} PDFMerger *.pdf results/${name}_multi_metrics.pdf
-"""
-}
-
-
-process BAM_Analysis_Module_HISAT2_Picard_Summary {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "picard_summary_hisat2/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rseqc_summary_hisat2/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /results\/.*.pdf$/) "picard_summary_pdf_hisat2/$filename"}
-input:
- path picardOut
- val mate
- path picardPdf
-
-output:
- path "*.tsv"  ,emit:g252_82_outputFileTSV00 
- path "results/*.pdf"  ,emit:g252_82_outputFilePdf11 
-
-shell:
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use strict;
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage; 
-use Data::Dumper;
-
-runCommand("mkdir results && mv *.pdf results/. ");
-
-my $indir = $ENV{'PWD'};
-my $outd = $ENV{'PWD'};
-my @files = ();
-my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
-
-foreach my $outtype (@outtypes)
-{
-my $ext="_multiple.out";
-$ext.=".$outtype" if ($outtype ne "CollectRnaSeqMetrics");
-@files = <$indir/*$ext>;
-
-my @rowheaders=();
-my @libs=();
-my %metricvals=();
-my %histvals=();
-
-my $pdffile="";
-my $libname="";
-foreach my $d (@files){
-  my $libname=basename($d, $ext);
-  print $libname."\\n";
-  push(@libs, $libname); 
-  getMetricVals($d, $libname, \\%metricvals, \\%histvals, \\@rowheaders);
-}
-
-my $sizemetrics = keys %metricvals;
-write_results("$outd/$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if ($sizemetrics>0);
-my $sizehist = keys %histvals;
-write_results("$outd/$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if ($sizehist>0);
-
-}
-
-sub write_results
-{
-  my ($outfile, $libs, $vals, $rowheaders, $name )=@_;
-  open(OUT, ">$outfile");
-  print OUT "$name\\t".join("\\t", @{$libs})."\\n";
-  my $size=0;
-  $size=scalar(@{${$vals}{${$libs}[0]}}) if(exists ${$libs}[0] and exists ${$vals}{${$libs}[0]} );
-  
-  for (my $i=0; $i<$size;$i++)
-  { 
-    my $rowname=$i;
-    $rowname = ${$rowheaders}[$i] if ($name=~/metric/);
-    print OUT $rowname;
-    foreach my $lib (@{$libs})
-    {
-      print OUT "\\t".${${$vals}{$lib}}[$i];
-    } 
-    print OUT "\\n";
-  }
-  close(OUT);
-}
-
-sub getMetricVals{
-  my ($filename, $libname, $metricvals, $histvals,$rowheaders)=@_;
-  if (-e $filename){
-     my $nextisheader=0;
-     my $nextisvals=0;
-     my $nexthist=0;
-     open(IN, $filename);
-     while(my $line=<IN>)
-     {
-       chomp($line);
-       @{$rowheaders}=split(/\\t/, $line) if ($nextisheader && !scalar(@{$rowheaders})); 
-       if ($nextisvals) {
-         @{${$metricvals}{$libname}}=split(/\\t/, $line);
-         $nextisvals=0;
-       }
-       if($nexthist){
-          my @vals=split(/[\\s\\t]+/,$line); 
-          push(@{${$histvals}{$libname}}, $vals[1]) if (exists $vals[1]);
-       }
-       $nextisvals=1 if ($nextisheader); $nextisheader=0;
-       $nextisheader=1 if ($line=~/METRICS CLASS/);
-       $nexthist=1 if ($line=~/normalized_position/);
-     } 
-  }
-  
-}
-
-
-sub runCommand {
-	my ($com) = @_;
-	if ($com eq ""){
-		return "";
-    }
-    my $error = system(@_);
-	if   ($error) { die "Command failed: $error $com\\n"; }
-    else          { print "Command successful: $com\\n"; }
-}
-'''
-
-}
-
-igv_extention_factor = params.BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.igv_extention_factor
-igv_window_size = params.BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.igv_window_size
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 24
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tdf$/) "igvtools_hisat2/$filename"}
-input:
- val mate
- tuple val(name), file(bam)
- path genomeSizes
-
-output:
- path "*.tdf"  ,emit:g252_131_outputFileOut00 
-
-when:
-(params.run_IGV_TDF_Conversion && (params.run_IGV_TDF_Conversion == "yes")) || !params.run_IGV_TDF_Conversion
-
-script:
-pairedText = (params.nucleicAcidType == "dna" && mate == "pair") ? " --pairs " : ""
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = "samtools index ${nameAll}"
-    nameFinal = nameAll
-} else {
-    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-"""
-$runSamtools
-igvtools count -w ${igv_window_size} -e ${igv_extention_factor} ${pairedText} ${nameFinal} ${name}.tdf ${genomeSizes}
-"""
-}
-
-
-process HISAT2_Module_HISAT2_Summary {
-
-input:
- tuple val(name), file(alignSum)
-
-output:
- path "*.tsv"  ,emit:g249_2_outputFile00_g249_10 
- val "hisat2_alignment_sum"  ,emit:g249_2_name11_g249_10 
-
-shell:
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use strict;
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage; 
-use Data::Dumper;
-
-my %tsv;
-my @headers = ();
-my $name = "!{name}";
-
-
-alteredAligned();
-
-my @keys = keys %tsv;
-my $summary = "$name"."_hisat_sum.tsv";
-my $header_string = join("\\t", @headers);
-`echo "$header_string" > $summary`;
-foreach my $key (@keys){
-	my $values = join("\\t", @{ $tsv{$key} });
-	`echo "$values" >> $summary`;
-}
-
-
-sub alteredAligned
-{
-	my @files = qw(!{alignSum});
-	my $multimappedSum;
-	my $alignedSum;
-	my $inputCountSum;
-	push(@headers, "Sample");
-    push(@headers, "Total Reads");
-	push(@headers, "Multimapped Reads Aligned (HISAT2)");
-	push(@headers, "Unique Reads Aligned (HISAT2)");
-	foreach my $file (@files){
-		my $multimapped;
-		my $aligned;
-		my $inputCount;
-		chomp($inputCount = `cat $file | grep 'reads; of these:' | awk '{sum+=\\$1} END {print sum}'`);
-		chomp($aligned = `cat $file | grep 'aligned.*exactly 1 time' | awk '{sum+=\\$1} END {print sum}'`);
-		chomp($multimapped = `cat $file | grep 'aligned.*>1 times' | awk '{sum+=\\$1} END {print sum}'`);
-		$multimappedSum += int($multimapped);
-        $alignedSum += int($aligned);
-        $inputCountSum += int($inputCount);
-	}
-	$tsv{$name} = [$name, $inputCountSum];
-	push(@{$tsv{$name}}, $multimappedSum);
-	push(@{$tsv{$name}}, $alignedSum);
-}
-'''
-
-}
-
-
-process HISAT2_Module_Merge_TSV_Files {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /${name}.tsv$/) "hisat2_summary/$filename"}
-input:
- path tsv
- val outputFileName
-
-output:
- path "${name}.tsv"  ,emit:g249_10_outputFileTSV02_g_198 
-
-errorStrategy 'retry'
-maxRetries 3
-
-script:
-name = outputFileName[0]
-"""    
-awk 'FNR==1 && NR!=1 {  getline; } 1 {print} ' *.tsv > ${name}.tsv
 """
 }
 
@@ -6166,6 +6674,7 @@ process STAR_Module_Map_STAR {
 
 publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /${name}Log.out$/) "star/$filename"}
 publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /${name}SJ.out.tab$/) "star/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /${name}Log.final.out$/) "star/$filename"}
 input:
  val mate
  tuple val(name), file(reads)
@@ -6173,12 +6682,12 @@ input:
 
 output:
  tuple val(name), file("${name}Log.final.out")  ,emit:g264_31_outputFileOut00_g264_18 
- path "${name}Log.out"  ,emit:g264_31_logOut12_g_177 
+ path "${name}Log.out"  ,emit:g264_31_logOut11 
  tuple val(name), file("${name}.bam")  ,emit:g264_31_mapped_reads20_g264_30 
  tuple val(name), file("${name}SJ.out.tab")  ,emit:g264_31_outputFileTab33 
  path "${name}Log.progress.out"  ,emit:g264_31_progressOut44 
  tuple val(name), file("${name}Aligned.toTranscriptome.out.bam") ,optional:true  ,emit:g264_31_transcriptome_bam50_g264_15 
- path "${name}Log.final.out"  ,emit:g264_31_logFinalOut66 
+ path "${name}Log.final.out"  ,emit:g264_31_logFinalOut62_g_177 
 
 container "quay.io/viascientific/rsem:1.0"
 
@@ -6354,7 +6863,7 @@ input:
  tuple val(name), file(bam)
 
 output:
- tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g253_143_bam_bai00_g253_134 
+ tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g253_143_bam_bai00_g253_142 
 
 when:
 params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
@@ -6373,420 +6882,6 @@ if (nameAll.contains('_sorted.bam')) {
 $runSamtools
 mkdir -p bam
 mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
-"""
-}
-
-
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 30
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_STAR_UCSC_BAM2BigWig_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_star/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path genomeSizes
-
-output:
- path "*.bw" ,optional:true  ,emit:g253_142_outputFileBw00 
- path "publish/*.bw" ,optional:true  ,emit:g253_142_publishBw10_g253_145 
-
-container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
-
-when:
-params.run_BigWig_Conversion == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = ""
-    nameFinal = nameAll
-} else {
-    runSamtools = "mv $bam ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-deeptools_parameters = params.BAM_Analysis_Module_STAR_UCSC_BAM2BigWig_converter.deeptools_parameters
-visualize_bigwig_in_reports = params.BAM_Analysis_Module_STAR_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
-
-"""
-$runSamtools
-bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
-
-if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
-	mkdir -p publish
-	mv ${name}.bw publish/.
-fi
-"""
-
-}
-
-
-process BAM_Analysis_Module_STAR_Genome_Browser {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_star/$filename"}
-input:
- path bigwigs
- path group_file
-
-output:
- path "*"  ,emit:g253_145_bigWig_file00 
-
-container 'quay.io/viascientific/python-basics:2.0'
-
-
-script:
-try {
-    myVariable = group_file
-} catch (MissingPropertyException e) {
-    group_file = ""
-}
-
-genome_build_short= ""
-if (params.genome_build == "mousetest_mm10"){
-    genome_build_short= "mm10"
-} else if (params.genome_build == "human_hg19_refseq"){
-    genome_build_short = "hg19"
-} else if (params.genome_build == "human_hg38_gencode_v28"){
-    genome_build_short = "hg38"
-} else if (params.genome_build == "human_hg38_gencode_v34"){
-    genome_build_short = "hg38"
-} else if (params.genome_build == "mouse_mm10_refseq"){
-    genome_build_short = "mm10"
-} else if (params.genome_build == "mouse_mm10_gencode_m25"){
-    genome_build_short = "mm10"
-} else if (params.genome_build == "rat_rn6_refseq"){
-    genome_build_short = "rn6"
-} else if (params.genome_build == "rat_rn6_ensembl_v86"){
-    genome_build_short = "rn6"
-} else if (params.genome_build == "zebrafish_GRCz11_ensembl_v95"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "zebrafish_GRCz11_refseq"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "zebrafish_GRCz11_v4.3.2"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "c_elegans_ce11_ensembl_ws245"){
-    genome_build_short = "ce11"
-} else if (params.genome_build == "d_melanogaster_dm6_refseq"){
-    genome_build_short = "dm6"
-} else if (params.genome_build == "s_cerevisiae_sacCer3_refseq"){
-    genome_build_short = "sacCer3"
-} else if (params.genome_build == "s_pombe_ASM294v2_ensembl_v31"){
-    genome_build_short = "ASM294v2"
-} else if (params.genome_build == "s_pombe_ASM294v2_ensembl_v51"){
-    genome_build_short = "ASM294v2"
-} else if (params.genome_build == "e_coli_ASM584v2_refseq"){
-    genome_build_short = "ASM584v2"
-} else if (params.genome_build == "dog_canFam3_refseq"){
-    genome_build_short = "canFam3"
-} 
-
-"""
-
-#!/usr/bin/env python
-
-import glob,json,os,sys,csv,random,shutil,requests,subprocess
-
-def check_url_existence(url):
-    try:
-        response = requests.head(url, allow_redirects=True)
-        # Check if the status code is in the success range (200-399)
-        return 200 <= response.status_code < 400
-    except requests.ConnectionError:
-        return False
-
-def get_lib_val(str, lib):
-    for key, value in lib.items():
-        if key.lower() in str.lower():
-            return value
-    return None
-
-def find_and_move_folders_with_bw_files(start_dir):
-    bigwig_dir = "bigwigs"
-    if os.path.exists(bigwig_dir)!=True:
-        os.makedirs(bigwig_dir)
-    subprocess.getoutput("cp ${bigwigs} bigwigs/. ")
-
-def Generate_HubFile(groupfile):
-    # hub.txt
-    Hub = open("hub.txt", "w")
-    Hub.write("hub UCSCHub \\n")
-    Hub.write("shortLabel UCSCHub \\n")
-    Hub.write("longLabel UCSCHub \\n")
-    Hub.write("genomesFile genomes.txt \\n")
-    Hub.write("email support@viascientific.com \\n")
-    Hub.write("\\n")
-    Hub.close()
-
-    # genomes.txt
-    genomes = open("genomes.txt", "w")
-    genomes.write("genome ${genome_build_short} \\n")
-    genomes.write("trackDb bigwigs/trackDb.txt \\n")
-    genomes.write("\\n")
-    genomes.close()
-    #trackDb = open("bigwigs/trackDb.txt", "w")
-    path = r'bigwigs/*.bw'
-    files = glob.glob(path)
-    files.sort()
-    sample={}
-    for i in files:
-        temp=i.split('.')[0]
-        temp=temp.replace('bigwigs/','')
-        if temp in sample.keys():
-            sample[temp].append(i.replace('bigwigs/',''))
-        else:
-            sample[temp]=[]
-            sample[temp].append(i.replace('bigwigs/',''))
-    second_layer_indent=" "*2
-    third_layer_indent = " " * 14
-    if groupfile == "" or os.stat(groupfile).st_size == 0:
-        #No GroupFile
-        trackDb = open("bigwigs/trackDb.txt", "w")
-        for i in sample.keys():
-            trackDb.write('track %s\\n' %i)
-            trackDb.write('shortLabel %s\\n' %i)
-            trackDb.write('longLabel %s\\n' %i)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for j in sample[i]:
-                trackDb.write(second_layer_indent+'track %s\\n' % j)
-                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %i)
-                trackDb.write('\\n')
-        trackDb.close()
-    else:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_to_sample={}
-        for cond in condition:
-            if cond not in condition_to_sample.keys():
-                condition_to_sample[cond]=[]
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-            else:
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-        trackDb = open("bigwigs/trackDb.txt", "w")
-        for cond in condition:
-            trackDb.write('track %s\\n' %cond)
-            trackDb.write('shortLabel %s\\n' %cond)
-            trackDb.write('longLabel %s\\n' %cond)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for samp in condition_to_sample[cond]:
-                trackDb.write(second_layer_indent+'track %s\\n' % samp)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'view Signal \\n')
-                trackDb.write(second_layer_indent+'visibility full \\n')
-                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
-                trackDb.write(second_layer_indent+'autoScale on \\n')
-                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
-                trackDb.write(second_layer_indent+'configurable on \\n')
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
-                trackDb.write('\\n')
-                for file in sample[samp]:
-                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'type bigWig\\n')
-                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
-
-                    trackDb.write('\\n')
-
-        trackDb.close()
-
-
-def Generating_Json_files(groupfile):
-    publishWebDir = '{{DNEXT_WEB_REPORT_DIR}}/' + 'genome_browser_star' + "/bigwigs"
-    locusLib = {}
-    # MYC locations
-    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
-    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
-    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
-    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
-    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
-    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
-
-    cytobandLib = {}
-    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
-    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
-    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
-    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
-    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
-    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
-    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
-
-    # Get the basename of the original path
-    gtf_source_base_name = os.path.basename("${params.gtf_source}")
-    gtf_source_sorted = os.path.join(os.path.dirname("${params.gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
-    print(gtf_source_sorted)
-    gtf_source_sorted_index = os.path.join(os.path.dirname("${params.gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
-    print(gtf_source_sorted_index)
-
-
-    data = {}
-    data["reference"] = {}
-    data["reference"]["id"] = "${params.genome_build}"
-    data["reference"]["name"] = "${params.genome_build}"
-    data["reference"]["fastaURL"] = "${params.genome_source}"
-    data["reference"]["indexURL"] = "${params.genome_source}.fai"
-    cytobandurl = get_lib_val("${params.genome_build}", cytobandLib)
-    locusStr = get_lib_val("${params.genome_build}", locusLib)
-    if cytobandurl is not None:
-        data["reference"]["cytobandURL"] = cytobandurl
-    if locusStr is not None:
-        data["locus"] = []
-        data["locus"].append(locusStr)
-    data["tracks"] = []
-    # prepare gtf Track
-    gtfTrack = {}
-    gtfTrack["name"] = "${params.genome_build}"
-    gtfTrack["gtf"] = "gtf"
-    if check_url_existence(gtf_source_sorted):
-        gtfTrack["url"] = gtf_source_sorted
-    else:
-        gtfTrack["url"] = "${params.gtf_source}"
-    if check_url_existence(gtf_source_sorted_index):
-        gtfTrack["indexURL"] = gtf_source_sorted_index
-
-    # prepare cytobands Track
-    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_color_dict = dict()
-        for cond in condition:
-            r = lambda: random.randint(0, 255)
-            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
-
-    # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./bigwigs/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                if basename in data_parsed:
-                    newdata[file] = data_parsed[basename]
-                    newdata[file]["fullname"] = file
-
-        tracks = []
-        for j in newdata.keys():
-            parts = j.split(".")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": condition_color_dict[newdata[j]['group']],
-                "format": "bigwig",
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-    else:
-
-        # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./bigwigs/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                newdata[file] = basename
-                newdata[file] = file
-        tracks = []
-        for j in newdata.keys():
-            parts = j.split(".")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            r = lambda: random.randint(0, 255)
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": '#%02X%02X%02X' % (r(), r(), r()),
-                "format": "bigwig",
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-
-if __name__ == "__main__":
-    find_and_move_folders_with_bw_files(".")
-    Generate_HubFile(groupfile="${group_file}")
-    Generating_Json_files(groupfile="${group_file}")
-
 """
 }
 
@@ -6863,6 +6958,581 @@ if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
 
 """
 
+}
+
+
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 30
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_STAR_UCSC_BAM2BigWig_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_star/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path genomeSizes
+
+output:
+ path "*.bw" ,optional:true  ,emit:g253_142_outputFileBw00 
+ path "publish/*.bw" ,optional:true  ,emit:g253_142_publishBw10_g253_145 
+
+container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
+
+when:
+params.run_BigWig_Conversion == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = ""
+    nameFinal = nameAll
+} else {
+    runSamtools = "mv $bam ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+deeptools_parameters = params.BAM_Analysis_Module_STAR_UCSC_BAM2BigWig_converter.deeptools_parameters
+visualize_bigwig_in_reports = params.BAM_Analysis_Module_STAR_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
+
+"""
+$runSamtools
+bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
+
+if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
+	mkdir -p publish
+	mv ${name}.bw publish/.
+fi
+"""
+
+}
+
+
+process BAM_Analysis_Module_STAR_Genome_Browser {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_star/$filename"}
+input:
+ path bigwigs
+ path "group.txt"
+
+output:
+ path "*"  ,emit:g253_145_bigWig_file00 
+
+container 'quay.io/viascientific/python-basics:3.0'
+
+when:
+(bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
+
+script:
+genome_build = ""
+group_file = "group.txt"
+try { bam_files = bams } catch (MissingPropertyException e) { bam_files = [] }
+try { bed_files = beds } catch (MissingPropertyException e) { bed_files = [] }
+try { bigwig_files = bigwigs } catch (MissingPropertyException e) { bigwig_files = [] }
+try { genome_build = params.genome_build ? params.genome_build : "genome" } catch (MissingPropertyException e) { genome_build = "genome" }
+try { gtf_source = params.gtf_source ? params.gtf_source : gtf_source } catch (MissingPropertyException e) { gtf_source = "" }
+
+if (params.genome_source){
+	genome_source_url = params.genome_source
+	genome_source_file = ""
+} else if (genome_src) {
+	genome_source_url ='{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_star' + "/src/genome.fa"
+	genome_source_file = genome_src
+}
+
+
+sourceFiles=[]
+sourceFiles = bam_files + bed_files + bigwig_files
+sourceFiles = sourceFiles.findAll { !it.startsWith("NO_FILE") }
+sourceFiles = sourceFiles.join(" ")
+
+genome_build_map = [
+    "mm10": "mm10",
+    "hg19": "hg19",
+    "hg38": "hg38",
+    "rn6": "rn6",
+    "GRCz11": "GRCz11",
+    "ce11": "ce11",
+    "dm6": "dm6",
+    "sacCer3": "sacCer3",
+    "ASM294v2": "ASM294v2",
+    "ASM584v2": "ASM584v2",
+    "canFam3": "canFam3"
+]
+
+genome_build_short = ""
+genome_build_map.each { key, value ->
+    if (genome_build.contains(key)) {
+        genome_build_short = value
+    }
+}
+
+"""
+#!/usr/bin/env python3
+
+import glob,json,os,sys,csv,random,shutil,requests,subprocess
+from pathlib import Path
+from typing import Dict, List
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
+
+def is_valid_url_string(url):
+    try:
+        result = urlparse(url)
+        # A URL is considered valid if it has a scheme and netloc
+        return all([result.scheme, result.netloc])
+    except ValueError:
+        return False
+
+def check_url_existence(url):
+    if not is_valid_url_string(url):
+        print(f"Invalid URL: {url}")
+        return False
+    try:
+        response = requests.head(url, allow_redirects=True)
+        # Check if the status code is in the success range (200-399)
+        return 200 <= response.status_code < 400
+    except requests.RequestException as e:
+        print(f"Request failed: {e}")
+        return False
+
+def get_lib_val(str, libname):
+    locusLib = {}
+    # MYC locations
+    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
+    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
+    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
+    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
+    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
+    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
+
+    cytobandLib = {}
+    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
+    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
+    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
+    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
+    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
+    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
+    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
+    
+    lib = {}
+    if libname == "cytoband":
+        lib = cytobandLib
+    elif libname == "locus":
+        lib = locusLib
+    
+    for key, value in lib.items():
+        if key.lower() in str.lower():
+            return value
+    return None
+
+def find_and_move_folders_with_bw_files(start_dir):
+    source_dir = "src"
+    if os.path.exists(source_dir)!=True:
+        os.makedirs(source_dir)
+    subprocess.getoutput(f"cp ${sourceFiles} {source_dir}/. ")
+    if os.path.exists("${genome_source_file}")==True:
+        subprocess.getoutput(f"cp ${genome_source_file} {source_dir}/genome.fa")
+        cmd = ["samtools", "faidx", f"{source_dir}/genome.fa"]
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        stdout, stderr = p.communicate()
+        print(stdout.decode())
+        print(stderr.decode())
+        if p.returncode != 0:
+            sys.exit(p.returncode)
+
+def Generate_HubFile(groupfile):
+    # hub.txt
+    Hub = open("hub.txt", "w")
+    Hub.write("hub UCSCHub \\n")
+    Hub.write("shortLabel UCSCHub \\n")
+    Hub.write("longLabel UCSCHub \\n")
+    Hub.write("genomesFile genomes.txt \\n")
+    Hub.write("email support@viascientific.com \\n")
+    Hub.write("\\n")
+    Hub.close()
+
+    # genomes.txt
+    genomes = open("genomes.txt", "w")
+    genomes.write("genome ${genome_build_short} \\n")
+    genomes.write("trackDb src/trackDb.txt \\n")
+    genomes.write("\\n")
+    genomes.close()
+    #trackDb = open("src/trackDb.txt", "w")
+    path = r'src/*.bw'
+    files = glob.glob(path)
+    files.sort()
+    sample={}
+    for i in files:
+        temp=i.split('.')[0]
+        temp=temp.replace('src/','')
+        if temp in sample.keys():
+            sample[temp].append(i.replace('src/',''))
+        else:
+            sample[temp]=[]
+            sample[temp].append(i.replace('src/',''))
+    second_layer_indent=" "*2
+    third_layer_indent = " " * 14
+    if not groupfile or not os.path.isfile(groupfile) or os.stat(groupfile).st_size == 0:
+        #No GroupFile
+        trackDb = open("src/trackDb.txt", "w")
+        for i in sample.keys():
+            trackDb.write('track %s\\n' %i)
+            trackDb.write('shortLabel %s\\n' %i)
+            trackDb.write('longLabel %s\\n' %i)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for j in sample[i]:
+                trackDb.write(second_layer_indent+'track %s\\n' % j)
+                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %i)
+                trackDb.write('\\n')
+        trackDb.close()
+    else:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_to_sample={}
+        for cond in condition:
+            if cond not in condition_to_sample.keys():
+                condition_to_sample[cond]=[]
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+            else:
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+        trackDb = open("src/trackDb.txt", "w")
+        for cond in condition:
+            trackDb.write('track %s\\n' %cond)
+            trackDb.write('shortLabel %s\\n' %cond)
+            trackDb.write('longLabel %s\\n' %cond)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for samp in condition_to_sample[cond]:
+                trackDb.write(second_layer_indent+'track %s\\n' % samp)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'view Signal \\n')
+                trackDb.write(second_layer_indent+'visibility full \\n')
+                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
+                trackDb.write(second_layer_indent+'autoScale on \\n')
+                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
+                trackDb.write(second_layer_indent+'configurable on \\n')
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
+                trackDb.write('\\n')
+                for file in sample[samp]:
+                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'type bigWig\\n')
+                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
+
+                    trackDb.write('\\n')
+
+        trackDb.close()
+
+
+
+def getFileFormat(file, type):
+    format = ""
+    parts = file.rsplit('.', 1)
+    if type == "igv_json":
+        if parts[-1] == "bw":
+            format =  "bigwig"
+        elif parts[-1] == "bam":
+            format = "bam"
+        elif parts[-1] == "bed":
+            format = "bed"
+        elif parts[-1] == "bedgraph":
+            format = "bedgraph"
+        elif parts[-1] == "gff":
+            format = "gff"
+        elif parts[-1] == "gtf":
+            format = "gtf"
+    
+    return format
+
+
+def getUrlLib():
+    # Get the basename of the original path
+    gtf_source_base_name = os.path.basename("${gtf_source}")
+    gtf_source_sorted = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
+    print(gtf_source_sorted)
+    gtf_source_sorted_index = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
+    print(gtf_source_sorted_index)
+    lib = {}
+    if check_url_existence(gtf_source_sorted):
+        lib["gtfURL"] = gtf_source_sorted
+    else:
+        lib["gtfURL"] = "${gtf_source}"
+    if check_url_existence(gtf_source_sorted_index):
+        lib["gtfIndexURL"] = gtf_source_sorted_index
+    lib["fastaURL"] = "${genome_source_url}"
+    lib["fastaIndexURL"] = "${genome_source_url}.fai"
+    
+    return lib
+
+
+
+
+def Generating_Json_files(groupfile, publishWebDir):
+    urlLib = getUrlLib()
+    
+    data = {}
+    data["reference"] = {}
+    data["reference"]["id"] = "${genome_build}"
+    data["reference"]["name"] = "${genome_build}"
+    data["reference"]["fastaURL"] = urlLib["fastaURL"]
+    data["reference"]["indexURL"] = urlLib["fastaIndexURL"]
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    if cytobandurl is not None:
+        data["reference"]["cytobandURL"] = cytobandurl
+    if locusStr is not None:
+        data["locus"] = []
+        data["locus"].append(locusStr)
+    data["tracks"] = []
+    # prepare gtf Track
+    gtfTrack = {}
+    gtfTrack["name"] = "${genome_build}"
+    gtfTrack["gtf"] = "gtf"
+    gtfTrack["url"] = urlLib["gtfURL"]
+    if "gtfIndexURL" in urlLib:
+        gtfTrack["indexURL"] = urlLib["gtfIndexURL"]
+
+    # prepare cytobands Track
+    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_color_dict = dict()
+        for cond in condition:
+            r = lambda: random.randint(0, 255)
+            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
+
+    # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                if basename in data_parsed:
+                    newdata[file] = data_parsed[basename]
+                    newdata[file]["fullname"] = file
+
+        tracks = []
+        for j in newdata.keys():
+            parts = j.split(".")
+            format = getFileFormat(j, "igv_json")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": condition_color_dict[newdata[j]['group']],
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+    else:
+
+        # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                newdata[file] = basename
+                newdata[file] = file
+        tracks = []
+        for j in newdata.keys():
+            format = getFileFormat(j, "igv_json")
+            parts = j.split(".")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            r = lambda: random.randint(0, 255)
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": '#%02X%02X%02X' % (r(), r(), r()),
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+        
+def read_group_file(groupfile: Path) -> Dict[str, Dict[str, str]]:
+    if os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        groupfile = Path(groupfile)
+        with groupfile.open("r") as file:
+            reader = csv.DictReader(file, delimiter="\t")
+            return {row["sample_name"]: row for row in reader}
+    else:
+        return 0
+
+def generate_color_dict(groups: List[str]) -> Dict[str, str]:
+    return {
+        group: f"#{random.randint(0, 255):02X}{random.randint(0, 255):02X}{random.randint(0, 255):02X}"
+        for group in groups
+    }
+
+def create_igv_session(
+    data: Dict[str, Dict[str, str]], publish_web_dir: Path
+) -> str:
+    urlLib = getUrlLib()
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    locusStrAll = ""
+    indexUrlText = ""
+    cytobandURLText = ""
+    gtfIndexText = ""
+    
+    if "fastaIndexURL" in urlLib:
+        indexUrlText = f'index="{urlLib["fastaIndexURL"]}"'
+    if cytobandurl is not None:
+        cytobandURLText = f'cytoband="{cytobandurl}"'
+    if locusStr is not None:
+        locusStrAll = f'locus="{locusStr}"'
+    if "gtfIndexURL" in urlLib:
+        gtfIndexText = f'index="{urlLib["gtfIndexURL"]}"'
+        
+        
+    header = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'
+    session_start = f'<Session {indexUrlText} {cytobandURLText} genome="{urlLib["fastaURL"]}"  {locusStrAll} nextAutoscaleGroup="9" version="8">'
+    resource_start = '<Resources>'
+    resource_end = '</Resources>'
+    resources = []
+    tracks = []
+    panel_start = '<Panel height="622" name="DataPanel" width="1456">'
+    if "gtfURL" in urlLib and check_url_existence(urlLib["gtfURL"]):
+        resources.append(f'<Resource {gtfIndexText} path="{urlLib["gtfURL"]}" type="gtf" name="${genome_build}"/>')
+        track = f'<Track attributeKey="{urlLib["gtfURL"]}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{urlLib["gtfURL"]}" name="${genome_build}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false" type="LOG"/></Track>'
+        tracks.append(track)
+    if data!=0:
+        groups = set(sample_data["group"] for sample_data in data.values())
+        color_dict = generate_color_dict(list(groups))
+        for filepath in Path('./src').glob('*'):
+            print("suffix:")
+            print(filepath.suffix)
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                print("2")
+                if filepath.stem in data:
+                    track_info = data[filepath.stem]
+                    track_color = color_dict[track_info["group"]]
+                    track = f'<Track altColor="{track_color}" attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" color="{track_color}" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+                else:
+                    track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+    else:
+        for filepath in Path('./src').glob('*'):
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                tracks.append(track)
+                resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}" />'
+                resources.append(resource)
+
+    panel_end = "</Panel>"
+    hidden_attributes = '<HiddenAttributes><Attribute name="DATA FILE"/><Attribute name="DATA TYPE"/><Attribute name="NAME"/></HiddenAttributes>'
+    session_end = "</Session>"
+    if len(resources) == 1:
+        resources.insert(0, resources[0])
+    if len(tracks) == 1:
+        tracks.insert(0, '<Track></Track>')
+
+    xml_content = header + session_start + resource_start + "".join(resources) + resource_end + panel_start + "".join(tracks) + panel_end + hidden_attributes + session_end
+    write_xml_file(xml_content, Path("./access_IGV.xml"))
+
+
+def write_xml_file(xml_content: str, output_path: Path):
+    with output_path.open("w") as file:
+        file.write(xml_content)
+
+if __name__ == "__main__":
+    publish_web_dir = '{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_star' + "/src"
+    find_and_move_folders_with_bw_files(".")
+    if "${genome_build_short}" != "":
+        Generate_HubFile("${group_file}")
+    # Generating_Json_files("${group_file}", publish_web_dir)
+    # XML File Generation
+    group_data = read_group_file("${group_file}")
+    create_igv_session(group_data, publish_web_dir)
+    
+"""
 }
 
 //* params.pdfbox_path =  ""  //* @input
@@ -7570,7 +8240,7 @@ input:
  path gtf
 
 output:
- path "*.tsv"  ,emit:g268_47_outputFile00_g304_24 
+ path "*.tsv"  ,emit:g268_47_outputFile00_g304_42 
 
 shell:
 '''
@@ -7902,7 +8572,7 @@ input:
  tuple val(name), file(bam)
 
 output:
- tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g274_143_bam_bai00_g274_134 
+ tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g274_143_bam_bai00_g274_142 
 
 when:
 params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
@@ -7922,57 +8592,6 @@ $runSamtools
 mkdir -p bam
 mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
 """
-}
-
-
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 30
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_salmon/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path genomeSizes
-
-output:
- path "*.bw" ,optional:true  ,emit:g274_142_outputFileBw00 
- path "publish/*.bw" ,optional:true  ,emit:g274_142_publishBw10_g274_145 
-
-container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
-
-when:
-params.run_BigWig_Conversion == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = ""
-    nameFinal = nameAll
-} else {
-    runSamtools = "mv $bam ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-deeptools_parameters = params.BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.deeptools_parameters
-visualize_bigwig_in_reports = params.BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
-
-"""
-$runSamtools
-bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
-
-if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
-	mkdir -p publish
-	mv ${name}.bw publish/.
-fi
-"""
-
 }
 
 //* params.bed =  ""  //* @input
@@ -8051,90 +8670,189 @@ if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
 }
 
 
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 30
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_salmon/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path genomeSizes
+
+output:
+ path "*.bw" ,optional:true  ,emit:g274_142_outputFileBw00 
+ path "publish/*.bw" ,optional:true  ,emit:g274_142_publishBw10_g274_145 
+
+container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
+
+when:
+params.run_BigWig_Conversion == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = ""
+    nameFinal = nameAll
+} else {
+    runSamtools = "mv $bam ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+deeptools_parameters = params.BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.deeptools_parameters
+visualize_bigwig_in_reports = params.BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
+
+"""
+$runSamtools
+bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
+
+if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
+	mkdir -p publish
+	mv ${name}.bw publish/.
+fi
+"""
+
+}
+
+
 process BAM_Analysis_Module_Salmon_Genome_Browser {
 
 publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_salmon/$filename"}
 input:
  path bigwigs
- path group_file
+ path "group.txt"
 
 output:
  path "*"  ,emit:g274_145_bigWig_file00 
 
-container 'quay.io/viascientific/python-basics:2.0'
+container 'quay.io/viascientific/python-basics:3.0'
 
+when:
+(bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
 
 script:
-try {
-    myVariable = group_file
-} catch (MissingPropertyException e) {
-    group_file = ""
+genome_build = ""
+group_file = "group.txt"
+try { bam_files = bams } catch (MissingPropertyException e) { bam_files = [] }
+try { bed_files = beds } catch (MissingPropertyException e) { bed_files = [] }
+try { bigwig_files = bigwigs } catch (MissingPropertyException e) { bigwig_files = [] }
+try { genome_build = params.genome_build ? params.genome_build : "genome" } catch (MissingPropertyException e) { genome_build = "genome" }
+try { gtf_source = params.gtf_source ? params.gtf_source : gtf_source } catch (MissingPropertyException e) { gtf_source = "" }
+
+if (params.genome_source){
+	genome_source_url = params.genome_source
+	genome_source_file = ""
+} else if (genome_src) {
+	genome_source_url ='{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_salmon' + "/src/genome.fa"
+	genome_source_file = genome_src
 }
 
-genome_build_short= ""
-if (params.genome_build == "mousetest_mm10"){
-    genome_build_short= "mm10"
-} else if (params.genome_build == "human_hg19_refseq"){
-    genome_build_short = "hg19"
-} else if (params.genome_build == "human_hg38_gencode_v28"){
-    genome_build_short = "hg38"
-} else if (params.genome_build == "human_hg38_gencode_v34"){
-    genome_build_short = "hg38"
-} else if (params.genome_build == "mouse_mm10_refseq"){
-    genome_build_short = "mm10"
-} else if (params.genome_build == "mouse_mm10_gencode_m25"){
-    genome_build_short = "mm10"
-} else if (params.genome_build == "rat_rn6_refseq"){
-    genome_build_short = "rn6"
-} else if (params.genome_build == "rat_rn6_ensembl_v86"){
-    genome_build_short = "rn6"
-} else if (params.genome_build == "zebrafish_GRCz11_ensembl_v95"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "zebrafish_GRCz11_refseq"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "zebrafish_GRCz11_v4.3.2"){
-    genome_build_short = "GRCz11"
-} else if (params.genome_build == "c_elegans_ce11_ensembl_ws245"){
-    genome_build_short = "ce11"
-} else if (params.genome_build == "d_melanogaster_dm6_refseq"){
-    genome_build_short = "dm6"
-} else if (params.genome_build == "s_cerevisiae_sacCer3_refseq"){
-    genome_build_short = "sacCer3"
-} else if (params.genome_build == "s_pombe_ASM294v2_ensembl_v31"){
-    genome_build_short = "ASM294v2"
-} else if (params.genome_build == "s_pombe_ASM294v2_ensembl_v51"){
-    genome_build_short = "ASM294v2"
-} else if (params.genome_build == "e_coli_ASM584v2_refseq"){
-    genome_build_short = "ASM584v2"
-} else if (params.genome_build == "dog_canFam3_refseq"){
-    genome_build_short = "canFam3"
-} 
+
+sourceFiles=[]
+sourceFiles = bam_files + bed_files + bigwig_files
+sourceFiles = sourceFiles.findAll { !it.startsWith("NO_FILE") }
+sourceFiles = sourceFiles.join(" ")
+
+genome_build_map = [
+    "mm10": "mm10",
+    "hg19": "hg19",
+    "hg38": "hg38",
+    "rn6": "rn6",
+    "GRCz11": "GRCz11",
+    "ce11": "ce11",
+    "dm6": "dm6",
+    "sacCer3": "sacCer3",
+    "ASM294v2": "ASM294v2",
+    "ASM584v2": "ASM584v2",
+    "canFam3": "canFam3"
+]
+
+genome_build_short = ""
+genome_build_map.each { key, value ->
+    if (genome_build.contains(key)) {
+        genome_build_short = value
+    }
+}
 
 """
-
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import glob,json,os,sys,csv,random,shutil,requests,subprocess
+from pathlib import Path
+from typing import Dict, List
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
+
+def is_valid_url_string(url):
+    try:
+        result = urlparse(url)
+        # A URL is considered valid if it has a scheme and netloc
+        return all([result.scheme, result.netloc])
+    except ValueError:
+        return False
 
 def check_url_existence(url):
+    if not is_valid_url_string(url):
+        print(f"Invalid URL: {url}")
+        return False
     try:
         response = requests.head(url, allow_redirects=True)
         # Check if the status code is in the success range (200-399)
         return 200 <= response.status_code < 400
-    except requests.ConnectionError:
+    except requests.RequestException as e:
+        print(f"Request failed: {e}")
         return False
 
-def get_lib_val(str, lib):
+def get_lib_val(str, libname):
+    locusLib = {}
+    # MYC locations
+    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
+    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
+    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
+    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
+    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
+    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
+
+    cytobandLib = {}
+    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
+    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
+    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
+    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
+    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
+    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
+    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
+    
+    lib = {}
+    if libname == "cytoband":
+        lib = cytobandLib
+    elif libname == "locus":
+        lib = locusLib
+    
     for key, value in lib.items():
         if key.lower() in str.lower():
             return value
     return None
 
 def find_and_move_folders_with_bw_files(start_dir):
-    bigwig_dir = "bigwigs"
-    if os.path.exists(bigwig_dir)!=True:
-        os.makedirs(bigwig_dir)
-    subprocess.getoutput("cp ${bigwigs} bigwigs/. ")
+    source_dir = "src"
+    if os.path.exists(source_dir)!=True:
+        os.makedirs(source_dir)
+    subprocess.getoutput(f"cp ${sourceFiles} {source_dir}/. ")
+    if os.path.exists("${genome_source_file}")==True:
+        subprocess.getoutput(f"cp ${genome_source_file} {source_dir}/genome.fa")
+        cmd = ["samtools", "faidx", f"{source_dir}/genome.fa"]
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        stdout, stderr = p.communicate()
+        print(stdout.decode())
+        print(stderr.decode())
+        if p.returncode != 0:
+            sys.exit(p.returncode)
 
 def Generate_HubFile(groupfile):
     # hub.txt
@@ -8150,27 +8868,27 @@ def Generate_HubFile(groupfile):
     # genomes.txt
     genomes = open("genomes.txt", "w")
     genomes.write("genome ${genome_build_short} \\n")
-    genomes.write("trackDb bigwigs/trackDb.txt \\n")
+    genomes.write("trackDb src/trackDb.txt \\n")
     genomes.write("\\n")
     genomes.close()
-    #trackDb = open("bigwigs/trackDb.txt", "w")
-    path = r'bigwigs/*.bw'
+    #trackDb = open("src/trackDb.txt", "w")
+    path = r'src/*.bw'
     files = glob.glob(path)
     files.sort()
     sample={}
     for i in files:
         temp=i.split('.')[0]
-        temp=temp.replace('bigwigs/','')
+        temp=temp.replace('src/','')
         if temp in sample.keys():
-            sample[temp].append(i.replace('bigwigs/',''))
+            sample[temp].append(i.replace('src/',''))
         else:
             sample[temp]=[]
-            sample[temp].append(i.replace('bigwigs/',''))
+            sample[temp].append(i.replace('src/',''))
     second_layer_indent=" "*2
     third_layer_indent = " " * 14
-    if groupfile == "" or os.stat(groupfile).st_size == 0:
+    if not groupfile or not os.path.isfile(groupfile) or os.stat(groupfile).st_size == 0:
         #No GroupFile
-        trackDb = open("bigwigs/trackDb.txt", "w")
+        trackDb = open("src/trackDb.txt", "w")
         for i in sample.keys():
             trackDb.write('track %s\\n' %i)
             trackDb.write('shortLabel %s\\n' %i)
@@ -8217,7 +8935,7 @@ def Generate_HubFile(groupfile):
                 for i in sample.keys():
                     if data_parsed[i]['group']==cond:
                         condition_to_sample[cond].append(i)
-        trackDb = open("bigwigs/trackDb.txt", "w")
+        trackDb = open("src/trackDb.txt", "w")
         for cond in condition:
             trackDb.write('track %s\\n' %cond)
             trackDb.write('shortLabel %s\\n' %cond)
@@ -8252,42 +8970,60 @@ def Generate_HubFile(groupfile):
         trackDb.close()
 
 
-def Generating_Json_files(groupfile):
-    publishWebDir = '{{DNEXT_WEB_REPORT_DIR}}/' + 'genome_browser_salmon' + "/bigwigs"
-    locusLib = {}
-    # MYC locations
-    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
-    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
-    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
-    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
-    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
-    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
 
-    cytobandLib = {}
-    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
-    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
-    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
-    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
-    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
-    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
-    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
+def getFileFormat(file, type):
+    format = ""
+    parts = file.rsplit('.', 1)
+    if type == "igv_json":
+        if parts[-1] == "bw":
+            format =  "bigwig"
+        elif parts[-1] == "bam":
+            format = "bam"
+        elif parts[-1] == "bed":
+            format = "bed"
+        elif parts[-1] == "bedgraph":
+            format = "bedgraph"
+        elif parts[-1] == "gff":
+            format = "gff"
+        elif parts[-1] == "gtf":
+            format = "gtf"
+    
+    return format
 
+
+def getUrlLib():
     # Get the basename of the original path
-    gtf_source_base_name = os.path.basename("${params.gtf_source}")
-    gtf_source_sorted = os.path.join(os.path.dirname("${params.gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
+    gtf_source_base_name = os.path.basename("${gtf_source}")
+    gtf_source_sorted = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
     print(gtf_source_sorted)
-    gtf_source_sorted_index = os.path.join(os.path.dirname("${params.gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
+    gtf_source_sorted_index = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
     print(gtf_source_sorted_index)
+    lib = {}
+    if check_url_existence(gtf_source_sorted):
+        lib["gtfURL"] = gtf_source_sorted
+    else:
+        lib["gtfURL"] = "${gtf_source}"
+    if check_url_existence(gtf_source_sorted_index):
+        lib["gtfIndexURL"] = gtf_source_sorted_index
+    lib["fastaURL"] = "${genome_source_url}"
+    lib["fastaIndexURL"] = "${genome_source_url}.fai"
+    
+    return lib
 
 
+
+
+def Generating_Json_files(groupfile, publishWebDir):
+    urlLib = getUrlLib()
+    
     data = {}
     data["reference"] = {}
-    data["reference"]["id"] = "${params.genome_build}"
-    data["reference"]["name"] = "${params.genome_build}"
-    data["reference"]["fastaURL"] = "${params.genome_source}"
-    data["reference"]["indexURL"] = "${params.genome_source}.fai"
-    cytobandurl = get_lib_val("${params.genome_build}", cytobandLib)
-    locusStr = get_lib_val("${params.genome_build}", locusLib)
+    data["reference"]["id"] = "${genome_build}"
+    data["reference"]["name"] = "${genome_build}"
+    data["reference"]["fastaURL"] = urlLib["fastaURL"]
+    data["reference"]["indexURL"] = urlLib["fastaIndexURL"]
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
     if cytobandurl is not None:
         data["reference"]["cytobandURL"] = cytobandurl
     if locusStr is not None:
@@ -8296,14 +9032,11 @@ def Generating_Json_files(groupfile):
     data["tracks"] = []
     # prepare gtf Track
     gtfTrack = {}
-    gtfTrack["name"] = "${params.genome_build}"
+    gtfTrack["name"] = "${genome_build}"
     gtfTrack["gtf"] = "gtf"
-    if check_url_existence(gtf_source_sorted):
-        gtfTrack["url"] = gtf_source_sorted
-    else:
-        gtfTrack["url"] = "${params.gtf_source}"
-    if check_url_existence(gtf_source_sorted_index):
-        gtfTrack["indexURL"] = gtf_source_sorted_index
+    gtfTrack["url"] = urlLib["gtfURL"]
+    if "gtfIndexURL" in urlLib:
+        gtfTrack["indexURL"] = urlLib["gtfIndexURL"]
 
     # prepare cytobands Track
     if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
@@ -8331,7 +9064,7 @@ def Generating_Json_files(groupfile):
 
     # get all the files in directories
         newdata = {}
-        for filepath in glob.iglob('./bigwigs/*.bw', recursive=True):
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
             if os.path.isfile(filepath):
                 file = os.path.basename(filepath)
                 basename = file.split('.')[0]
@@ -8342,12 +9075,13 @@ def Generating_Json_files(groupfile):
         tracks = []
         for j in newdata.keys():
             parts = j.split(".")
+            format = getFileFormat(j, "igv_json")
             sortName = parts[0]
             sortGroup = parts[-2] + "_" + parts[-1]
             tracktoadd = {
                 "url": publishWebDir + "/" + j,
                 "color": condition_color_dict[newdata[j]['group']],
-                "format": "bigwig",
+                "format": format,
                 "filename": j,
                 "sortName": sortName,
                 "sortGroup": sortGroup,
@@ -8370,7 +9104,7 @@ def Generating_Json_files(groupfile):
 
         # get all the files in directories
         newdata = {}
-        for filepath in glob.iglob('./bigwigs/*.bw', recursive=True):
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
             if os.path.isfile(filepath):
                 file = os.path.basename(filepath)
                 basename = file.split('.')[0]
@@ -8378,6 +9112,7 @@ def Generating_Json_files(groupfile):
                 newdata[file] = file
         tracks = []
         for j in newdata.keys():
+            format = getFileFormat(j, "igv_json")
             parts = j.split(".")
             sortName = parts[0]
             sortGroup = parts[-2] + "_" + parts[-1]
@@ -8385,7 +9120,7 @@ def Generating_Json_files(groupfile):
             tracktoadd = {
                 "url": publishWebDir + "/" + j,
                 "color": '#%02X%02X%02X' % (r(), r(), r()),
-                "format": "bigwig",
+                "format": format,
                 "filename": j,
                 "sortName": sortName,
                 "sortGroup": sortGroup,
@@ -8404,12 +9139,108 @@ def Generating_Json_files(groupfile):
         with open('./access_IGV.json', 'w') as f:
             json.dump(data, f, ensure_ascii=False, indent=4)
         f.close()
+        
+def read_group_file(groupfile: Path) -> Dict[str, Dict[str, str]]:
+    if os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        groupfile = Path(groupfile)
+        with groupfile.open("r") as file:
+            reader = csv.DictReader(file, delimiter="\t")
+            return {row["sample_name"]: row for row in reader}
+    else:
+        return 0
+
+def generate_color_dict(groups: List[str]) -> Dict[str, str]:
+    return {
+        group: f"#{random.randint(0, 255):02X}{random.randint(0, 255):02X}{random.randint(0, 255):02X}"
+        for group in groups
+    }
+
+def create_igv_session(
+    data: Dict[str, Dict[str, str]], publish_web_dir: Path
+) -> str:
+    urlLib = getUrlLib()
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    locusStrAll = ""
+    indexUrlText = ""
+    cytobandURLText = ""
+    gtfIndexText = ""
+    
+    if "fastaIndexURL" in urlLib:
+        indexUrlText = f'index="{urlLib["fastaIndexURL"]}"'
+    if cytobandurl is not None:
+        cytobandURLText = f'cytoband="{cytobandurl}"'
+    if locusStr is not None:
+        locusStrAll = f'locus="{locusStr}"'
+    if "gtfIndexURL" in urlLib:
+        gtfIndexText = f'index="{urlLib["gtfIndexURL"]}"'
+        
+        
+    header = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'
+    session_start = f'<Session {indexUrlText} {cytobandURLText} genome="{urlLib["fastaURL"]}"  {locusStrAll} nextAutoscaleGroup="9" version="8">'
+    resource_start = '<Resources>'
+    resource_end = '</Resources>'
+    resources = []
+    tracks = []
+    panel_start = '<Panel height="622" name="DataPanel" width="1456">'
+    if "gtfURL" in urlLib and check_url_existence(urlLib["gtfURL"]):
+        resources.append(f'<Resource {gtfIndexText} path="{urlLib["gtfURL"]}" type="gtf" name="${genome_build}"/>')
+        track = f'<Track attributeKey="{urlLib["gtfURL"]}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{urlLib["gtfURL"]}" name="${genome_build}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false" type="LOG"/></Track>'
+        tracks.append(track)
+    if data!=0:
+        groups = set(sample_data["group"] for sample_data in data.values())
+        color_dict = generate_color_dict(list(groups))
+        for filepath in Path('./src').glob('*'):
+            print("suffix:")
+            print(filepath.suffix)
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                print("2")
+                if filepath.stem in data:
+                    track_info = data[filepath.stem]
+                    track_color = color_dict[track_info["group"]]
+                    track = f'<Track altColor="{track_color}" attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" color="{track_color}" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+                else:
+                    track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+    else:
+        for filepath in Path('./src').glob('*'):
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                tracks.append(track)
+                resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}" />'
+                resources.append(resource)
+
+    panel_end = "</Panel>"
+    hidden_attributes = '<HiddenAttributes><Attribute name="DATA FILE"/><Attribute name="DATA TYPE"/><Attribute name="NAME"/></HiddenAttributes>'
+    session_end = "</Session>"
+    if len(resources) == 1:
+        resources.insert(0, resources[0])
+    if len(tracks) == 1:
+        tracks.insert(0, '<Track></Track>')
+
+    xml_content = header + session_start + resource_start + "".join(resources) + resource_end + panel_start + "".join(tracks) + panel_end + hidden_attributes + session_end
+    write_xml_file(xml_content, Path("./access_IGV.xml"))
+
+
+def write_xml_file(xml_content: str, output_path: Path):
+    with output_path.open("w") as file:
+        file.write(xml_content)
 
 if __name__ == "__main__":
+    publish_web_dir = '{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_salmon' + "/src"
     find_and_move_folders_with_bw_files(".")
-    Generate_HubFile(groupfile="${group_file}")
-    Generating_Json_files(groupfile="${group_file}")
-
+    if "${genome_build_short}" != "":
+        Generate_HubFile("${group_file}")
+    # Generating_Json_files("${group_file}", publish_web_dir)
+    # XML File Generation
+    group_data = read_group_file("${group_file}")
+    create_igv_session(group_data, publish_web_dir)
+    
 """
 }
 
@@ -8510,7 +9341,7 @@ input:
  path featureCountsOut
 
 output:
- path "*_featureCounts.tsv"  ,emit:g276_2_outputFile00_g305_24 
+ path "*_featureCounts.tsv"  ,emit:g276_2_outputFile00_g305_42 
  path "*_featureCounts.sum.tsv"  ,emit:g276_2_outFileTSV11 
 
 shell:
@@ -8875,7 +9706,7 @@ input:
  path gtf
 
 output:
- path "*.tsv"  ,emit:g276_15_outputFile00_g302_24 
+ path "*.tsv"  ,emit:g276_15_outputFile00_g302_42 
 
 shell:
 '''
@@ -9102,7 +9933,7 @@ input:
  path featureCountsOut
 
 output:
- path "*_featureCounts.tsv"  ,emit:g280_2_outputFile00_g306_24 
+ path "*_featureCounts.tsv"  ,emit:g280_2_outputFile00_g306_42 
  path "*_featureCounts.sum.tsv"  ,emit:g280_2_outFileTSV11 
 
 shell:
@@ -9240,7 +10071,6 @@ input:
  val mate
  path gtf
  path genome
- tuple val(name), file(bam)
 
 output:
  path "salmon_${name}"  ,emit:g280_9_outputDir00_g280_14 
@@ -9580,7 +10410,8 @@ output:
  val "_des"  ,emit:g292_24_postfix10_g292_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g292_24_outputFile21_g292_33 
 
-container 'quay.io/viascientific/de_module:4.0'
+container 'quay.io/viascientific/de_module:2.1.0'
+stageOutMode 'copy'
 
 when:
 run_DESeq2 == 'yes'
@@ -9733,7 +10564,7 @@ prepare_DESeq2.py \
 --convert-names ${convert_names} --count-file-names ${count_file_names} --converted-names ${converted_name} --org-db ${orgDB} --num-labeled ${num_labeled} \
 ${highlighted_genes_arg} --include-volcano-highlighted ${include_volcano_highlighted} --include-ma-highlighted ${include_ma_highlighted} \
 ${excluded_events_arg} \
---threads ${threads}
+--threads ${task.cpus}
 
 mkdir DE_reports
 mv *.Rmd DE_reports
@@ -9758,6 +10589,7 @@ process DE_module_RSEM_Prepare_GSEA_DESeq2 {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g292_33_outputFile01_g292_37 
@@ -10123,6 +10955,7 @@ process DE_module_RSEM_Prepare_GSEA_LimmaVoom {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g292_41_outputFile01_g292_39 
@@ -10306,7 +11139,8 @@ output:
  val "_des"  ,emit:g302_24_postfix10_g302_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g302_24_outputFile21_g302_33 
 
-container 'quay.io/viascientific/de_module:4.0'
+container 'quay.io/viascientific/de_module:2.1.0'
+stageOutMode 'copy'
 
 when:
 run_DESeq2 == 'yes'
@@ -10459,7 +11293,7 @@ prepare_DESeq2.py \
 --convert-names ${convert_names} --count-file-names ${count_file_names} --converted-names ${converted_name} --org-db ${orgDB} --num-labeled ${num_labeled} \
 ${highlighted_genes_arg} --include-volcano-highlighted ${include_volcano_highlighted} --include-ma-highlighted ${include_ma_highlighted} \
 ${excluded_events_arg} \
---threads ${threads}
+--threads ${task.cpus}
 
 mkdir DE_reports
 mv *.Rmd DE_reports
@@ -10484,6 +11318,7 @@ process DE_module_STAR_Salmon_Prepare_GSEA_DESeq2 {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g302_33_outputFile01_g302_37 
@@ -10849,6 +11684,7 @@ process DE_module_STAR_Salmon_Prepare_GSEA_LimmaVoom {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g302_41_outputFile01_g302_39 
@@ -11032,7 +11868,8 @@ output:
  val "_des"  ,emit:g303_24_postfix10_g303_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g303_24_outputFile21_g303_33 
 
-container 'quay.io/viascientific/de_module:4.0'
+container 'quay.io/viascientific/de_module:2.1.0'
+stageOutMode 'copy'
 
 when:
 run_DESeq2 == 'yes'
@@ -11185,7 +12022,7 @@ prepare_DESeq2.py \
 --convert-names ${convert_names} --count-file-names ${count_file_names} --converted-names ${converted_name} --org-db ${orgDB} --num-labeled ${num_labeled} \
 ${highlighted_genes_arg} --include-volcano-highlighted ${include_volcano_highlighted} --include-ma-highlighted ${include_ma_highlighted} \
 ${excluded_events_arg} \
---threads ${threads}
+--threads ${task.cpus}
 
 mkdir DE_reports
 mv *.Rmd DE_reports
@@ -11210,6 +12047,7 @@ process DE_module_Kallisto_Prepare_GSEA_DESeq2 {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g303_33_outputFile01_g303_37 
@@ -11575,6 +12413,7 @@ process DE_module_Kallisto_Prepare_GSEA_LimmaVoom {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g303_41_outputFile01_g303_39 
@@ -11758,7 +12597,8 @@ output:
  val "_des"  ,emit:g304_24_postfix10_g304_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g304_24_outputFile21_g304_33 
 
-container 'quay.io/viascientific/de_module:4.0'
+container 'quay.io/viascientific/de_module:2.1.0'
+stageOutMode 'copy'
 
 when:
 run_DESeq2 == 'yes'
@@ -11911,7 +12751,7 @@ prepare_DESeq2.py \
 --convert-names ${convert_names} --count-file-names ${count_file_names} --converted-names ${converted_name} --org-db ${orgDB} --num-labeled ${num_labeled} \
 ${highlighted_genes_arg} --include-volcano-highlighted ${include_volcano_highlighted} --include-ma-highlighted ${include_ma_highlighted} \
 ${excluded_events_arg} \
---threads ${threads}
+--threads ${task.cpus}
 
 mkdir DE_reports
 mv *.Rmd DE_reports
@@ -11936,6 +12776,7 @@ process DE_module_Salmon_Prepare_GSEA_DESeq2 {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g304_33_outputFile01_g304_37 
@@ -12301,6 +13142,7 @@ process DE_module_Salmon_Prepare_GSEA_LimmaVoom {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g304_41_outputFile01_g304_39 
@@ -12484,7 +13326,8 @@ output:
  val "_des"  ,emit:g305_24_postfix10_g305_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g305_24_outputFile21_g305_33 
 
-container 'quay.io/viascientific/de_module:4.0'
+container 'quay.io/viascientific/de_module:2.1.0'
+stageOutMode 'copy'
 
 when:
 run_DESeq2 == 'yes'
@@ -12637,7 +13480,7 @@ prepare_DESeq2.py \
 --convert-names ${convert_names} --count-file-names ${count_file_names} --converted-names ${converted_name} --org-db ${orgDB} --num-labeled ${num_labeled} \
 ${highlighted_genes_arg} --include-volcano-highlighted ${include_volcano_highlighted} --include-ma-highlighted ${include_ma_highlighted} \
 ${excluded_events_arg} \
---threads ${threads}
+--threads ${task.cpus}
 
 mkdir DE_reports
 mv *.Rmd DE_reports
@@ -12662,6 +13505,7 @@ process DE_module_STAR_featurecounts_Prepare_GSEA_DESeq2 {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g305_33_outputFile01_g305_37 
@@ -13027,6 +13871,7 @@ process DE_module_STAR_featurecounts_Prepare_GSEA_LimmaVoom {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g305_41_outputFile01_g305_39 
@@ -13210,7 +14055,8 @@ output:
  val "_des"  ,emit:g306_24_postfix10_g306_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g306_24_outputFile21_g306_33 
 
-container 'quay.io/viascientific/de_module:4.0'
+container 'quay.io/viascientific/de_module:2.1.0'
+stageOutMode 'copy'
 
 when:
 run_DESeq2 == 'yes'
@@ -13363,7 +14209,7 @@ prepare_DESeq2.py \
 --convert-names ${convert_names} --count-file-names ${count_file_names} --converted-names ${converted_name} --org-db ${orgDB} --num-labeled ${num_labeled} \
 ${highlighted_genes_arg} --include-volcano-highlighted ${include_volcano_highlighted} --include-ma-highlighted ${include_ma_highlighted} \
 ${excluded_events_arg} \
---threads ${threads}
+--threads ${task.cpus}
 
 mkdir DE_reports
 mv *.Rmd DE_reports
@@ -13388,6 +14234,7 @@ process DE_module_HISAT2_featurecounts_Prepare_GSEA_DESeq2 {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g306_33_outputFile01_g306_37 
@@ -13753,6 +14600,7 @@ process DE_module_HISAT2_featurecounts_Prepare_GSEA_LimmaVoom {
 input:
  val postfix
  path input
+ val run_GSEA
 
 output:
  path "GSEA_reports"  ,emit:g306_41_outputFile01_g306_39 
@@ -13925,14 +14773,14 @@ if (!(params.bam_files)){
 g_230_0_g_347.set{g_347_reads01_g257_28}
 (g_347_reads00_g257_18) = [g_347_reads01_g257_28]
 g_349_2_g_347.set{g_347_mate11_g257_11}
-(g_347_mate11_g257_16,g_347_mate11_g257_21,g_347_mate11_g257_24,g_347_mate10_g257_28,g_347_mate10_g257_31,g_347_mate11_g257_18,g_347_mate11_g257_23,g_347_mate11_g257_19,g_347_mate11_g257_20,g_347_mate11_g256_26,g_347_mate11_g256_30,g_347_mate11_g256_46,g_347_mate10_g249_14,g_347_mate10_g248_36,g_347_mate10_g268_44,g_347_mate10_g280_9,g_347_mate11_g280_1,g_347_mate10_g276_9,g_347_mate11_g276_1,g_347_mate11_g274_82,g_347_mate10_g274_131,g_347_mate12_g274_134,g_347_mate11_g255_82,g_347_mate10_g255_131,g_347_mate12_g255_134,g_347_mate11_g253_82,g_347_mate10_g253_131,g_347_mate12_g253_134,g_347_mate11_g252_82,g_347_mate10_g252_131,g_347_mate12_g252_134,g_347_mate11_g251_82,g_347_mate10_g251_131,g_347_mate12_g251_134,g_347_mate11_g264_30,g_347_mate10_g264_31,g_347_mate10_g250_26) = [g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11]
+(g_347_mate11_g257_16,g_347_mate11_g257_21,g_347_mate11_g257_24,g_347_mate10_g257_28,g_347_mate10_g257_31,g_347_mate11_g257_18,g_347_mate11_g257_23,g_347_mate11_g257_19,g_347_mate11_g257_20,g_347_mate10_g248_36,g_347_mate10_g268_44,g_347_mate10_g280_9,g_347_mate11_g280_1,g_347_mate10_g276_9,g_347_mate11_g276_1,g_347_mate11_g264_30,g_347_mate10_g264_31,g_347_mate10_g250_26,g_347_mate11_g256_26,g_347_mate11_g256_30,g_347_mate11_g256_46,g_347_mate10_g249_14,g_347_mate11_g251_82,g_347_mate10_g251_131,g_347_mate12_g251_134,g_347_mate11_g252_82,g_347_mate10_g252_131,g_347_mate12_g252_134,g_347_mate11_g253_82,g_347_mate10_g253_131,g_347_mate12_g253_134,g_347_mate11_g255_82,g_347_mate10_g255_131,g_347_mate12_g255_134,g_347_mate11_g274_82,g_347_mate10_g274_131,g_347_mate12_g274_134) = [g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11]
 } else {
 
 bamtofastq_samtools_fastq( ( params.reads ? g_230_0_g_347 : g_230_0_g_347.first() ) , ( params.bam_files ? g_348_1_g_347 : g_348_1_g_347.first() ) ,g_349_2_g_347)
 g_347_reads01_g257_28 = bamtofastq_samtools_fastq.out.g_347_reads01_g257_28
 (g_347_reads00_g257_18) = [g_347_reads01_g257_28]
 g_347_mate11_g257_11 = bamtofastq_samtools_fastq.out.g_347_mate11_g257_11.first()
-(g_347_mate11_g257_16,g_347_mate11_g257_21,g_347_mate11_g257_24,g_347_mate10_g257_28,g_347_mate10_g257_31,g_347_mate11_g257_18,g_347_mate11_g257_23,g_347_mate11_g257_19,g_347_mate11_g257_20,g_347_mate11_g256_26,g_347_mate11_g256_30,g_347_mate11_g256_46,g_347_mate10_g249_14,g_347_mate10_g248_36,g_347_mate10_g268_44,g_347_mate10_g280_9,g_347_mate11_g280_1,g_347_mate10_g276_9,g_347_mate11_g276_1,g_347_mate11_g274_82,g_347_mate10_g274_131,g_347_mate12_g274_134,g_347_mate11_g255_82,g_347_mate10_g255_131,g_347_mate12_g255_134,g_347_mate11_g253_82,g_347_mate10_g253_131,g_347_mate12_g253_134,g_347_mate11_g252_82,g_347_mate10_g252_131,g_347_mate12_g252_134,g_347_mate11_g251_82,g_347_mate10_g251_131,g_347_mate12_g251_134,g_347_mate11_g264_30,g_347_mate10_g264_31,g_347_mate10_g250_26) = [g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11]
+(g_347_mate11_g257_16,g_347_mate11_g257_21,g_347_mate11_g257_24,g_347_mate10_g257_28,g_347_mate10_g257_31,g_347_mate11_g257_18,g_347_mate11_g257_23,g_347_mate11_g257_19,g_347_mate11_g257_20,g_347_mate10_g248_36,g_347_mate10_g268_44,g_347_mate10_g280_9,g_347_mate11_g280_1,g_347_mate10_g276_9,g_347_mate11_g276_1,g_347_mate11_g264_30,g_347_mate10_g264_31,g_347_mate10_g250_26,g_347_mate11_g256_26,g_347_mate11_g256_30,g_347_mate11_g256_46,g_347_mate10_g249_14,g_347_mate11_g251_82,g_347_mate10_g251_131,g_347_mate12_g251_134,g_347_mate11_g252_82,g_347_mate10_g252_131,g_347_mate12_g252_134,g_347_mate11_g253_82,g_347_mate10_g253_131,g_347_mate12_g253_134,g_347_mate11_g255_82,g_347_mate10_g255_131,g_347_mate12_g255_134,g_347_mate11_g274_82,g_347_mate10_g274_131,g_347_mate12_g274_134) = [g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11]
 }
 
 
@@ -13980,14 +14828,14 @@ g245_53_bed03_g245_54= g245_53_bed03_g245_54.ifEmpty(ch_empty_file_4)
 
 
 Check_and_Build_Module_check_files(g245_58_gtfFile10_g245_54,g245_58_genome01_g245_54,g245_52_genomeSizes02_g245_54,g245_53_bed03_g245_54)
-g245_54_gtfFile01_g256_47 = Check_and_Build_Module_check_files.out.g245_54_gtfFile01_g256_47
-(g245_54_gtfFile01_g249_16,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_39,g245_54_gtfFile01_g248_32,g245_54_gtfFile03_g248_36,g245_54_gtfFile01_g268_42,g245_54_gtfFile03_g268_44,g245_54_gtfFile01_g268_47,g245_54_gtfFile01_g268_48,g245_54_gtfFile01_g276_9,g245_54_gtfFile01_g276_14,g245_54_gtfFile01_g276_15,g245_54_gtfFile03_g276_1,g245_54_gtfFile01_g280_9,g245_54_gtfFile01_g280_14,g245_54_gtfFile01_g280_15,g245_54_gtfFile03_g280_1,g245_54_gtfFile01_g264_21,g245_54_gtfFile01_g250_31) = [g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47]
-g245_54_genome10_g256_47 = Check_and_Build_Module_check_files.out.g245_54_genome10_g256_47
-(g245_54_genome10_g249_16,g245_54_genome10_g248_32,g245_54_genome15_g248_36,g245_54_genome10_g268_42,g245_54_genome15_g268_44,g245_54_genome12_g276_9,g245_54_genome12_g280_9,g245_54_genome10_g264_21,g245_54_genome10_g250_31) = [g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47]
+g245_54_gtfFile01_g248_38 = Check_and_Build_Module_check_files.out.g245_54_gtfFile01_g248_38
+(g245_54_gtfFile01_g248_39,g245_54_gtfFile01_g248_32,g245_54_gtfFile03_g248_36,g245_54_gtfFile01_g268_42,g245_54_gtfFile03_g268_44,g245_54_gtfFile01_g268_47,g245_54_gtfFile01_g268_48,g245_54_gtfFile01_g276_9,g245_54_gtfFile01_g276_14,g245_54_gtfFile01_g276_15,g245_54_gtfFile03_g276_1,g245_54_gtfFile01_g280_9,g245_54_gtfFile01_g280_14,g245_54_gtfFile01_g280_15,g245_54_gtfFile03_g280_1,g245_54_gtfFile01_g264_21,g245_54_gtfFile01_g250_31,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g249_16) = [g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38]
+g245_54_genome10_g248_32 = Check_and_Build_Module_check_files.out.g245_54_genome10_g248_32
+(g245_54_genome15_g248_36,g245_54_genome10_g268_42,g245_54_genome15_g268_44,g245_54_genome12_g276_9,g245_54_genome12_g280_9,g245_54_genome10_g264_21,g245_54_genome10_g250_31,g245_54_genome10_g256_47,g245_54_genome10_g249_16) = [g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32]
 g245_54_genomeSizes24_g248_36 = Check_and_Build_Module_check_files.out.g245_54_genomeSizes24_g248_36
-(g245_54_genomeSizes24_g268_44,g245_54_genomeSizes22_g274_131,g245_54_genomeSizes21_g274_142,g245_54_genomeSizes22_g255_131,g245_54_genomeSizes21_g255_142,g245_54_genomeSizes22_g253_131,g245_54_genomeSizes21_g253_142,g245_54_genomeSizes22_g252_131,g245_54_genomeSizes21_g252_142,g245_54_genomeSizes22_g251_131,g245_54_genomeSizes21_g251_142) = [g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36]
-g245_54_bed31_g274_134 = Check_and_Build_Module_check_files.out.g245_54_bed31_g274_134
-(g245_54_bed31_g255_134,g245_54_bed31_g253_134,g245_54_bed31_g252_134,g245_54_bed31_g251_134) = [g245_54_bed31_g274_134,g245_54_bed31_g274_134,g245_54_bed31_g274_134,g245_54_bed31_g274_134]
+(g245_54_genomeSizes24_g268_44,g245_54_genomeSizes22_g251_131,g245_54_genomeSizes21_g251_142,g245_54_genomeSizes22_g252_131,g245_54_genomeSizes21_g252_142,g245_54_genomeSizes22_g253_131,g245_54_genomeSizes21_g253_142,g245_54_genomeSizes22_g255_131,g245_54_genomeSizes21_g255_142,g245_54_genomeSizes22_g274_131,g245_54_genomeSizes21_g274_142) = [g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36]
+g245_54_bed31_g251_134 = Check_and_Build_Module_check_files.out.g245_54_bed31_g251_134
+(g245_54_bed31_g252_134,g245_54_bed31_g253_134,g245_54_bed31_g255_134,g245_54_bed31_g274_134) = [g245_54_bed31_g251_134,g245_54_bed31_g251_134,g245_54_bed31_g251_134,g245_54_bed31_g251_134]
 
 
 Kallisto_module_Check_Build_Kallisto_Index(g245_54_genome10_g248_32,g245_54_gtfFile01_g248_32)
@@ -14135,8 +14983,8 @@ g256_43_starIndex35_g256_46= g256_43_starIndex35_g256_46.ifEmpty(ch_empty_file_4
 
 
 if (!(params.run_Sequential_Mapping == "yes")){
-g257_20_reads00_g256_46.set{g256_46_reads01_g249_14}
-(g256_46_reads01_g248_36,g256_46_reads01_g268_44,g256_46_reads01_g264_31,g256_46_reads01_g250_26) = [g256_46_reads01_g249_14,g256_46_reads01_g249_14,g256_46_reads01_g249_14,g256_46_reads01_g249_14]
+g257_20_reads00_g256_46.set{g256_46_reads01_g248_36}
+(g256_46_reads01_g268_44,g256_46_reads01_g264_31,g256_46_reads01_g250_26,g256_46_reads01_g249_14) = [g256_46_reads01_g248_36,g256_46_reads01_g248_36,g256_46_reads01_g248_36,g256_46_reads01_g248_36]
 g256_46_bowfiles10_g256_26 = Channel.empty()
 g256_46_bam_file20_g256_44 = Channel.empty()
 g256_46_bam_file50_g256_45 = Channel.empty()
@@ -14145,11 +14993,12 @@ g256_46_bam_index61_g256_45 = Channel.empty()
 g256_46_filter42_g256_26 = Channel.empty()
 g256_46_log_file70_g256_30 = Channel.empty()
 g256_46_bigWig_file88 = Channel.empty()
+g256_46_outputFile99 = Channel.empty()
 } else {
 
 Sequential_Mapping_Module_Sequential_Mapping(g257_20_reads00_g256_46,g_347_mate11_g256_46,g256_43_commondb02_g256_46,g256_43_bowtieIndex13_g256_46,g256_43_bowtie2index24_g256_46,g256_43_starIndex35_g256_46)
-g256_46_reads01_g249_14 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_reads01_g249_14
-(g256_46_reads01_g248_36,g256_46_reads01_g268_44,g256_46_reads01_g264_31,g256_46_reads01_g250_26) = [g256_46_reads01_g249_14,g256_46_reads01_g249_14,g256_46_reads01_g249_14,g256_46_reads01_g249_14]
+g256_46_reads01_g248_36 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_reads01_g248_36
+(g256_46_reads01_g268_44,g256_46_reads01_g264_31,g256_46_reads01_g250_26,g256_46_reads01_g249_14) = [g256_46_reads01_g248_36,g256_46_reads01_g248_36,g256_46_reads01_g248_36,g256_46_reads01_g248_36]
 g256_46_bowfiles10_g256_26 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_bowfiles10_g256_26
 g256_46_bam_file20_g256_44 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_bam_file20_g256_44
 g256_46_bam_index31_g256_44 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_bam_index31_g256_44
@@ -14158,6 +15007,7 @@ g256_46_bam_file50_g256_45 = Sequential_Mapping_Module_Sequential_Mapping.out.g2
 g256_46_bam_index61_g256_45 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_bam_index61_g256_45
 g256_46_log_file70_g256_30 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_log_file70_g256_30
 g256_46_bigWig_file88 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_bigWig_file88
+g256_46_outputFile99 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_outputFile99
 }
 
 
@@ -14187,6 +15037,62 @@ g256_14_outputFileTSV01_g_198 = Sequential_Mapping_Module_Sequential_Mapping_Sho
 g256_14_outputFile11 = Sequential_Mapping_Module_Sequential_Mapping_Short_Summary.out.g256_14_outputFile11
 
 
+HISAT2_Module_Map_HISAT2(g_347_mate10_g249_14,g256_46_reads01_g249_14,g249_15_hisat2Index02_g249_14)
+g249_14_mapped_reads00_g249_13 = HISAT2_Module_Map_HISAT2.out.g249_14_mapped_reads00_g249_13
+g249_14_outputFileTxt10_g249_2 = HISAT2_Module_Map_HISAT2.out.g249_14_outputFileTxt10_g249_2
+g249_14_outputFileOut22 = HISAT2_Module_Map_HISAT2.out.g249_14_outputFileOut22
+
+
+HISAT2_Module_Merge_Bam(g249_14_mapped_reads00_g249_13.groupTuple())
+g249_13_merged_bams00 = HISAT2_Module_Merge_Bam.out.g249_13_merged_bams00
+g249_13_bam_index11 = HISAT2_Module_Merge_Bam.out.g249_13_bam_index11
+g249_13_sorted_bam20_g280_1 = HISAT2_Module_Merge_Bam.out.g249_13_sorted_bam20_g280_1
+(g249_13_sorted_bam21_g252_131,g249_13_sorted_bam20_g252_121,g249_13_sorted_bam20_g252_143) = [g249_13_sorted_bam20_g280_1,g249_13_sorted_bam20_g280_1,g249_13_sorted_bam20_g280_1]
+
+
+BAM_Analysis_Module_HISAT2_bam_sort_index(g249_13_sorted_bam20_g252_143)
+g252_143_bam_bai00_g252_142 = BAM_Analysis_Module_HISAT2_bam_sort_index.out.g252_143_bam_bai00_g252_142
+(g252_143_bam_bai00_g252_134) = [g252_143_bam_bai00_g252_142]
+
+
+BAM_Analysis_Module_HISAT2_RSeQC(g252_143_bam_bai00_g252_134,g245_54_bed31_g252_134,g_347_mate12_g252_134)
+g252_134_outputFileOut09_g_177 = BAM_Analysis_Module_HISAT2_RSeQC.out.g252_134_outputFileOut09_g_177
+
+
+BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter(g252_143_bam_bai00_g252_142,g245_54_genomeSizes21_g252_142)
+g252_142_outputFileBw00 = BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.out.g252_142_outputFileBw00
+g252_142_publishBw10_g252_145 = BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.out.g252_142_publishBw10_g252_145
+
+g252_142_publishBw10_g252_145= g252_142_publishBw10_g252_145.ifEmpty(ch_empty_file_1) 
+
+
+BAM_Analysis_Module_HISAT2_Genome_Browser(g252_142_publishBw10_g252_145.collect(),g_295_1_g252_145)
+g252_145_bigWig_file00 = BAM_Analysis_Module_HISAT2_Genome_Browser.out.g252_145_bigWig_file00
+
+
+BAM_Analysis_Module_HISAT2_Picard(g249_13_sorted_bam20_g252_121)
+g252_121_outputFileOut00_g252_82 = BAM_Analysis_Module_HISAT2_Picard.out.g252_121_outputFileOut00_g252_82
+g252_121_outputFilePdf12_g252_82 = BAM_Analysis_Module_HISAT2_Picard.out.g252_121_outputFilePdf12_g252_82
+
+
+BAM_Analysis_Module_HISAT2_Picard_Summary(g252_121_outputFileOut00_g252_82.collect(),g_347_mate11_g252_82,g252_121_outputFilePdf12_g252_82.collect())
+g252_82_outputFileTSV00 = BAM_Analysis_Module_HISAT2_Picard_Summary.out.g252_82_outputFileTSV00
+g252_82_outputFilePdf11 = BAM_Analysis_Module_HISAT2_Picard_Summary.out.g252_82_outputFilePdf11
+
+
+BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter(g_347_mate10_g252_131,g249_13_sorted_bam21_g252_131,g245_54_genomeSizes22_g252_131)
+g252_131_outputFileOut00 = BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.out.g252_131_outputFileOut00
+
+
+HISAT2_Module_HISAT2_Summary(g249_14_outputFileTxt10_g249_2.groupTuple())
+g249_2_outputFile00_g249_10 = HISAT2_Module_HISAT2_Summary.out.g249_2_outputFile00_g249_10
+g249_2_name11_g249_10 = HISAT2_Module_HISAT2_Summary.out.g249_2_name11_g249_10
+
+
+HISAT2_Module_Merge_TSV_Files(g249_2_outputFile00_g249_10.collect(),g249_2_name11_g249_10.collect())
+g249_10_outputFileTSV02_g_198 = HISAT2_Module_Merge_TSV_Files.out.g249_10_outputFileTSV02_g_198
+
+
 RSEM_module_RSEM(g_347_mate10_g250_26,g256_46_reads01_g250_26,g250_32_rsemIndex02_g250_26)
 g250_26_rsemOut00_g250_17 = RSEM_module_RSEM.out.g250_26_rsemOut00_g250_17
 (g250_26_rsemOut00_g250_21,g250_26_rsemOut01_g_177) = [g250_26_rsemOut00_g250_17,g250_26_rsemOut00_g250_17]
@@ -14195,8 +15101,8 @@ g250_26_bam_file11_g251_131 = RSEM_module_RSEM.out.g250_26_bam_file11_g251_131
 
 
 RSEM_module_RSEM_Count(g250_26_rsemOut00_g250_21.collect())
-g250_21_outputFile00_g292_24 = RSEM_module_RSEM_Count.out.g250_21_outputFile00_g292_24
-(g250_21_outputFile00_g292_42) = [g250_21_outputFile00_g292_24]
+g250_21_outputFile00_g292_42 = RSEM_module_RSEM_Count.out.g250_21_outputFile00_g292_42
+(g250_21_outputFile00_g292_24) = [g250_21_outputFile00_g292_42]
 
 
 RSEM_module_RSEM_Alignment_Summary(g250_26_rsemOut00_g250_17.collect())
@@ -14204,22 +15110,23 @@ g250_17_outputFileTSV03_g_198 = RSEM_module_RSEM_Alignment_Summary.out.g250_17_o
 
 
 BAM_Analysis_Module_RSEM_bam_sort_index(g250_26_bam_file10_g251_143)
-g251_143_bam_bai00_g251_134 = BAM_Analysis_Module_RSEM_bam_sort_index.out.g251_143_bam_bai00_g251_134
-(g251_143_bam_bai00_g251_142) = [g251_143_bam_bai00_g251_134]
+g251_143_bam_bai00_g251_142 = BAM_Analysis_Module_RSEM_bam_sort_index.out.g251_143_bam_bai00_g251_142
+(g251_143_bam_bai00_g251_134) = [g251_143_bam_bai00_g251_142]
+
+
+BAM_Analysis_Module_RSEM_RSeQC(g251_143_bam_bai00_g251_134,g245_54_bed31_g251_134,g_347_mate12_g251_134)
+g251_134_outputFileOut07_g_177 = BAM_Analysis_Module_RSEM_RSeQC.out.g251_134_outputFileOut07_g_177
 
 
 BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter(g251_143_bam_bai00_g251_142,g245_54_genomeSizes21_g251_142)
 g251_142_outputFileBw00 = BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.out.g251_142_outputFileBw00
 g251_142_publishBw10_g251_145 = BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.out.g251_142_publishBw10_g251_145
 
+g251_142_publishBw10_g251_145= g251_142_publishBw10_g251_145.ifEmpty(ch_empty_file_1) 
 
 
 BAM_Analysis_Module_RSEM_Genome_Browser(g251_142_publishBw10_g251_145.collect(),g_295_1_g251_145)
 g251_145_bigWig_file00 = BAM_Analysis_Module_RSEM_Genome_Browser.out.g251_145_bigWig_file00
-
-
-BAM_Analysis_Module_RSEM_RSeQC(g251_143_bam_bai00_g251_134,g245_54_bed31_g251_134,g_347_mate12_g251_134)
-g251_134_outputFileOut07_g_177 = BAM_Analysis_Module_RSEM_RSeQC.out.g251_134_outputFileOut07_g_177
 
 
 BAM_Analysis_Module_RSEM_Picard(g250_26_bam_file10_g251_121)
@@ -14249,8 +15156,8 @@ g248_38_outputDir00_g248_39 = Kallisto_module_Kallisto_transcript_to_gene_count.
 
 
 Kallisto_module_Kallisto_Summary(g248_38_outputDir00_g248_39.collect(),g245_54_gtfFile01_g248_39)
-g248_39_outputFile00_g303_24 = Kallisto_module_Kallisto_Summary.out.g248_39_outputFile00_g303_24
-(g248_39_outputFile00_g303_42) = [g248_39_outputFile00_g303_24]
+g248_39_outputFile00_g303_42 = Kallisto_module_Kallisto_Summary.out.g248_39_outputFile00_g303_42
+(g248_39_outputFile00_g303_24) = [g248_39_outputFile00_g303_42]
 
 
 Kallisto_module_Kallisto_Alignment_Summary(g248_36_outputDir00_g248_22.collect())
@@ -14258,22 +15165,23 @@ g248_22_outFileTSV09_g_198 = Kallisto_module_Kallisto_Alignment_Summary.out.g248
 
 
 BAM_Analysis_Module_Kallisto_bam_sort_index(g248_36_bam_file10_g255_143)
-g255_143_bam_bai00_g255_134 = BAM_Analysis_Module_Kallisto_bam_sort_index.out.g255_143_bam_bai00_g255_134
-(g255_143_bam_bai00_g255_142) = [g255_143_bam_bai00_g255_134]
+g255_143_bam_bai00_g255_142 = BAM_Analysis_Module_Kallisto_bam_sort_index.out.g255_143_bam_bai00_g255_142
+(g255_143_bam_bai00_g255_134) = [g255_143_bam_bai00_g255_142]
+
+
+BAM_Analysis_Module_Kallisto_RSeQC(g255_143_bam_bai00_g255_134,g245_54_bed31_g255_134,g_347_mate12_g255_134)
+g255_134_outputFileOut014_g_177 = BAM_Analysis_Module_Kallisto_RSeQC.out.g255_134_outputFileOut014_g_177
 
 
 BAM_Analysis_Module_Kallisto_UCSC_BAM2BigWig_converter(g255_143_bam_bai00_g255_142,g245_54_genomeSizes21_g255_142)
 g255_142_outputFileBw00 = BAM_Analysis_Module_Kallisto_UCSC_BAM2BigWig_converter.out.g255_142_outputFileBw00
 g255_142_publishBw10_g255_145 = BAM_Analysis_Module_Kallisto_UCSC_BAM2BigWig_converter.out.g255_142_publishBw10_g255_145
 
+g255_142_publishBw10_g255_145= g255_142_publishBw10_g255_145.ifEmpty(ch_empty_file_1) 
 
 
 BAM_Analysis_Module_Kallisto_Genome_Browser(g255_142_publishBw10_g255_145.collect(),g_295_1_g255_145)
 g255_145_bigWig_file00 = BAM_Analysis_Module_Kallisto_Genome_Browser.out.g255_145_bigWig_file00
-
-
-BAM_Analysis_Module_Kallisto_RSeQC(g255_143_bam_bai00_g255_134,g245_54_bed31_g255_134,g_347_mate12_g255_134)
-g255_134_outputFileOut014_g_177 = BAM_Analysis_Module_Kallisto_RSeQC.out.g255_134_outputFileOut014_g_177
 
 
 BAM_Analysis_Module_Kallisto_Picard(g248_36_bam_file10_g255_121)
@@ -14288,61 +15196,6 @@ g255_82_outputFilePdf11 = BAM_Analysis_Module_Kallisto_Picard_Summary.out.g255_8
 
 BAM_Analysis_Module_Kallisto_IGV_BAM2TDF_converter(g_347_mate10_g255_131,g248_36_bam_file11_g255_131,g245_54_genomeSizes22_g255_131)
 g255_131_outputFileOut00 = BAM_Analysis_Module_Kallisto_IGV_BAM2TDF_converter.out.g255_131_outputFileOut00
-
-
-HISAT2_Module_Map_HISAT2(g_347_mate10_g249_14,g256_46_reads01_g249_14,g249_15_hisat2Index02_g249_14)
-g249_14_mapped_reads00_g249_13 = HISAT2_Module_Map_HISAT2.out.g249_14_mapped_reads00_g249_13
-g249_14_outputFileTxt10_g249_2 = HISAT2_Module_Map_HISAT2.out.g249_14_outputFileTxt10_g249_2
-g249_14_outputFileOut22 = HISAT2_Module_Map_HISAT2.out.g249_14_outputFileOut22
-
-
-HISAT2_Module_Merge_Bam(g249_14_mapped_reads00_g249_13.groupTuple())
-g249_13_merged_bams00 = HISAT2_Module_Merge_Bam.out.g249_13_merged_bams00
-g249_13_bam_index11 = HISAT2_Module_Merge_Bam.out.g249_13_bam_index11
-g249_13_sorted_bam20_g280_1 = HISAT2_Module_Merge_Bam.out.g249_13_sorted_bam20_g280_1
-(g249_13_sorted_bam21_g252_131,g249_13_sorted_bam20_g252_121,g249_13_sorted_bam20_g252_143,g249_13_sorted_bam23_g280_9) = [g249_13_sorted_bam20_g280_1,g249_13_sorted_bam20_g280_1,g249_13_sorted_bam20_g280_1,g249_13_sorted_bam20_g280_1]
-
-
-BAM_Analysis_Module_HISAT2_bam_sort_index(g249_13_sorted_bam20_g252_143)
-g252_143_bam_bai00_g252_134 = BAM_Analysis_Module_HISAT2_bam_sort_index.out.g252_143_bam_bai00_g252_134
-(g252_143_bam_bai00_g252_142) = [g252_143_bam_bai00_g252_134]
-
-
-BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter(g252_143_bam_bai00_g252_142,g245_54_genomeSizes21_g252_142)
-g252_142_outputFileBw00 = BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.out.g252_142_outputFileBw00
-g252_142_publishBw10_g252_145 = BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.out.g252_142_publishBw10_g252_145
-
-
-
-BAM_Analysis_Module_HISAT2_Genome_Browser(g252_142_publishBw10_g252_145.collect(),g_295_1_g252_145)
-g252_145_bigWig_file00 = BAM_Analysis_Module_HISAT2_Genome_Browser.out.g252_145_bigWig_file00
-
-
-BAM_Analysis_Module_HISAT2_RSeQC(g252_143_bam_bai00_g252_134,g245_54_bed31_g252_134,g_347_mate12_g252_134)
-g252_134_outputFileOut09_g_177 = BAM_Analysis_Module_HISAT2_RSeQC.out.g252_134_outputFileOut09_g_177
-
-
-BAM_Analysis_Module_HISAT2_Picard(g249_13_sorted_bam20_g252_121)
-g252_121_outputFileOut00_g252_82 = BAM_Analysis_Module_HISAT2_Picard.out.g252_121_outputFileOut00_g252_82
-g252_121_outputFilePdf12_g252_82 = BAM_Analysis_Module_HISAT2_Picard.out.g252_121_outputFilePdf12_g252_82
-
-
-BAM_Analysis_Module_HISAT2_Picard_Summary(g252_121_outputFileOut00_g252_82.collect(),g_347_mate11_g252_82,g252_121_outputFilePdf12_g252_82.collect())
-g252_82_outputFileTSV00 = BAM_Analysis_Module_HISAT2_Picard_Summary.out.g252_82_outputFileTSV00
-g252_82_outputFilePdf11 = BAM_Analysis_Module_HISAT2_Picard_Summary.out.g252_82_outputFilePdf11
-
-
-BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter(g_347_mate10_g252_131,g249_13_sorted_bam21_g252_131,g245_54_genomeSizes22_g252_131)
-g252_131_outputFileOut00 = BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.out.g252_131_outputFileOut00
-
-
-HISAT2_Module_HISAT2_Summary(g249_14_outputFileTxt10_g249_2.groupTuple())
-g249_2_outputFile00_g249_10 = HISAT2_Module_HISAT2_Summary.out.g249_2_outputFile00_g249_10
-g249_2_name11_g249_10 = HISAT2_Module_HISAT2_Summary.out.g249_2_name11_g249_10
-
-
-HISAT2_Module_Merge_TSV_Files(g249_2_outputFile00_g249_10.collect(),g249_2_name11_g249_10.collect())
-g249_10_outputFileTSV02_g_198 = HISAT2_Module_Merge_TSV_Files.out.g249_10_outputFileTSV02_g_198
 
 
 Adapter_Trimmer_Quality_Module_Umitools_Summary(g257_23_log_file10_g257_24.collect(),g_347_mate11_g257_24)
@@ -14374,12 +15227,12 @@ g264_26_starIndex02_g264_31 = STAR_Module_check_STAR_files.out.g264_26_starIndex
 
 STAR_Module_Map_STAR(g_347_mate10_g264_31,g256_46_reads01_g264_31,g264_26_starIndex02_g264_31)
 g264_31_outputFileOut00_g264_18 = STAR_Module_Map_STAR.out.g264_31_outputFileOut00_g264_18
-g264_31_logOut12_g_177 = STAR_Module_Map_STAR.out.g264_31_logOut12_g_177
+g264_31_logOut11 = STAR_Module_Map_STAR.out.g264_31_logOut11
 g264_31_mapped_reads20_g264_30 = STAR_Module_Map_STAR.out.g264_31_mapped_reads20_g264_30
 g264_31_outputFileTab33 = STAR_Module_Map_STAR.out.g264_31_outputFileTab33
 g264_31_progressOut44 = STAR_Module_Map_STAR.out.g264_31_progressOut44
 g264_31_transcriptome_bam50_g264_15 = STAR_Module_Map_STAR.out.g264_31_transcriptome_bam50_g264_15
-g264_31_logFinalOut66 = STAR_Module_Map_STAR.out.g264_31_logFinalOut66
+g264_31_logFinalOut62_g_177 = STAR_Module_Map_STAR.out.g264_31_logFinalOut62_g_177
 
 
 STAR_Module_STAR_Summary(g264_31_outputFileOut00_g264_18.groupTuple())
@@ -14398,22 +15251,23 @@ g264_30_bamFile10_g276_1 = STAR_Module_Merge_Bam_and_create_sense_antisense.out.
 
 
 BAM_Analysis_Module_STAR_bam_sort_index(g264_30_bamFile10_g253_143)
-g253_143_bam_bai00_g253_134 = BAM_Analysis_Module_STAR_bam_sort_index.out.g253_143_bam_bai00_g253_134
-(g253_143_bam_bai00_g253_142) = [g253_143_bam_bai00_g253_134]
+g253_143_bam_bai00_g253_142 = BAM_Analysis_Module_STAR_bam_sort_index.out.g253_143_bam_bai00_g253_142
+(g253_143_bam_bai00_g253_134) = [g253_143_bam_bai00_g253_142]
+
+
+BAM_Analysis_Module_STAR_RSeQC(g253_143_bam_bai00_g253_134,g245_54_bed31_g253_134,g_347_mate12_g253_134)
+g253_134_outputFileOut08_g_177 = BAM_Analysis_Module_STAR_RSeQC.out.g253_134_outputFileOut08_g_177
 
 
 BAM_Analysis_Module_STAR_UCSC_BAM2BigWig_converter(g253_143_bam_bai00_g253_142,g245_54_genomeSizes21_g253_142)
 g253_142_outputFileBw00 = BAM_Analysis_Module_STAR_UCSC_BAM2BigWig_converter.out.g253_142_outputFileBw00
 g253_142_publishBw10_g253_145 = BAM_Analysis_Module_STAR_UCSC_BAM2BigWig_converter.out.g253_142_publishBw10_g253_145
 
+g253_142_publishBw10_g253_145= g253_142_publishBw10_g253_145.ifEmpty(ch_empty_file_1) 
 
 
 BAM_Analysis_Module_STAR_Genome_Browser(g253_142_publishBw10_g253_145.collect(),g_295_1_g253_145)
 g253_145_bigWig_file00 = BAM_Analysis_Module_STAR_Genome_Browser.out.g253_145_bigWig_file00
-
-
-BAM_Analysis_Module_STAR_RSeQC(g253_143_bam_bai00_g253_134,g245_54_bed31_g253_134,g_347_mate12_g253_134)
-g253_134_outputFileOut08_g_177 = BAM_Analysis_Module_STAR_RSeQC.out.g253_134_outputFileOut08_g_177
 
 
 BAM_Analysis_Module_STAR_Picard(g264_30_bamFile10_g253_121)
@@ -14483,8 +15337,8 @@ g268_48_outputDir00_g268_47 = Salmon_module_Salmon_transcript_to_gene_count.out.
 
 
 Salmon_module_Salmon_Summary(g268_48_outputDir00_g268_47.collect(),g245_54_gtfFile01_g268_47)
-g268_47_outputFile00_g304_24 = Salmon_module_Salmon_Summary.out.g268_47_outputFile00_g304_24
-(g268_47_outputFile00_g304_42) = [g268_47_outputFile00_g304_24]
+g268_47_outputFile00_g304_42 = Salmon_module_Salmon_Summary.out.g268_47_outputFile00_g304_42
+(g268_47_outputFile00_g304_24) = [g268_47_outputFile00_g304_42]
 
 
 BAM_Analysis_Module_Salmon_Picard(g268_44_bam_file10_g274_121)
@@ -14502,18 +15356,19 @@ g274_131_outputFileOut00 = BAM_Analysis_Module_Salmon_IGV_BAM2TDF_converter.out.
 
 
 BAM_Analysis_Module_Salmon_bam_sort_index(g268_44_bam_file10_g274_143)
-g274_143_bam_bai00_g274_134 = BAM_Analysis_Module_Salmon_bam_sort_index.out.g274_143_bam_bai00_g274_134
-(g274_143_bam_bai00_g274_142) = [g274_143_bam_bai00_g274_134]
+g274_143_bam_bai00_g274_142 = BAM_Analysis_Module_Salmon_bam_sort_index.out.g274_143_bam_bai00_g274_142
+(g274_143_bam_bai00_g274_134) = [g274_143_bam_bai00_g274_142]
+
+
+BAM_Analysis_Module_Salmon_RSeQC(g274_143_bam_bai00_g274_134,g245_54_bed31_g274_134,g_347_mate12_g274_134)
+g274_134_outputFileOut00 = BAM_Analysis_Module_Salmon_RSeQC.out.g274_134_outputFileOut00
 
 
 BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter(g274_143_bam_bai00_g274_142,g245_54_genomeSizes21_g274_142)
 g274_142_outputFileBw00 = BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.out.g274_142_outputFileBw00
 g274_142_publishBw10_g274_145 = BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.out.g274_142_publishBw10_g274_145
 
-
-BAM_Analysis_Module_Salmon_RSeQC(g274_143_bam_bai00_g274_134,g245_54_bed31_g274_134,g_347_mate12_g274_134)
-g274_134_outputFileOut00 = BAM_Analysis_Module_Salmon_RSeQC.out.g274_134_outputFileOut00
-
+g274_142_publishBw10_g274_145= g274_142_publishBw10_g274_145.ifEmpty(ch_empty_file_1) 
 
 
 BAM_Analysis_Module_Salmon_Genome_Browser(g274_142_publishBw10_g274_145.collect(),g_295_1_g274_145)
@@ -14529,8 +15384,8 @@ g276_1_outputFileTSV00_g276_2 = Bam_Quantify_Module_STAR_featureCounts.out.g276_
 
 
 Bam_Quantify_Module_STAR_featureCounts_summary(g276_1_outputFileTSV00_g276_2.collect())
-g276_2_outputFile00_g305_24 = Bam_Quantify_Module_STAR_featureCounts_summary.out.g276_2_outputFile00_g305_24
-(g276_2_outputFile00_g305_42) = [g276_2_outputFile00_g305_24]
+g276_2_outputFile00_g305_42 = Bam_Quantify_Module_STAR_featureCounts_summary.out.g276_2_outputFile00_g305_42
+(g276_2_outputFile00_g305_24) = [g276_2_outputFile00_g305_42]
 g276_2_outFileTSV11 = Bam_Quantify_Module_STAR_featureCounts_summary.out.g276_2_outFileTSV11
 
 
@@ -14539,7 +15394,7 @@ g276_9_outputDir00_g276_14 = Bam_Quantify_Module_STAR_salmon_bam_quant.out.g276_
 (g276_9_outputDir017_g_177) = [g276_9_outputDir00_g276_14]
 
 
-MultiQC(g250_26_rsemOut01_g_177.flatten().toList(),g264_31_logOut12_g_177.flatten().toList(),g257_28_FastQCout04_g_177.flatten().toList(),g251_134_outputFileOut07_g_177.flatten().toList(),g253_134_outputFileOut08_g_177.flatten().toList(),g252_134_outputFileOut09_g_177.flatten().toList(),g248_36_outputDir013_g_177.flatten().toList(),g255_134_outputFileOut014_g_177.flatten().toList(),g257_31_FastQCout015_g_177.flatten().toList(),g268_44_outputDir016_g_177.flatten().toList(),g276_9_outputDir017_g_177.flatten().toList())
+MultiQC(g250_26_rsemOut01_g_177.flatten().toList(),g264_31_logFinalOut62_g_177.flatten().toList(),g257_28_FastQCout04_g_177.flatten().toList(),g251_134_outputFileOut07_g_177.flatten().toList(),g253_134_outputFileOut08_g_177.flatten().toList(),g252_134_outputFileOut09_g_177.flatten().toList(),g248_36_outputDir013_g_177.flatten().toList(),g255_134_outputFileOut014_g_177.flatten().toList(),g257_31_FastQCout015_g_177.flatten().toList(),g268_44_outputDir016_g_177.flatten().toList(),g276_9_outputDir017_g_177.flatten().toList())
 g_177_outputHTML00 = MultiQC.out.g_177_outputHTML00
 
 
@@ -14548,8 +15403,8 @@ g276_14_outputDir00_g276_15 = Bam_Quantify_Module_STAR_Salmon_transcript_to_gene
 
 
 Bam_Quantify_Module_STAR_Salmon_Summary(g276_14_outputDir00_g276_15.collect(),g245_54_gtfFile01_g276_15)
-g276_15_outputFile00_g302_24 = Bam_Quantify_Module_STAR_Salmon_Summary.out.g276_15_outputFile00_g302_24
-(g276_15_outputFile00_g302_42) = [g276_15_outputFile00_g302_24]
+g276_15_outputFile00_g302_42 = Bam_Quantify_Module_STAR_Salmon_Summary.out.g276_15_outputFile00_g302_42
+(g276_15_outputFile00_g302_24) = [g276_15_outputFile00_g302_42]
 
 
 Bam_Quantify_Module_HISAT2_featureCounts_Prep(g_188_0_g280_0)
@@ -14561,12 +15416,12 @@ g280_1_outputFileTSV00_g280_2 = Bam_Quantify_Module_HISAT2_featureCounts.out.g28
 
 
 Bam_Quantify_Module_HISAT2_featureCounts_summary(g280_1_outputFileTSV00_g280_2.collect())
-g280_2_outputFile00_g306_24 = Bam_Quantify_Module_HISAT2_featureCounts_summary.out.g280_2_outputFile00_g306_24
-(g280_2_outputFile00_g306_42) = [g280_2_outputFile00_g306_24]
+g280_2_outputFile00_g306_42 = Bam_Quantify_Module_HISAT2_featureCounts_summary.out.g280_2_outputFile00_g306_42
+(g280_2_outputFile00_g306_24) = [g280_2_outputFile00_g306_42]
 g280_2_outFileTSV11 = Bam_Quantify_Module_HISAT2_featureCounts_summary.out.g280_2_outFileTSV11
 
 
-Bam_Quantify_Module_HISAT2_salmon_bam_quant(g_347_mate10_g280_9,g245_54_gtfFile01_g280_9,g245_54_genome12_g280_9,g249_13_sorted_bam23_g280_9)
+Bam_Quantify_Module_HISAT2_salmon_bam_quant(g_347_mate10_g280_9,g245_54_gtfFile01_g280_9,g245_54_genome12_g280_9)
 g280_9_outputDir00_g280_14 = Bam_Quantify_Module_HISAT2_salmon_bam_quant.out.g280_9_outputDir00_g280_14
 
 
@@ -14587,7 +15442,7 @@ g292_24_outputFile21_g292_33 = DE_module_RSEM_Prepare_DESeq2.out.g292_24_outputF
 g292_24_postfix10_g292_33= g292_24_postfix10_g292_33.ifEmpty("") 
 
 
-DE_module_RSEM_Prepare_GSEA_DESeq2(g292_24_postfix10_g292_33,g292_24_outputFile21_g292_33)
+DE_module_RSEM_Prepare_GSEA_DESeq2(g292_24_postfix10_g292_33,g292_24_outputFile21_g292_33,g_375_2_g292_33)
 g292_33_outputFile01_g292_37 = DE_module_RSEM_Prepare_GSEA_DESeq2.out.g292_33_outputFile01_g292_37
 g292_33_outputFile11 = DE_module_RSEM_Prepare_GSEA_DESeq2.out.g292_33_outputFile11
 
@@ -14607,7 +15462,7 @@ g292_42_outputFile21_g292_41 = DE_module_RSEM_Prepare_LimmaVoom.out.g292_42_outp
 g292_42_postfix10_g292_41= g292_42_postfix10_g292_41.ifEmpty("") 
 
 
-DE_module_RSEM_Prepare_GSEA_LimmaVoom(g292_42_postfix10_g292_41,g292_42_outputFile21_g292_41)
+DE_module_RSEM_Prepare_GSEA_LimmaVoom(g292_42_postfix10_g292_41,g292_42_outputFile21_g292_41,g_376_2_g292_41)
 g292_41_outputFile01_g292_39 = DE_module_RSEM_Prepare_GSEA_LimmaVoom.out.g292_41_outputFile01_g292_39
 g292_41_outputFile11 = DE_module_RSEM_Prepare_GSEA_LimmaVoom.out.g292_41_outputFile11
 
@@ -14627,7 +15482,7 @@ g302_24_outputFile21_g302_33 = DE_module_STAR_Salmon_Prepare_DESeq2.out.g302_24_
 g302_24_postfix10_g302_33= g302_24_postfix10_g302_33.ifEmpty("") 
 
 
-DE_module_STAR_Salmon_Prepare_GSEA_DESeq2(g302_24_postfix10_g302_33,g302_24_outputFile21_g302_33)
+DE_module_STAR_Salmon_Prepare_GSEA_DESeq2(g302_24_postfix10_g302_33,g302_24_outputFile21_g302_33,g_393_2_g302_33)
 g302_33_outputFile01_g302_37 = DE_module_STAR_Salmon_Prepare_GSEA_DESeq2.out.g302_33_outputFile01_g302_37
 g302_33_outputFile11 = DE_module_STAR_Salmon_Prepare_GSEA_DESeq2.out.g302_33_outputFile11
 
@@ -14647,7 +15502,7 @@ g302_42_outputFile21_g302_41 = DE_module_STAR_Salmon_Prepare_LimmaVoom.out.g302_
 g302_42_postfix10_g302_41= g302_42_postfix10_g302_41.ifEmpty("") 
 
 
-DE_module_STAR_Salmon_Prepare_GSEA_LimmaVoom(g302_42_postfix10_g302_41,g302_42_outputFile21_g302_41)
+DE_module_STAR_Salmon_Prepare_GSEA_LimmaVoom(g302_42_postfix10_g302_41,g302_42_outputFile21_g302_41,g_394_2_g302_41)
 g302_41_outputFile01_g302_39 = DE_module_STAR_Salmon_Prepare_GSEA_LimmaVoom.out.g302_41_outputFile01_g302_39
 g302_41_outputFile11 = DE_module_STAR_Salmon_Prepare_GSEA_LimmaVoom.out.g302_41_outputFile11
 
@@ -14667,7 +15522,7 @@ g303_24_outputFile21_g303_33 = DE_module_Kallisto_Prepare_DESeq2.out.g303_24_out
 g303_24_postfix10_g303_33= g303_24_postfix10_g303_33.ifEmpty("") 
 
 
-DE_module_Kallisto_Prepare_GSEA_DESeq2(g303_24_postfix10_g303_33,g303_24_outputFile21_g303_33)
+DE_module_Kallisto_Prepare_GSEA_DESeq2(g303_24_postfix10_g303_33,g303_24_outputFile21_g303_33,g_395_2_g303_33)
 g303_33_outputFile01_g303_37 = DE_module_Kallisto_Prepare_GSEA_DESeq2.out.g303_33_outputFile01_g303_37
 g303_33_outputFile11 = DE_module_Kallisto_Prepare_GSEA_DESeq2.out.g303_33_outputFile11
 
@@ -14687,7 +15542,7 @@ g303_42_outputFile21_g303_41 = DE_module_Kallisto_Prepare_LimmaVoom.out.g303_42_
 g303_42_postfix10_g303_41= g303_42_postfix10_g303_41.ifEmpty("") 
 
 
-DE_module_Kallisto_Prepare_GSEA_LimmaVoom(g303_42_postfix10_g303_41,g303_42_outputFile21_g303_41)
+DE_module_Kallisto_Prepare_GSEA_LimmaVoom(g303_42_postfix10_g303_41,g303_42_outputFile21_g303_41,g_396_2_g303_41)
 g303_41_outputFile01_g303_39 = DE_module_Kallisto_Prepare_GSEA_LimmaVoom.out.g303_41_outputFile01_g303_39
 g303_41_outputFile11 = DE_module_Kallisto_Prepare_GSEA_LimmaVoom.out.g303_41_outputFile11
 
@@ -14707,7 +15562,7 @@ g304_24_outputFile21_g304_33 = DE_module_Salmon_Prepare_DESeq2.out.g304_24_outpu
 g304_24_postfix10_g304_33= g304_24_postfix10_g304_33.ifEmpty("") 
 
 
-DE_module_Salmon_Prepare_GSEA_DESeq2(g304_24_postfix10_g304_33,g304_24_outputFile21_g304_33)
+DE_module_Salmon_Prepare_GSEA_DESeq2(g304_24_postfix10_g304_33,g304_24_outputFile21_g304_33,g_397_2_g304_33)
 g304_33_outputFile01_g304_37 = DE_module_Salmon_Prepare_GSEA_DESeq2.out.g304_33_outputFile01_g304_37
 g304_33_outputFile11 = DE_module_Salmon_Prepare_GSEA_DESeq2.out.g304_33_outputFile11
 
@@ -14727,7 +15582,7 @@ g304_42_outputFile21_g304_41 = DE_module_Salmon_Prepare_LimmaVoom.out.g304_42_ou
 g304_42_postfix10_g304_41= g304_42_postfix10_g304_41.ifEmpty("") 
 
 
-DE_module_Salmon_Prepare_GSEA_LimmaVoom(g304_42_postfix10_g304_41,g304_42_outputFile21_g304_41)
+DE_module_Salmon_Prepare_GSEA_LimmaVoom(g304_42_postfix10_g304_41,g304_42_outputFile21_g304_41,g_398_2_g304_41)
 g304_41_outputFile01_g304_39 = DE_module_Salmon_Prepare_GSEA_LimmaVoom.out.g304_41_outputFile01_g304_39
 g304_41_outputFile11 = DE_module_Salmon_Prepare_GSEA_LimmaVoom.out.g304_41_outputFile11
 
@@ -14747,7 +15602,7 @@ g305_24_outputFile21_g305_33 = DE_module_STAR_featurecounts_Prepare_DESeq2.out.g
 g305_24_postfix10_g305_33= g305_24_postfix10_g305_33.ifEmpty("") 
 
 
-DE_module_STAR_featurecounts_Prepare_GSEA_DESeq2(g305_24_postfix10_g305_33,g305_24_outputFile21_g305_33)
+DE_module_STAR_featurecounts_Prepare_GSEA_DESeq2(g305_24_postfix10_g305_33,g305_24_outputFile21_g305_33,g_391_2_g305_33)
 g305_33_outputFile01_g305_37 = DE_module_STAR_featurecounts_Prepare_GSEA_DESeq2.out.g305_33_outputFile01_g305_37
 g305_33_outputFile11 = DE_module_STAR_featurecounts_Prepare_GSEA_DESeq2.out.g305_33_outputFile11
 
@@ -14767,7 +15622,7 @@ g305_42_outputFile21_g305_41 = DE_module_STAR_featurecounts_Prepare_LimmaVoom.ou
 g305_42_postfix10_g305_41= g305_42_postfix10_g305_41.ifEmpty("") 
 
 
-DE_module_STAR_featurecounts_Prepare_GSEA_LimmaVoom(g305_42_postfix10_g305_41,g305_42_outputFile21_g305_41)
+DE_module_STAR_featurecounts_Prepare_GSEA_LimmaVoom(g305_42_postfix10_g305_41,g305_42_outputFile21_g305_41,g_392_2_g305_41)
 g305_41_outputFile01_g305_39 = DE_module_STAR_featurecounts_Prepare_GSEA_LimmaVoom.out.g305_41_outputFile01_g305_39
 g305_41_outputFile11 = DE_module_STAR_featurecounts_Prepare_GSEA_LimmaVoom.out.g305_41_outputFile11
 
@@ -14787,7 +15642,7 @@ g306_24_outputFile21_g306_33 = DE_module_HISAT2_featurecounts_Prepare_DESeq2.out
 g306_24_postfix10_g306_33= g306_24_postfix10_g306_33.ifEmpty("") 
 
 
-DE_module_HISAT2_featurecounts_Prepare_GSEA_DESeq2(g306_24_postfix10_g306_33,g306_24_outputFile21_g306_33)
+DE_module_HISAT2_featurecounts_Prepare_GSEA_DESeq2(g306_24_postfix10_g306_33,g306_24_outputFile21_g306_33,g_389_2_g306_33)
 g306_33_outputFile01_g306_37 = DE_module_HISAT2_featurecounts_Prepare_GSEA_DESeq2.out.g306_33_outputFile01_g306_37
 g306_33_outputFile11 = DE_module_HISAT2_featurecounts_Prepare_GSEA_DESeq2.out.g306_33_outputFile11
 
@@ -14807,7 +15662,7 @@ g306_42_outputFile21_g306_41 = DE_module_HISAT2_featurecounts_Prepare_LimmaVoom.
 g306_42_postfix10_g306_41= g306_42_postfix10_g306_41.ifEmpty("") 
 
 
-DE_module_HISAT2_featurecounts_Prepare_GSEA_LimmaVoom(g306_42_postfix10_g306_41,g306_42_outputFile21_g306_41)
+DE_module_HISAT2_featurecounts_Prepare_GSEA_LimmaVoom(g306_42_postfix10_g306_41,g306_42_outputFile21_g306_41,g_390_2_g306_41)
 g306_41_outputFile01_g306_39 = DE_module_HISAT2_featurecounts_Prepare_GSEA_LimmaVoom.out.g306_41_outputFile01_g306_39
 g306_41_outputFile11 = DE_module_HISAT2_featurecounts_Prepare_GSEA_LimmaVoom.out.g306_41_outputFile11
 
