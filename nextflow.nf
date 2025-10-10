@@ -64,6 +64,7 @@ if (!params.run_gsea_DESeq2_Kallisto){params.run_gsea_DESeq2_Kallisto = ""}
 if (!params.run_gsea_LimmaVoom_Kallisto){params.run_gsea_LimmaVoom_Kallisto = ""} 
 if (!params.run_gsea_DESeq2_Salmon){params.run_gsea_DESeq2_Salmon = ""} 
 if (!params.run_gsea_LimmaVoom_Salmon){params.run_gsea_LimmaVoom_Salmon = ""} 
+if (!params.saf){params.saf = ""} 
 // Stage empty file to be used as an optional input where required
 ch_empty_file_1 = file("$baseDir/.emptyfiles/NO_FILE_1", hidden:true)
 ch_empty_file_2 = file("$baseDir/.emptyfiles/NO_FILE_2", hidden:true)
@@ -102,23 +103,23 @@ g_294_2_g303_42 = params.compare_file && file(params.compare_file, type: 'any').
 g_294_2_g303_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
 g_294_2_g304_42 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
 g_294_2_g304_24 = params.compare_file && file(params.compare_file, type: 'any').exists() ? file(params.compare_file, type: 'any') : ch_empty_file_2
-g_295_1_g251_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g252_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g253_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g255_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g274_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g292_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g292_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g306_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g306_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g305_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g305_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g302_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g302_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g303_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g303_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g304_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
-g_295_1_g304_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_1
+g_295_1_g292_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g292_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g306_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g306_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g305_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g305_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g302_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g302_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g303_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g303_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g304_42 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g304_24 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g274_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g255_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g253_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g252_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
+g_295_1_g251_145 = params.groups_file && file(params.groups_file, type: 'any').exists() ? file(params.groups_file, type: 'any') : ch_empty_file_2
 Channel.value(params.run_DESeq2_after_HISAT2_featurecounts).set{g_307_3_g306_24}
 Channel.value(params.run_DESeq2_after_STAR_featurecounts).set{g_308_3_g305_24}
 Channel.value(params.run_DESeq2_after_STAR_Salmon).set{g_309_3_g302_24}
@@ -153,6 +154,8 @@ Channel.value(params.run_gsea_DESeq2_Kallisto).set{g_395_2_g303_33}
 Channel.value(params.run_gsea_LimmaVoom_Kallisto).set{g_396_2_g303_41}
 Channel.value(params.run_gsea_DESeq2_Salmon).set{g_397_2_g304_33}
 Channel.value(params.run_gsea_LimmaVoom_Salmon).set{g_398_2_g304_41}
+g_402_4_g280_1 = params.saf && file(params.saf, type: 'any').exists() ? file(params.saf, type: 'any') : ch_empty_file_1
+g_402_4_g276_1 = params.saf && file(params.saf, type: 'any').exists() ? file(params.saf, type: 'any') : ch_empty_file_1
 
 
 process bamtofastq_samtools_fastq {
@@ -164,7 +167,7 @@ input:
 
 output:
  tuple val(name),file("reads/*")  ,emit:g_347_reads01_g257_28 
- env mateEnv  ,emit:g_347_mate11_g257_11 
+ env mateEnv  ,emit:g_347_mate10_g257_28 
 
 when:
 params.bam_files
@@ -247,7 +250,8 @@ output:
  path "${newNameFasta}"  ,emit:g245_21_genome00_g245_58 
  path "${newNameGtf}"  ,emit:g245_21_gtfFile10_g245_57 
 
-container 'quay.io/viascientific/pipeline_base_image:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
+
 
 when:
 params.run_Download_Genomic_Sources == "yes"
@@ -332,62 +336,104 @@ output:
 when:
 params.replace_geneID_with_geneName == "yes"
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl 
 
 ## Replace gene_id column with gene_name column in the gtf file
 ## Also check if any transcript_id defined in multiple chromosomes.
 system("mkdir out");
 
-open(OUT1, ">out/!{gtf}");
-open(OUT2, ">notvalid_!{gtf}");
-my %transcipt;
-my $file = "!{gtf}";
-open IN, $file;
-while( my $line = <IN>)  {
-    chomp;
-    @a=split("\\t",$line);
-    @attr=split(";",$a[8]);
-    my %h;
-    for my $elem (@attr) {
-        ($first, $rest) = split ' ', $elem, 2;
-        $h{$first} = $rest.";";
+open(my \$out_valid, ">out/${gtf}");
+open(my \$out_notvalid, ">notvalid_${gtf}");
+my \$fileName = "${gtf}";
+# To track transcript IDs and ensure each appears on only one chromosome.
+my %transcript_chrom;
+
+# Open input file.
+open(my \$in, "<", \$fileName) or die "Cannot open \$fileName: \$!";
+
+while (my \$line = <\$in>) {
+    chomp \$line;
+    my @fields = split(/\\t/, \$line);
+	my \$feature = \$fields[2];
+	
+    if (@fields < 9) {
+        print \$out_notvalid "\$line\n";
+        next;
     }
-    my $geneId = "";
-    my $transcript_id = "";
-    if (exists $h{"gene_name"}){
-        $geneId = $h{"gene_name"};
-    } elsif (exists $h{"gene_id"}){
-        $geneId = $h{"gene_id"};
-    }
-    if (exists $h{"transcript_id"}){
-        $transcript_id = $h{"transcript_id"};
-    } elsif (exists $h{"transcript_name"}){
-        $transcript_id = $h{"transcript_name"};
-    } elsif (exists $h{"gene_id"}){
-        $transcript_id = $h{"gene_id"};
-    }
-    if ($geneId ne "" && $transcript_id ne ""){
-        ## check if any transcript_id defined in multiple chromosomes.
-        if (exists $transcipt{$transcript_id}){
-             if ($transcipt{$transcript_id} ne $a[0]){
-               print OUT2 "$transcript_id: $transcipt{$transcript_id} vs $a[0]\\n";
-                next;
-                }
-        } else {
-             $transcipt{$transcript_id} = $a[0];
+
+    # Split the attribute column by semicolons.
+    my @attrs = split(/;/, \$fields[8]);
+    # Remove any empty elements (if present).
+    @attrs = grep { /\\S/ } @attrs;
+
+    # Create a hash for easy lookup of attributes.
+    my %attr_hash;
+    foreach my \$attr (@attrs) {
+        \$attr =~ s/^\\s+|\\s+\$//g;  # trim leading and trailing whitespace
+        if ( \$attr =~ /^(\\S+)\\s+"([^"]+)"/ ) {
+            my (\$key, \$value) = (\$1, \$2);
+            \$attr_hash{\$key} = \$value;
         }
-        $a[8]=join(" ",("gene_id",$geneId,"transcript_id",$transcript_id));
-        print OUT1 join("\\t",@a), "\\n";
-    }  else {
-        print OUT2 "$line";
+    }
+
+    # Determine the gene_id value: use gene_name if available.
+    my \$geneId = "";
+    if (exists \$attr_hash{"gene_name"}) {
+        \$geneId = \$attr_hash{"gene_name"};
+    } elsif (exists \$attr_hash{"gene_id"}) {
+        \$geneId = \$attr_hash{"gene_id"};
+    }
+
+    # Determine transcript_id from available attributes.
+    my \$transcript_id = "";
+    if (exists \$attr_hash{"transcript_id"} && \$attr_hash{"transcript_id"} ne "") {
+        \$transcript_id = \$attr_hash{"transcript_id"};
+    } elsif (exists \$attr_hash{"transcript_name"}) {
+        \$transcript_id = \$attr_hash{"transcript_name"};
+    } elsif (exists \$attr_hash{"gene_id"}) {
+        \$transcript_id = \$attr_hash{"gene_id"};
+    } 
+    
+    # If both geneId and transcript_id were found, continue processing.
+    if (\$geneId ne "" && \$transcript_id ne "") {
+        # Check that the same transcript_id is not found on multiple chromosomes.
+        if (exists \$transcript_chrom{\$transcript_id}) {
+            if (\$transcript_chrom{\$transcript_id} ne \$fields[0]) {
+                print \$out_notvalid "\$transcript_id: \$transcript_chrom{\$transcript_id} vs \$fields[0]\\n";
+                next;
+            }
+        } else {
+            \$transcript_chrom{\$transcript_id} = \$fields[0];
+        }
+
+        # Remove any existing gene_id and transcript_id attributes from the list.
+        @attrs = grep { !/^\\s*(gene_id|transcript_id)\\b/ } @attrs;
+
+        # Prepend the updated gene_id and transcript_id attributes.
+        # if \$feature = "gene" no need to add transcript_id column (which will be gene_id)
+        if (\$feature ne "gene"){
+        	unshift @attrs, 'transcript_id "' . \$transcript_id . '"';
+        }
+        unshift @attrs, 'gene_id "' . \$geneId . '"';
+
+        # Reassemble the attribute field (adding a semicolon after each item).
+        \$fields[8] = join("; ", @attrs) . ";";
+        # --------------------------------------------------------------------
+
+        # Print the updated line to the valid output file.
+        print \$out_valid join("\\t", @fields) . "\\n";
+    } else {
+        # If either geneId or transcript_id is missing, output to the not valid file.
+        print \$out_notvalid "\$line\\n";
     }
 }
-close OUT1;
-close OUT2;
-close IN;
-'''
+
+close \$in;
+close \$out_valid;
+close \$out_notvalid;
+"""
 }
 
 
@@ -403,7 +449,7 @@ output:
  path "${genomeName}_custom.fa"  ,emit:g245_58_genome00_g245_52 
  path "${gtfName}_custom_sorted.gtf"  ,emit:g245_58_gtfFile10_g245_53 
 
-container 'quay.io/viascientific/custom_sequence_to_genome_gtf:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/custom_sequence_to_genome_gtf:1.0" : "quay.io/viascientific/custom_sequence_to_genome_gtf:1.0" }"
 
 when:
 params.add_sequences_to_reference == "yes"
@@ -554,12 +600,13 @@ input:
  path bed
 
 output:
- path "*/${gtf2}" ,optional:true  ,emit:g245_54_gtfFile01_g248_38 
- path "*/${genome2}" ,optional:true  ,emit:g245_54_genome10_g248_32 
+ path "*/${gtf2}" ,optional:true  ,emit:g245_54_gtfFile01_g256_47 
+ path "*/${genome2}" ,optional:true  ,emit:g245_54_genome10_g256_47 
  path "*/${genomeSizes2}" ,optional:true  ,emit:g245_54_genomeSizes24_g248_36 
- path "*/${bed2}" ,optional:true  ,emit:g245_54_bed31_g251_134 
+ path "*/${bed2}" ,optional:true  ,emit:g245_54_bed31_g274_134 
 
-container 'quay.io/viascientific/pipeline_base_image:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
+
 stageInMode 'copy'
 
 script:
@@ -641,7 +688,7 @@ input:
 output:
  path "*/${kallisto2}" ,optional:true  ,emit:g248_31_kallisto_index02_g248_36 
 
-container 'quay.io/viascientific/pipeline_base_image:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -719,7 +766,7 @@ input:
 output:
  path "*/${hisat2new}" ,optional:true  ,emit:g249_15_hisat2Index02_g249_14 
 
-container 'quay.io/viascientific/pipeline_base_image:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -753,7 +800,7 @@ input:
 output:
  path "${index}"  ,emit:g250_31_rsemIndex00_g250_32 
 
-container "quay.io/viascientific/rsem:1.0"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/viascientific/rsem:1.0" }"
 
 when:
 build_RSEM_index == true && ((params.run_RSEM && (params.run_RSEM == "yes")) || !params.run_RSEM)
@@ -815,7 +862,7 @@ input:
 output:
  path "*/${rsem2}" ,optional:true  ,emit:g250_32_rsemIndex02_g250_26 
 
-container 'quay.io/viascientific/pipeline_base_image:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -984,12 +1031,12 @@ input:
  path starIndex
 
 output:
- path "*/${commondb2}" ,optional:true  ,emit:g256_43_commondb05_g256_44 
- path "*/${bowtieIndex2}" ,optional:true  ,emit:g256_43_bowtieIndex12_g256_44 
- path "*/${bowtie2Index2}" ,optional:true  ,emit:g256_43_bowtie2index23_g256_44 
- path "*/${starIndex2}" ,optional:true  ,emit:g256_43_starIndex34_g256_44 
+ path "*/${commondb2}" ,optional:true  ,emit:g256_43_commondb02_g256_46 
+ path "*/${bowtieIndex2}" ,optional:true  ,emit:g256_43_bowtieIndex13_g256_46 
+ path "*/${bowtie2Index2}" ,optional:true  ,emit:g256_43_bowtie2index24_g256_46 
+ path "*/${starIndex2}" ,optional:true  ,emit:g256_43_starIndex35_g256_46 
 
-container 'quay.io/viascientific/pipeline_base_image:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -1015,7 +1062,7 @@ $cmd4
 //* autofill
 if ($HOSTNAME == "default"){
     $CPU  = 5
-    $MEMORY = 5
+    $MEMORY = 8
 }
 //* platform
 //* platform
@@ -1031,12 +1078,13 @@ output:
  tuple val(name), file("reads/*.fastq.gz")  ,emit:g257_18_reads01_g257_31 
  path "*.{fastx,trimmomatic}.log"  ,emit:g257_18_log_file10_g257_11 
 
-errorStrategy 'retry'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/trimmomatic:1.0" : "quay.io/viascientific/trimmomatic:1.0" }"
+
 
 when:
 (params.run_Adapter_Removal && (params.run_Adapter_Removal == "yes")) || !params.run_Adapter_Removal
 
-shell:
+script:
 phred = params.Adapter_Trimmer_Quality_Module_Adapter_Removal.phred
 Tool_for_Adapter_Removal = params.Adapter_Trimmer_Quality_Module_Adapter_Removal.Tool_for_Adapter_Removal
 Adapter_Sequence = params.Adapter_Trimmer_Quality_Module_Adapter_Removal.Adapter_Sequence
@@ -1060,7 +1108,7 @@ if (nameAll.contains('.gz')) {
     file1 =  nameArray[0]
     if (mate == "pair") {file2 =  nameArray[1] }
 } 
-'''
+"""
 #!/usr/bin/env perl
  use List::Util qw[min max];
  use strict;
@@ -1072,46 +1120,46 @@ if (nameAll.contains('.gz')) {
 runCmd("mkdir reads adapter unpaired");
 
 open(OUT, ">adapter/adapter.fa");
-my @adaps=split(/\n/,"!{Adapter_Sequence}");
-my $i=1;
-foreach my $adap (@adaps)
+my @adaps=split(/\n/,"${Adapter_Sequence}");
+my \$i=1;
+foreach my \$adap (@adaps)
 {
- print OUT ">adapter$i\\n$adap\\n";
- $i++;
+ print OUT ">adapter\$i\\n\$adap\\n";
+ \$i++;
 }
 close(OUT);
 
-my $quality="!{phred}";
-print "fastq quality: $quality\\n";
-print "tool: !{Tool_for_Adapter_Removal}\\n";
+my \$quality="${phred}";
+print "fastq quality: \$quality\\n";
+print "tool: ${Tool_for_Adapter_Removal}\\n";
 
-if ("!{mate}" eq "pair") {
-    if ("!{Tool_for_Adapter_Removal}" eq "trimmomatic") {
-        runCmd("trimmomatic PE -threads !{task.cpus} -phred${quality} !{file1} !{file2} reads/!{name}.1.fastq.gz unpaired/!{name}.1.fastq.unpaired.gz reads/!{name}.2.fastq.gz unpaired/!{name}.2.fastq.unpaired.gz ILLUMINACLIP:adapter/adapter.fa:!{seed_mismatches}:!{palindrome_clip_threshold}:!{simple_clip_threshold} MINLEN:!{min_length} 2> !{name}.trimmomatic.log");
-    } elsif ("!{Tool_for_Adapter_Removal}" eq "fastx_clipper") {
+if ("${mate}" eq "pair") {
+    if ("${Tool_for_Adapter_Removal}" eq "trimmomatic") {
+        runCmd("trimmomatic PE -threads ${task.cpus} -phred\${quality} ${file1} ${file2} reads/${name}.1.fastq.gz unpaired/${name}.1.fastq.unpaired.gz reads/${name}.2.fastq.gz unpaired/${name}.2.fastq.unpaired.gz ILLUMINACLIP:adapter/adapter.fa:${seed_mismatches}:${palindrome_clip_threshold}:${simple_clip_threshold} MINLEN:${min_length} 2> ${name}.trimmomatic.log");
+    } elsif ("${Tool_for_Adapter_Removal}" eq "fastx_clipper") {
         print "Fastx_clipper is not suitable for paired reads.";
     }
 } else {
-    if ("!{Tool_for_Adapter_Removal}" eq "trimmomatic") {
-        runCmd("trimmomatic SE -threads !{task.cpus}  -phred${quality} !{file1} reads/!{name}.fastq.gz ILLUMINACLIP:adapter/adapter.fa:!{seed_mismatches}:!{palindrome_clip_threshold}:!{simple_clip_threshold} MINLEN:!{min_length} 2> !{name}.trimmomatic.log");
-    } elsif ("!{Tool_for_Adapter_Removal}" eq "fastx_clipper") {
-        runCmd("fastx_clipper  -Q $quality -a !{Adapter_Sequence} -l !{min_length} !{discard_non_clipped_text} -v -i !{file1} -o reads/!{name}.fastq.gz > !{name}.fastx.log");
+    if ("${Tool_for_Adapter_Removal}" eq "trimmomatic") {
+        runCmd("trimmomatic SE -threads ${task.cpus}  -phred\${quality} ${file1} reads/${name}.fastq.gz ILLUMINACLIP:adapter/adapter.fa:${seed_mismatches}:${palindrome_clip_threshold}:${simple_clip_threshold} MINLEN:${min_length} 2> ${name}.trimmomatic.log");
+    } elsif ("${Tool_for_Adapter_Removal}" eq "fastx_clipper") {
+        runCmd("fastx_clipper  -Q \$quality -a ${Adapter_Sequence} -l ${min_length} ${discard_non_clipped_text} -v -i ${file1} -o reads/${name}.fastq.gz > ${name}.fastx.log");
     }
 }
-if ("!{remove_previous_reads}" eq "true") {
-    my $currpath = Cwd::cwd();
-    my @paths = (split '/', $currpath);
+if ("${remove_previous_reads}" eq "true") {
+    my \$currpath = Cwd::cwd();
+    my @paths = (split '/', \$currpath);
     splice(@paths, -2);
-    my $workdir= join '/', @paths;
+    my \$workdir= join '/', @paths;
     splice(@paths, -1);
-    my $inputsdir = join '/', @paths;
-    $inputsdir .= "/work";
-    print "INFO: inputs reads will be removed if they are located in the $workdir $inputsdir\\n";
-    my @listOfFiles = `readlink -e !{file1} !{file2}`;
-    foreach my $targetFile (@listOfFiles){
-        if (index($targetFile, $workdir) != -1 || index($targetFile, $inputsdir) != -1) {
-            runCmd("rm -f $targetFile");
-            print "INFO: $targetFile deleted.\\n";
+    my \$inputsdir = join '/', @paths;
+    \$inputsdir .= "/work";
+    print "INFO: inputs reads will be removed if they are located in the \$workdir \$inputsdir\\n";
+    my @listOfFiles = `readlink -e ${file1} ${file2}`;
+    foreach my \$targetFile (@listOfFiles){
+        if (index(\$targetFile, \$workdir) != -1 || index(\$targetFile, \$inputsdir) != -1) {
+            runCmd("rm -f \$targetFile");
+            print "INFO: \$targetFile deleted.\\n";
         }
     }
 }
@@ -1119,15 +1167,15 @@ if ("!{remove_previous_reads}" eq "true") {
 
 ##Subroutines
 sub runCmd {
-    my ($com) = @_;
-    if ($com eq ""){
+    my (\$com) = @_;
+    if (\$com eq ""){
 		return "";
     }
-    my $error = system(@_);
-    if   ($error) { die "Command failed: $error $com\\n"; }
-    else          { print "Command successful: $com\\n"; }
+    my \$error = system(@_);
+    if   (\$error) { die "Command failed: \$error \$com\\n"; }
+    else          { print "Command successful: \$com\\n"; }
 }
-'''
+"""
 
 }
 
@@ -1143,8 +1191,8 @@ output:
  path "adapter_removal_summary.tsv"  ,emit:g257_11_outputFileTSV05_g_198 
  path "adapter_removal_detailed_summary.tsv" ,optional:true  ,emit:g257_11_outputFile11 
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 use List::Util qw[min max];
 use strict;
@@ -1161,100 +1209,100 @@ my %headerHash;
 my %headerText;
 my %headerTextDetail;
 
-my $i = 0;
-chomp( my $contents = `ls *.log` );
+my \$i = 0;
+chomp( my \$contents = `ls *.log` );
 
-my @files = split( /[\\n]+/, $contents );
-foreach my $file (@files) {
-    $i++;
-    my $mapOrder = "1";
-    if ($file =~ /(.*)\\.fastx\\.log/){
-        $file =~ /(.*)\\.fastx\\.log/;
-        my $mapper   = "fastx";
-        my $name = $1;    ##sample name
-        push( @header, $mapper );
+my @files = split( /[\\n]+/, \$contents );
+foreach my \$file (@files) {
+    \$i++;
+    my \$mapOrder = "1";
+    if (\$file =~ /(.*)\\.fastx\\.log/){
+        \$file =~ /(.*)\\.fastx\\.log/;
+        my \$mapper   = "fastx";
+        my \$name = \$1;    ##sample name
+        push( @header, \$mapper );
 
-        my $in;
-        my $out;
-        my $tooshort;
-        my $adapteronly;
-        my $noncliped;
-        my $Nreads;
+        my \$in;
+        my \$out;
+        my \$tooshort;
+        my \$adapteronly;
+        my \$noncliped;
+        my \$Nreads;
 
-        chomp( $in =`cat $file | grep 'Input:' | awk '{sum+=\\$2} END {print sum}'` );
-        chomp( $out =`cat $file | grep 'Output:' | awk '{sum+=\\$2} END {print sum}'` );
-        chomp( $tooshort =`cat $file | grep 'too-short reads' | awk '{sum+=\\$2} END {print sum}'`);
-        chomp( $adapteronly =`cat $file | grep 'adapter-only reads' | awk '{sum+=\\$2} END {print sum}'`);
-        chomp( $noncliped =`cat $file | grep 'non-clipped reads.' | awk '{sum+=\\$2} END {print sum}'`);
-        chomp( $Nreads =`cat $file | grep 'N reads.' | awk '{sum+=\\$2} END {print sum}'` );
+        chomp( \$in =`cat \$file | grep 'Input:' | awk '{sum+=\\\$2} END {print sum}'` );
+        chomp( \$out =`cat \$file | grep 'Output:' | awk '{sum+=\\\$2} END {print sum}'` );
+        chomp( \$tooshort =`cat \$file | grep 'too-short reads' | awk '{sum+=\\\$2} END {print sum}'`);
+        chomp( \$adapteronly =`cat \$file | grep 'adapter-only reads' | awk '{sum+=\\\$2} END {print sum}'`);
+        chomp( \$noncliped =`cat \$file | grep 'non-clipped reads.' | awk '{sum+=\\\$2} END {print sum}'`);
+        chomp( \$Nreads =`cat \$file | grep 'N reads.' | awk '{sum+=\\\$2} END {print sum}'` );
 
-        $tsv{$name}{$mapper} = [ $in, $out ];
-        $headerHash{$mapOrder} = $mapper;
-        $headerText{$mapOrder} = [ "Total Reads", "Reads After Adapter Removal" ];
-        $tsvDetail{$name}{$mapper} = [ $in, $tooshort, $adapteronly, $noncliped, $Nreads, $out ];
-        $headerTextDetail{$mapOrder} = ["Total Reads","Too-short reads","Adapter-only reads","Non-clipped reads","N reads","Reads After Adapter Removal"];
-    } elsif ($file =~ /(.*)\\.trimmomatic\\.log/){
-        $file =~ /(.*)\\.trimmomatic\\.log/;
-        my $mapper   = "trimmomatic";
-        my $name = $1;    ##sample name
-        push( @header, $mapper );
+        \$tsv{\$name}{\$mapper} = [ \$in, \$out ];
+        \$headerHash{\$mapOrder} = \$mapper;
+        \$headerText{\$mapOrder} = [ "Total Reads", "Reads After Adapter Removal" ];
+        \$tsvDetail{\$name}{\$mapper} = [ \$in, \$tooshort, \$adapteronly, \$noncliped, \$Nreads, \$out ];
+        \$headerTextDetail{\$mapOrder} = ["Total Reads","Too-short reads","Adapter-only reads","Non-clipped reads","N reads","Reads After Adapter Removal"];
+    } elsif (\$file =~ /(.*)\\.trimmomatic\\.log/){
+        \$file =~ /(.*)\\.trimmomatic\\.log/;
+        my \$mapper   = "trimmomatic";
+        my \$name = \$1;    ##sample name
+        push( @header, \$mapper );
         
-        my $in;
-        my $out;
+        my \$in;
+        my \$out;
 
-        if ( "!{mate}" eq "pair"){
-            chomp( $in =`cat $file | grep 'Input Read Pairs:' | awk '{sum+=\\$4} END {print sum}'` );
-            chomp( $out =`cat $file | grep 'Input Read Pairs:' | awk '{sum+=\\$7} END {print sum}'` );
+        if ( "${mate}" eq "pair"){
+            chomp( \$in =`cat \$file | grep 'Input Read Pairs:' | awk '{sum+=\\\$4} END {print sum}'` );
+            chomp( \$out =`cat \$file | grep 'Input Read Pairs:' | awk '{sum+=\\\$7} END {print sum}'` );
         } else {
-            chomp( $in =`cat $file | grep 'Input Reads:' | awk '{sum+=\\$3} END {print sum}'` );
-            chomp( $out =`cat $file | grep 'Input Reads:' | awk '{sum+=\\$5} END {print sum}'` );
+            chomp( \$in =`cat \$file | grep 'Input Reads:' | awk '{sum+=\\\$3} END {print sum}'` );
+            chomp( \$out =`cat \$file | grep 'Input Reads:' | awk '{sum+=\\\$5} END {print sum}'` );
         }
         
 
 
-        $tsv{$name}{$mapper} = [ $in, $out ];
-        $headerHash{$mapOrder} = $mapper;
-        $headerText{$mapOrder} = [ "Total Reads", "Reads After Adapter Removal" ];
+        \$tsv{\$name}{\$mapper} = [ \$in, \$out ];
+        \$headerHash{\$mapOrder} = \$mapper;
+        \$headerText{\$mapOrder} = [ "Total Reads", "Reads After Adapter Removal" ];
         
     }
     
 }
 
 my @mapOrderArray = ( keys %headerHash );
-my @sortedOrderArray = sort { $a <=> $b } @mapOrderArray;
+my @sortedOrderArray = sort { \$a <=> \$b } @mapOrderArray;
 
-my $summary          = "adapter_removal_summary.tsv";
-my $detailed_summary = "adapter_removal_detailed_summary.tsv";
-writeFile( $summary,          \\%headerText,       \\%tsv );
+my \$summary          = "adapter_removal_summary.tsv";
+my \$detailed_summary = "adapter_removal_detailed_summary.tsv";
+writeFile( \$summary,          \\%headerText,       \\%tsv );
 if (%headerTextDetail){
-    writeFile( $detailed_summary, \\%headerTextDetail, \\%tsvDetail );  
+    writeFile( \$detailed_summary, \\%headerTextDetail, \\%tsvDetail );  
 }
 
 sub writeFile {
-    my $summary    = $_[0];
-    my %headerText = %{ $_[1] };
-    my %tsv        = %{ $_[2] };
-    open( OUT, ">$summary" );
+    my \$summary    = \$_[0];
+    my %headerText = %{ \$_[1] };
+    my %tsv        = %{ \$_[2] };
+    open( OUT, ">\$summary" );
     print OUT "Sample\\t";
     my @headArr = ();
-    for my $mapOrder (@sortedOrderArray) {
-        push( @headArr, @{ $headerText{$mapOrder} } );
+    for my \$mapOrder (@sortedOrderArray) {
+        push( @headArr, @{ \$headerText{\$mapOrder} } );
     }
-    my $headArrAll = join( "\\t", @headArr );
-    print OUT "$headArrAll\\n";
+    my \$headArrAll = join( "\\t", @headArr );
+    print OUT "\$headArrAll\\n";
 
-    foreach my $name ( keys %tsv ) {
+    foreach my \$name ( keys %tsv ) {
         my @rowArr = ();
-        for my $mapOrder (@sortedOrderArray) {
-            push( @rowArr, @{ $tsv{$name}{ $headerHash{$mapOrder} } } );
+        for my \$mapOrder (@sortedOrderArray) {
+            push( @rowArr, @{ \$tsv{\$name}{ \$headerHash{\$mapOrder} } } );
         }
-        my $rowArrAll = join( "\\t", @rowArr );
-        print OUT "$name\\t$rowArrAll\\n";
+        my \$rowArrAll = join( "\\t", @rowArr );
+        print OUT "\$name\\t\$rowArrAll\\n";
     }
     close(OUT);
 }
 
-'''
+"""
 }
 
 //* @style @condition:{single_or_paired_end_reads="single", barcode_pattern1,remove_duplicates_based_on_UMI}, {single_or_paired_end_reads="pair", barcode_pattern1,barcode_pattern2}
@@ -1270,7 +1318,7 @@ output:
  tuple val(name), file("result/*.fastq.gz")  ,emit:g257_23_reads00_g257_19 
  path "${name}.*.log"  ,emit:g257_23_log_file10_g257_24 
 
-container 'quay.io/viascientific/fastq_preprocessing:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/fastq_preprocessing:1.0" : "quay.io/viascientific/fastq_preprocessing:1.0" }"
 
 when:
 params.run_UMIextract == "yes" 
@@ -1349,7 +1397,7 @@ errorStrategy 'retry'
 when:
 (params.run_Trimmer && (params.run_Trimmer == "yes")) || !params.run_Trimmer
 
-shell:
+script:
 phred = params.Adapter_Trimmer_Quality_Module_Trimmer.phred
 single_or_paired_end_reads = params.Adapter_Trimmer_Quality_Module_Trimmer.single_or_paired_end_reads
 trim_length_5prime = params.Adapter_Trimmer_Quality_Module_Trimmer.trim_length_5prime
@@ -1367,7 +1415,7 @@ file2 = ""
 if (mate == "pair") {file2 =  reads[1] }
 rawFile1 = "_length_check1.fastq"
 rawFile2 = "_length_check2.fastq"
-'''
+"""
 #!/usr/bin/env perl
  use List::Util qw[min max];
  use strict;
@@ -1377,44 +1425,44 @@ rawFile2 = "_length_check2.fastq"
  use Cwd qw();
  
 runCmd("mkdir reads");
-runCmd("zcat !{file1} | head -n 100 > !{rawFile1}");
-if ("!{mate}" eq "pair") {
-	runCmd("zcat !{file2} | head -n 100 > !{rawFile2}");
+runCmd("zcat ${file1} | head -n 100 > ${rawFile1}");
+if ("${mate}" eq "pair") {
+	runCmd("zcat ${file2} | head -n 100 > ${rawFile2}");
 }
-my $file1 = "";
-my $file2 = "";
-if ("!{mate}" eq "pair") {
-    $file1 = "!{file1}";
-    $file2 = "!{file2}";
-    my $trim1 = "!{trim_length_5prime_R1}:!{trim_length_3prime_R1}";
-    my $trim2 = "!{trim_length_5prime_R2}:!{trim_length_3prime_R2}";
-    my $len=getLength("!{rawFile1}");
-    print "length of $file1: $len\\n";
-    trimFiles($file1, $trim1, $len);
-    my $len=getLength("!{rawFile2}");
-    print "INFO: length of $file2: $len\\n";
-    trimFiles($file2, $trim2, $len);
+my \$file1 = "";
+my \$file2 = "";
+if ("${mate}" eq "pair") {
+    \$file1 = "${file1}";
+    \$file2 = "${file2}";
+    my \$trim1 = "${trim_length_5prime_R1}:${trim_length_3prime_R1}";
+    my \$trim2 = "${trim_length_5prime_R2}:${trim_length_3prime_R2}";
+    my \$len=getLength("${rawFile1}");
+    print "length of \$file1: \$len\\n";
+    trimFiles(\$file1, \$trim1, \$len);
+    my \$len=getLength("${rawFile2}");
+    print "INFO: length of \$file2: \$len\\n";
+    trimFiles(\$file2, \$trim2, \$len);
 } else {
-    $file1 = "!{file1}";
-    my $trim1 = "!{trim_length_5prime}:!{trim_length_3prime}";
-    my $len=getLength("!{rawFile1}");
-    print "INFO: length of file1: $len\\n";
-    trimFiles($file1, $trim1, $len);
+    \$file1 = "${file1}";
+    my \$trim1 = "${trim_length_5prime}:${trim_length_3prime}";
+    my \$len=getLength("${rawFile1}");
+    print "INFO: length of file1: \$len\\n";
+    trimFiles(\$file1, \$trim1, \$len);
 }
-if ("!{remove_previous_reads}" eq "true") {
-    my $currpath = Cwd::cwd();
-    my @paths = (split '/', $currpath);
+if ("${remove_previous_reads}" eq "true") {
+    my \$currpath = Cwd::cwd();
+    my @paths = (split '/', \$currpath);
     splice(@paths, -2);
-    my $workdir= join '/', @paths;
+    my \$workdir= join '/', @paths;
     splice(@paths, -1);
-    my $inputsdir= join '/', @paths;
-    $inputsdir .= "/inputs";
+    my \$inputsdir= join '/', @paths;
+    \$inputsdir .= "/inputs";
     print "INFO: inputs reads will be removed if they are located in the workdir inputsdir\\n";
-    my @listOfFiles = `readlink -e !{file1} !{file2}`;
-    foreach my $targetFile (@listOfFiles){
-        if (index($targetFile, $workdir) != -1 || index($targetFile, $inputsdir) != -1) {
-            runCmd("rm -f $targetFile");
-            print "INFO: $targetFile deleted.\\n";
+    my @listOfFiles = `readlink -e ${file1} ${file2}`;
+    foreach my \$targetFile (@listOfFiles){
+        if (index(\$targetFile, \$workdir) != -1 || index(\$targetFile, \$inputsdir) != -1) {
+            runCmd("rm -f \$targetFile");
+            print "INFO: \$targetFile deleted.\\n";
         }
     }
 }
@@ -1423,28 +1471,28 @@ if ("!{remove_previous_reads}" eq "true") {
 
 sub trimFiles
 {
-  my ($file, $trim, $len)=@_;
-    my @nts=split(/[,:\\s\\t]+/,$trim);
-    my $inpfile="";
-    my $com="";
-    my $i=1;
-    my $outfile="";
-    my $param="";
-    my $quality="-Q!{phred}";
+  my (\$file, \$trim, \$len)=@_;
+    my @nts=split(/[,:\\s\\t]+/,\$trim);
+    my \$inpfile="";
+    my \$com="";
+    my \$i=1;
+    my \$outfile="";
+    my \$param="";
+    my \$quality="-Q${phred}";
 
     if (scalar(@nts)==2)
     {
-      $param = "-f ".($nts[0]+1) if (exists($nts[0]) && $nts[0] >= 0 );
-      $param .= " -l ".($len-$nts[1]) if (exists($nts[0]) && $nts[1] > 0 );
-      $outfile="reads/$file";  
-      $com="gunzip -c $file | fastx_trimmer $quality -v $param -z -o $outfile  > !{name}.fastx_trimmer.log" if ((exists($nts[0]) && $nts[0] > 0) || (exists($nts[0]) && $nts[1] > 0 ));
-      print "INFO: $com\\n";
-      if ($com eq ""){
-          print "INFO: Trimmer skipped for $file \\n";
-          runCmd("mv $file reads/.");
+      \$param = "-f ".(\$nts[0]+1) if (exists(\$nts[0]) && \$nts[0] >= 0 );
+      \$param .= " -l ".(\$len-\$nts[1]) if (exists(\$nts[0]) && \$nts[1] > 0 );
+      \$outfile="reads/\$file";  
+      \$com="gunzip -c \$file | fastx_trimmer \$quality -v \$param -z -o \$outfile  > ${name}.fastx_trimmer.log" if ((exists(\$nts[0]) && \$nts[0] > 0) || (exists(\$nts[0]) && \$nts[1] > 0 ));
+      print "INFO: \$com\\n";
+      if (\$com eq ""){
+          print "INFO: Trimmer skipped for \$file \\n";
+          runCmd("mv \$file reads/.");
       } else {
-          runCmd("$com");
-          print "INFO: Trimmer executed for $file \\n";
+          runCmd("\$com");
+          print "INFO: Trimmer executed for \$file \\n";
       }
     }
 
@@ -1454,35 +1502,35 @@ sub trimFiles
 
 sub getLength
 {
-   my ($filename)=@_;
-   open (IN, $filename);
-   my $j=1;
-   my $len=0;
-   while(my $line=<IN>)
+   my (\$filename)=@_;
+   open (IN, \$filename);
+   my \$j=1;
+   my \$len=0;
+   while(my \$line=<IN>)
    {
-     chomp($line);
-     if ($j >50) { last;}
-     if ($j%4==0)
+     chomp(\$line);
+     if (\$j >50) { last;}
+     if (\$j%4==0)
      {
-        $len=length($line);
+        \$len=length(\$line);
      }
-     $j++;
+     \$j++;
    }
    close(IN);
-   return $len;
+   return \$len;
 }
 
 sub runCmd {
-    my ($com) = @_;
-    if ($com eq ""){
+    my (\$com) = @_;
+    if (\$com eq ""){
 		return "";
     }
-    my $error = system(@_);
-    if   ($error) { die "Command failed: $error $com\\n"; }
-    else          { print "Command successful: $com\\n"; }
+    my \$error = system(@_);
+    if   (\$error) { die "Command failed: \$error \$com\\n"; }
+    else          { print "Command successful: \$com\\n"; }
 }
 
-'''
+"""
 
 }
 
@@ -1496,8 +1544,8 @@ input:
 output:
  path "trimmer_summary.tsv"  ,emit:g257_21_outputFileTSV06_g_198 
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 use List::Util qw[min max];
 use strict;
@@ -1514,60 +1562,60 @@ my %headerHash;
 my %headerText;
 my %headerTextDetail;
 
-my $i = 0;
-chomp( my $contents = `ls *.log` );
+my \$i = 0;
+chomp( my \$contents = `ls *.log` );
 
-my @files = split( /[\\n]+/, $contents );
-foreach my $file (@files) {
-    $i++;
-    my $mapOrder = "1";
-    if ($file =~ /(.*)\\.fastx_trimmer\\.log/){
-        $file =~ /(.*)\\.fastx_trimmer\\.log/;
-        my $mapper   = "fastx_trimmer";
-        my $name = $1;    ##sample name
-        push( @header, $mapper );
-        my $in;
-        my $out;
-        chomp( $in =`cat $file | grep 'Input:' | awk '{sum+=\\$2} END {print sum}'` );
-        chomp( $out =`cat $file | grep 'Output:' | awk '{sum+=\\$2} END {print sum}'` );
+my @files = split( /[\\n]+/, \$contents );
+foreach my \$file (@files) {
+    \$i++;
+    my \$mapOrder = "1";
+    if (\$file =~ /(.*)\\.fastx_trimmer\\.log/){
+        \$file =~ /(.*)\\.fastx_trimmer\\.log/;
+        my \$mapper   = "fastx_trimmer";
+        my \$name = \$1;    ##sample name
+        push( @header, \$mapper );
+        my \$in;
+        my \$out;
+        chomp( \$in =`cat \$file | grep 'Input:' | awk '{sum+=\\\$2} END {print sum}'` );
+        chomp( \$out =`cat \$file | grep 'Output:' | awk '{sum+=\\\$2} END {print sum}'` );
 
-        $tsv{$name}{$mapper} = [ $in, $out ];
-        $headerHash{$mapOrder} = $mapper;
-        $headerText{$mapOrder} = [ "Total Reads", "Reads After Trimmer" ];
+        \$tsv{\$name}{\$mapper} = [ \$in, \$out ];
+        \$headerHash{\$mapOrder} = \$mapper;
+        \$headerText{\$mapOrder} = [ "Total Reads", "Reads After Trimmer" ];
     }
 }
 
 my @mapOrderArray = ( keys %headerHash );
-my @sortedOrderArray = sort { $a <=> $b } @mapOrderArray;
+my @sortedOrderArray = sort { \$a <=> \$b } @mapOrderArray;
 
-my $summary          = "trimmer_summary.tsv";
-writeFile( $summary,          \\%headerText,       \\%tsv );
+my \$summary          = "trimmer_summary.tsv";
+writeFile( \$summary,          \\%headerText,       \\%tsv );
 
 sub writeFile {
-    my $summary    = $_[0];
-    my %headerText = %{ $_[1] };
-    my %tsv        = %{ $_[2] };
-    open( OUT, ">$summary" );
+    my \$summary    = \$_[0];
+    my %headerText = %{ \$_[1] };
+    my %tsv        = %{ \$_[2] };
+    open( OUT, ">\$summary" );
     print OUT "Sample\\t";
     my @headArr = ();
-    for my $mapOrder (@sortedOrderArray) {
-        push( @headArr, @{ $headerText{$mapOrder} } );
+    for my \$mapOrder (@sortedOrderArray) {
+        push( @headArr, @{ \$headerText{\$mapOrder} } );
     }
-    my $headArrAll = join( "\\t", @headArr );
-    print OUT "$headArrAll\\n";
+    my \$headArrAll = join( "\\t", @headArr );
+    print OUT "\$headArrAll\\n";
 
-    foreach my $name ( keys %tsv ) {
+    foreach my \$name ( keys %tsv ) {
         my @rowArr = ();
-        for my $mapOrder (@sortedOrderArray) {
-            push( @rowArr, @{ $tsv{$name}{ $headerHash{$mapOrder} } } );
+        for my \$mapOrder (@sortedOrderArray) {
+            push( @rowArr, @{ \$tsv{\$name}{ \$headerHash{\$mapOrder} } } );
         }
-        my $rowArrAll = join( "\\t", @rowArr );
-        print OUT "$name\\t$rowArrAll\\n";
+        my \$rowArrAll = join( "\\t", @rowArr );
+        print OUT "\$name\\t\$rowArrAll\\n";
     }
     close(OUT);
 }
 
-'''
+"""
 }
 
 //* params.run_Quality_Filtering =   "no"   //* @dropdown @options:"yes","no" @show_settings:"Quality_Filtering"
@@ -1591,7 +1639,7 @@ output:
 when:
 (params.run_Quality_Filtering && (params.run_Quality_Filtering == "yes")) || !params.run_Quality_Filtering    
 
-shell:
+script:
 tool = params.Adapter_Trimmer_Quality_Module_Quality_Filtering.tool
 phred = params.Adapter_Trimmer_Quality_Module_Quality_Filtering.phred
 window_size = params.Adapter_Trimmer_Quality_Module_Quality_Filtering.window_size
@@ -1614,7 +1662,7 @@ if (nameAll.contains('.gz')) {
     file1 =  nameArray[0] 
     if (mate == "pair") {file2 =  nameArray[1]}
 } 
-'''
+"""
 #!/usr/bin/env perl
  use List::Util qw[min max];
  use strict;
@@ -1624,160 +1672,61 @@ if (nameAll.contains('.gz')) {
  use Cwd qw();
  
 runCmd("mkdir reads unpaired");
-my $param = "SLIDINGWINDOW:"."!{window_size}".":"."!{required_quality_for_window_trimming}";
-$param.=" LEADING:"."!{leading}";
-$param.=" TRAILING:"."!{trailing}";
-$param.=" MINLEN:"."!{minlen}";
+my \$param = "SLIDINGWINDOW:"."${window_size}".":"."${required_quality_for_window_trimming}";
+\$param.=" LEADING:"."${leading}";
+\$param.=" TRAILING:"."${trailing}";
+\$param.=" MINLEN:"."${minlen}";
 
-my $quality="!{phred}";
+my \$quality="${phred}";
 
-print "INFO: fastq quality: $quality\\n";
+print "INFO: fastq quality: \$quality\\n";
      
-if ("!{tool}" eq "trimmomatic") {
-    if ("!{mate}" eq "pair") {
-        runCmd("trimmomatic PE -phred${quality} !{file1} !{file2} reads/!{name}.1.fastq.gz unpaired/!{name}.1.fastq.unpaired.gz reads/!{name}.2.fastq.gz unpaired/!{name}.2.fastq.unpaired.gz $param 2> !{name}.trimmomatic_quality.log");
+if ("${tool}" eq "trimmomatic") {
+    if ("${mate}" eq "pair") {
+        runCmd("trimmomatic PE -phred\${quality} ${file1} ${file2} reads/${name}.1.fastq.gz unpaired/${name}.1.fastq.unpaired.gz reads/${name}.2.fastq.gz unpaired/${name}.2.fastq.unpaired.gz \$param 2> ${name}.trimmomatic_quality.log");
     } else {
-        runCmd("trimmomatic SE -phred${quality} !{file1} reads/!{name}.fastq.gz $param 2> !{name}.trimmomatic_quality.log");
+        runCmd("trimmomatic SE -phred\${quality} ${file1} reads/${name}.fastq.gz \$param 2> ${name}.trimmomatic_quality.log");
     }
-} elsif ("!{tool}" eq "fastx") {
-    if ("!{mate}" eq "pair") {
+} elsif ("${tool}" eq "fastx") {
+    if ("${mate}" eq "pair") {
         print("WARNING: Fastx option is not suitable for paired reads. This step will be skipped.");
-        runCmd("mv !{file1} !{file2} reads/.");
+        runCmd("mv ${file1} ${file2} reads/.");
     } else {
-        runCmd("fastq_quality_filter  -Q $quality -q !{minQuality} -p !{minPercent} -v -i !{file1} -o reads/!{name}.fastq.gz > !{name}.fastx_quality.log");
+        runCmd("fastq_quality_filter  -Q \$quality -q ${minQuality} -p ${minPercent} -v -i ${file1} -o reads/${name}.fastq.gz > ${name}.fastx_quality.log");
     }
 }
-if ("!{remove_previous_reads}" eq "true") {
-    my $currpath = Cwd::cwd();
-    my @paths = (split '/', $currpath);
+if ("${remove_previous_reads}" eq "true") {
+    my \$currpath = Cwd::cwd();
+    my @paths = (split '/', \$currpath);
     splice(@paths, -2);
-    my $workdir= join '/', @paths;
+    my \$workdir= join '/', @paths;
     splice(@paths, -1);
-    my $inputsdir= join '/', @paths;
-    $inputsdir .= "/inputs";
+    my \$inputsdir= join '/', @paths;
+    \$inputsdir .= "/inputs";
     print "INFO: inputs reads will be removed if they are located in the workdir inputsdir\\n";
-    my @listOfFiles = `readlink -e !{file1} !{file2}`;
-    foreach my $targetFile (@listOfFiles){
-        if (index($targetFile, $workdir) != -1 || index($targetFile, $inputsdir) != -1) {
-            runCmd("rm -f $targetFile");
-            print "INFO: $targetFile deleted.\\n";
+    my @listOfFiles = `readlink -e ${file1} ${file2}`;
+    foreach my \$targetFile (@listOfFiles){
+        if (index(\$targetFile, \$workdir) != -1 || index(\$targetFile, \$inputsdir) != -1) {
+            runCmd("rm -f \$targetFile");
+            print "INFO: \$targetFile deleted.\\n";
         }
     }
 }
 
 ##Subroutines
 sub runCmd {
-    my ($com) = @_;
-    if ($com eq ""){
+    my (\$com) = @_;
+    if (\$com eq ""){
 		return "";
     }
-    my $error = system(@_);
-    if   ($error) { die "Command failed: $error $com\\n"; }
-    else          { print "Command successful: $com\\n"; }
+    my \$error = system(@_);
+    if   (\$error) { die "Command failed: \$error \$com\\n"; }
+    else          { print "Command successful: \$com\\n"; }
 }
 
 
-'''
+"""
 
-}
-
-
-process Adapter_Trimmer_Quality_Module_Quality_Filtering_Summary {
-
-input:
- path logfile
- val mate
-
-output:
- path "quality_filter_summary.tsv"  ,emit:g257_16_outputFileTSV07_g_198 
-
-shell:
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use strict;
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage;
-use Data::Dumper;
-
-my @header;
-my %all_files;
-my %tsv;
-my %headerHash;
-my %headerText;
-
-my $i = 0;
-chomp( my $contents = `ls *.log` );
-my @files = split( /[\\n]+/, $contents );
-foreach my $file (@files) {
-    $i++;
-    my $mapper   = "";
-    my $mapOrder = "1";
-    if ($file =~ /(.*)\\.fastx_quality\\.log/){
-        $mapper   = "fastx";
-        $file =~ /(.*)\\.fastx_quality\\.log/;
-        my $name = $1;    ##sample name
-        push( @header, $mapper );
-        my $in;
-        my $out;
-        chomp( $in =`cat $file | grep 'Input:' | awk '{sum+=\\$2} END {print sum}'` );
-        chomp( $out =`cat $file | grep 'Output:' | awk '{sum+=\\$2} END {print sum}'` );
-        $tsv{$name}{$mapper} = [ $in, $out ];
-        $headerHash{$mapOrder} = $mapper;
-        $headerText{$mapOrder} = [ "Total Reads", "Reads After Quality Filtering" ];
-    } elsif ($file =~ /(.*)\\.trimmomatic_quality\\.log/){
-        $mapper   = "trimmomatic";
-        $file =~ /(.*)\\.trimmomatic_quality\\.log/;
-        my $name = $1;    ##sample name
-        push( @header, $mapper );
-        my $in;
-        my $out;
-        if ( "!{mate}" eq "pair"){
-            chomp( $in =`cat $file | grep 'Input Read Pairs:' | awk '{sum+=\\$4} END {print sum}'` );
-            chomp( $out =`cat $file | grep 'Input Read Pairs:' | awk '{sum+=\\$7} END {print sum}'` );
-        } else {
-            chomp( $in =`cat $file | grep 'Input Reads:' | awk '{sum+=\\$3} END {print sum}'` );
-            chomp( $out =`cat $file | grep 'Input Reads:' | awk '{sum+=\\$5} END {print sum}'` );
-        }
-        $tsv{$name}{$mapper} = [ $in, $out ];
-        $headerHash{$mapOrder} = $mapper;
-        $headerText{$mapOrder} = [ "Total Reads", "Reads After Quality Filtering" ];
-    }
-    
-}
-
-my @mapOrderArray = ( keys %headerHash );
-my @sortedOrderArray = sort { $a <=> $b } @mapOrderArray;
-
-my $summary          = "quality_filter_summary.tsv";
-writeFile( $summary,          \\%headerText,       \\%tsv );
-
-sub writeFile {
-    my $summary    = $_[0];
-    my %headerText = %{ $_[1] };
-    my %tsv        = %{ $_[2] };
-    open( OUT, ">$summary" );
-    print OUT "Sample\\t";
-    my @headArr = ();
-    for my $mapOrder (@sortedOrderArray) {
-        push( @headArr, @{ $headerText{$mapOrder} } );
-    }
-    my $headArrAll = join( "\\t", @headArr );
-    print OUT "$headArrAll\\n";
-
-    foreach my $name ( keys %tsv ) {
-        my @rowArr = ();
-        for my $mapOrder (@sortedOrderArray) {
-            push( @rowArr, @{ $tsv{$name}{ $headerHash{$mapOrder} } } );
-        }
-        my $rowArrAll = join( "\\t", @rowArr );
-        print OUT "$name\\t$rowArrAll\\n";
-    }
-    close(OUT);
-}
-
-'''
 }
 
 //* params.bowtie_index =  ""  //* @input
@@ -1872,7 +1821,7 @@ input:
  path star_index
 
 output:
- tuple val(name), file("final_reads/*.gz")  ,emit:g256_46_reads01_g248_36 
+ tuple val(name), file("final_reads/*.gz")  ,emit:g256_46_reads01_g250_26 
  tuple val(name), file("bowfiles/?*") ,optional:true  ,emit:g256_46_bowfiles10_g256_26 
  path "*/*_sorted.bam" ,optional:true  ,emit:g256_46_bam_file20_g256_44 
  path "*/*_sorted.bam.bai" ,optional:true  ,emit:g256_46_bam_index31_g256_44 
@@ -1883,7 +1832,7 @@ output:
  path "*/*.bw" ,optional:true  ,emit:g256_46_bigWig_file88 
  path "*/*.{out,tab}" ,optional:true  ,emit:g256_46_outputFile99 
 
-container 'quay.io/viascientific/sequential_mapping:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/sequential_mapping:1.0" : "quay.io/viascientific/sequential_mapping:1.0" }"
 
 when:
 params.run_Sequential_Mapping == "yes"
@@ -2029,7 +1978,7 @@ if [ -n "${mappingList}" ]; then
                 fi
             else
                 if [ "\${alignersListAr[\$k-1]}" == "bowtie2" ]; then
-                    bowtie2 \${paramsListAr[\$k-1]} -x \${wrkDir}/\${indexesListAr[\$k-1]}\${basename} --no-unal --un-gz unmapped/${name}.unmapped.fastq -U ${name}.fastq.gz --al-gz ${name}.fq.mapped.gz -S \${rna_set}_${name}_alignment.sam 2>&1 | tee \${k2}_${name}.bow_\${rna_set}  
+                    bowtie2 \${paramsListAr[\$k-1]} -x \${wrkDir}/\${indexesListAr[\$k-1]}\${basename} --no-unal --un-gz unmapped/${name}.unmapped.fastq.gz -U ${name}.fastq.gz --al-gz ${name}.fq.mapped.gz -S \${rna_set}_${name}_alignment.sam 2>&1 | tee \${k2}_${name}.bow_\${rna_set}  
                 	samtools view -bT \${fasta} \${rna_set}_${name}_alignment.sam > \${rna_set}_${name}_alignment.bam && rm -f \${rna_set}_${name}_alignment.sam
                 elif [ "\${alignersListAr[\$k-1]}" == "STAR" ]; then
                     STAR \${paramsListAr[\$k-1]}  --genomeDir \$genomeDir --readFilesCommand zcat --readFilesIn ${name}.fastq.gz --outSAMtype BAM SortedByCoordinate  --outFileNamePrefix ${name}.star --outReadsUnmapped Fastx
@@ -2232,348 +2181,6 @@ done
 }
 
 
-process Sequential_Mapping_Module_Sequential_Mapping_Bam_Dedup_count {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.counts.tsv$/) "Sequential_Mapping_Bam_dedup_count/$filename"}
-input:
- path bam
- path index
- path bowtie_index
- path bowtie2_index
- path star_index
- path commondb
-
-output:
- path "*.counts.tsv"  ,emit:g256_45_outputFileTSV00 
-
-shell:
-mappingListQuoteSep = mapList.collect{ '"' + it + '"'}.join(",")
-rawIndexList = indexList.collect{ '"' + it + '"'}.join(",")
-selectSeqListQuote = selectSequenceList.collect{ '"' + it + '"'}.join(",")
-alignerListQuote = alignerList.collect{ '"' + it + '"'}.join(",")
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage;
-use Data::Dumper;
-
-my @header;
-my @header_antisense;
-my @header_sense;
-my %all_files;
-my %sense_files;
-my %antisense_files;
-
-my @mappingList = (!{mappingListQuoteSep});
-my @rawIndexList = (!{rawIndexList});
-my @selectSeqList = (!{selectSeqListQuote});
-my @alignerList = (!{alignerListQuote});
-
-my %indexHash;
-my %selectSeqHash;
-my %alignerHash;
-my $dedup = "";
-@indexHash{@mappingList} = @rawIndexList;
-@selectSeqHash{@mappingList} = @selectSeqList;
-@alignerHash{@mappingList} = @alignerList;
-
-chomp(my $contents = `ls *.bam`);
-my @files = split(/[\\n]+/, $contents);
-foreach my $file (@files){
-        $file=~/(.*)@(.*)_sorted(.*)\\.bam/;
-        my $mapper = $1; 
-        my $name = $2; ##header
-        #print $3;
-        if ($3 eq ".dedup"){
-            $dedup = ".dedup";
-        }
-        if ($name=~/_antisense$/){
-        	push(@header_antisense, $name) unless grep{$_ eq $name} @header_antisense; #mapped element header
-        	$antisense_files{$mapper} .= $file." ";
-        }
-        elsif ($name=~/_sense$/){
-        	push(@header_sense, $name) unless grep{$_ eq $name} @header_sense; #mapped element header
-        	$sense_files{$mapper} .= $file." ";
-        }
-        else{
-			push(@header, $name) unless grep{$_ eq $name} @header; #mapped element header
-	        $all_files{$mapper} .= $file." ";
-        }
-}
-
-runCov(\\%all_files, \\@header, \\@indexHash, "", $dedup);
-runCov(\\%sense_files, \\@header_sense, \\@indexHash, "sense", $dedup);
-runCov(\\%antisense_files, \\@header_antisense, \\@indexHash, "antisense", $dedup);
-
-sub runCov {
-	my ( \$files, \$header, \$indexHash, \$sense_antisense, \$dedup) = @_;
-	open OUT, ">header".\$sense_antisense.".tsv";
-	print OUT join ("\\t", "id","len",@{\$header}),"\\n";
-	close OUT;
-	my $par = "";
-	if ($sense_antisense=~/^sense\$/){
-      $par = "-s";
-    }elsif($sense_antisense=~/^antisense\$/){
-      $par = "-S";
-    }
-	
-	foreach my $key (sort keys %{\$files}) {  
-	   my $bamFiles = ${\$files}{$key};
-	   
-	   my $prefix = ${indexHash}{$key};
-	   my $selectedSeq = ${selectSeqHash}{$key};
-	   my $aligner = ${alignerHash}{$key};
-	   if ($selectedSeq eq "genome"){
-	   	  if ($aligner eq "bowtie"){
-	   		$basename = `basename $prefix/*.rev.1.ebwt | cut -d. -f1`;
-	   	  } elsif ($aligner eq "bowtie2"){
-	   		$basename = `basename $prefix/*.rev.1.bt2 | cut -d. -f1`;
-	   	  } elsif ($aligner eq "STAR"){
-	   	    $basename = `basename $prefix/*.gtf | cut -d. -f1`;
-	   	  }
-	   	  $basename =~ s|\\s*$||;
-	   	  $prefix = $prefix."/".$basename;
-	   }  elsif($selectedSeq eq "custom"){
-	   	  if (substr($prefix, 0, length("s3")) eq "s3"){
-	   	  	 my $filename = (split '/', $prefix)[-1];
-	   	  	 $filename =~ s/\\.fa//;
-	   	  	 $prefix = "custom_seqs/${key}/${filename}";
-	   	  	 print "new prefix $prefix\\n";
-	   	  }
-       }
-	   
-		unless (-e $prefix.".bed") {
-            print "2: bed not found run makeBed\\n";
-                if (-e $prefix.".fa") {
-                    makeBed($prefix.".fa", $key, $prefix.".bed");
-                } elsif(-e $prefix.".fasta"){
-                    makeBed($prefix.".fasta", $key, $prefix.".bed");
-                }
-        }
-	    
-		my $com =  "bedtools multicov $par -bams $bamFiles -bed ".$prefix.".bed > $key${dedup}${sense_antisense}.counts.tmp\\n";
-        print $com;
-        `$com`;
-        my $iniResColumn = int(countColumn($prefix.".bed")) + 1;
-	    `awk -F \\"\\\\t\\" \\'{a=\\"\\";for (i=$iniResColumn;i<=NF;i++){a=a\\"\\\\t\\"\\$i;} print \\$4\\"\\\\t\\"(\\$3-\\$2)\\"\\"a}\\' $key${dedup}${sense_antisense}.counts.tmp> $key${dedup}${sense_antisense}.counts.tsv`;
-	    `sort -k3,3nr $key${dedup}${sense_antisense}.counts.tsv>$key${dedup}${sense_antisense}.sorted.tsv`;
-        `cat header${sense_antisense}.tsv $key${dedup}${sense_antisense}.sorted.tsv> $key${dedup}${sense_antisense}.counts.tsv`;
-	}
-}
-
-sub countColumn {
-    my ( \$file) = @_;
-    open(IN, \$file);
-    my $line=<IN>;
-    chomp($line);
-    my @cols = split('\\t', $line);
-    my $n = @cols;
-    close OUT;
-    return $n;
-}
-
-sub makeBed {
-    my ( \$fasta, \$type, \$bed) = @_;
-    print "makeBed $fasta\\n";
-    print "makeBed $bed\\n";
-    open OUT, ">$bed";
-    open(IN, \$fasta);
-    my $name="";
-    my $seq="";
-    my $i=0;
-    while(my $line=<IN>){
-        chomp($line);
-        if($line=~/^>(.*)/){
-            $i++ if (length($seq)>0);
-            print OUT "$name\\t1\\t".length($seq)."\\t$name\\t0\\t+\\n" if (length($seq)>0); 
-            $name="$1";
-            $seq="";
-        } elsif($line=~/[ACGTNacgtn]+/){
-            $seq.=$line;
-        }
-    }
-    $name=~s/\\r//g;
-    print OUT "$name\\t1\\t".length($seq)."\\t$name\\t0\\t+\\n" if (length($seq)>0); 
-    close OUT;
-}
-
-'''
-}
-
-
-process Sequential_Mapping_Module_Sequential_Mapping_Bam_count {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.counts.tsv$/) "Sequential_Mapping_Bam_count/$filename"}
-input:
- path bam
- path index
- path bowtie_index
- path bowtie2_index
- path star_index
- path commondb
-
-output:
- path "*.counts.tsv"  ,emit:g256_44_outputFileTSV00 
-
-shell:
-mappingListQuoteSep = mapList.collect{ '"' + it + '"'}.join(",")
-rawIndexList = indexList.collect{ '"' + it + '"'}.join(",")
-selectSeqListQuote = selectSequenceList.collect{ '"' + it + '"'}.join(",")
-alignerListQuote = alignerList.collect{ '"' + it + '"'}.join(",")
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage;
-use Data::Dumper;
-
-my @header;
-my @header_antisense;
-my @header_sense;
-my %all_files;
-my %sense_files;
-my %antisense_files;
-
-my @mappingList = (!{mappingListQuoteSep});
-my @rawIndexList = (!{rawIndexList});
-my @selectSeqList = (!{selectSeqListQuote});
-my @alignerList = (!{alignerListQuote});
-
-my %indexHash;
-my %selectSeqHash;
-my %alignerHash;
-my $dedup = "";
-@indexHash{@mappingList} = @rawIndexList;
-@selectSeqHash{@mappingList} = @selectSeqList;
-@alignerHash{@mappingList} = @alignerList;
-
-chomp(my $contents = `ls *.bam`);
-my @files = split(/[\\n]+/, $contents);
-foreach my $file (@files){
-        $file=~/(.*)@(.*)_sorted(.*)\\.bam/;
-        my $mapper = $1; 
-        my $name = $2; ##header
-        #print $3;
-        if ($3 eq ".dedup"){
-            $dedup = ".dedup";
-        }
-        if ($name=~/_antisense$/){
-        	push(@header_antisense, $name) unless grep{$_ eq $name} @header_antisense; #mapped element header
-        	$antisense_files{$mapper} .= $file." ";
-        }
-        elsif ($name=~/_sense$/){
-        	push(@header_sense, $name) unless grep{$_ eq $name} @header_sense; #mapped element header
-        	$sense_files{$mapper} .= $file." ";
-        }
-        else{
-			push(@header, $name) unless grep{$_ eq $name} @header; #mapped element header
-	        $all_files{$mapper} .= $file." ";
-        }
-}
-
-runCov(\\%all_files, \\@header, \\@indexHash, "", $dedup);
-runCov(\\%sense_files, \\@header_sense, \\@indexHash, "sense", $dedup);
-runCov(\\%antisense_files, \\@header_antisense, \\@indexHash, "antisense", $dedup);
-
-sub runCov {
-	my ( \$files, \$header, \$indexHash, \$sense_antisense, \$dedup) = @_;
-	open OUT, ">header".\$sense_antisense.".tsv";
-	print OUT join ("\\t", "id","len",@{\$header}),"\\n";
-	close OUT;
-	my $par = "";
-	if ($sense_antisense=~/^sense\$/){
-      $par = "-s";
-    }elsif($sense_antisense=~/^antisense\$/){
-      $par = "-S";
-    }
-	
-	foreach my $key (sort keys %{\$files}) {  
-	   my $bamFiles = ${\$files}{$key};
-	   
-	   my $prefix = ${indexHash}{$key};
-	   my $selectedSeq = ${selectSeqHash}{$key};
-	   my $aligner = ${alignerHash}{$key};
-	   if ($selectedSeq eq "genome"){
-	   	  if ($aligner eq "bowtie"){
-	   		$basename = `basename $prefix/*.rev.1.ebwt | cut -d. -f1`;
-	   	  } elsif ($aligner eq "bowtie2"){
-	   		$basename = `basename $prefix/*.rev.1.bt2 | cut -d. -f1`;
-	   	  } elsif ($aligner eq "STAR"){
-	   	    $basename = `basename $prefix/*.gtf | cut -d. -f1`;
-	   	  }
-	   	  $basename =~ s|\\s*$||;
-	   	  $prefix = $prefix."/".$basename;
-	   }  elsif($selectedSeq eq "custom"){
-	   	  if (substr($prefix, 0, length("s3")) eq "s3"){
-	   	  	 my $filename = (split '/', $prefix)[-1];
-	   	  	 $filename =~ s/\\.fa//;
-	   	  	 $prefix = "custom_seqs/${key}/${filename}";
-	   	  	 print "new prefix $prefix\\n";
-	   	  }
-       }
-	   
-		unless (-e $prefix.".bed") {
-            print "2: bed not found run makeBed\\n";
-                if (-e $prefix.".fa") {
-                    makeBed($prefix.".fa", $key, $prefix.".bed");
-                } elsif(-e $prefix.".fasta"){
-                    makeBed($prefix.".fasta", $key, $prefix.".bed");
-                }
-        }
-	    
-		my $com =  "bedtools multicov $par -bams $bamFiles -bed ".$prefix.".bed > $key${dedup}${sense_antisense}.counts.tmp\\n";
-        print $com;
-        `$com`;
-        my $iniResColumn = int(countColumn($prefix.".bed")) + 1;
-	    `awk -F \\"\\\\t\\" \\'{a=\\"\\";for (i=$iniResColumn;i<=NF;i++){a=a\\"\\\\t\\"\\$i;} print \\$4\\"\\\\t\\"(\\$3-\\$2)\\"\\"a}\\' $key${dedup}${sense_antisense}.counts.tmp> $key${dedup}${sense_antisense}.counts.tsv`;
-	    `sort -k3,3nr $key${dedup}${sense_antisense}.counts.tsv>$key${dedup}${sense_antisense}.sorted.tsv`;
-        `cat header${sense_antisense}.tsv $key${dedup}${sense_antisense}.sorted.tsv> $key${dedup}${sense_antisense}.counts.tsv`;
-	}
-}
-
-sub countColumn {
-    my ( \$file) = @_;
-    open(IN, \$file);
-    my $line=<IN>;
-    chomp($line);
-    my @cols = split('\\t', $line);
-    my $n = @cols;
-    close OUT;
-    return $n;
-}
-
-sub makeBed {
-    my ( \$fasta, \$type, \$bed) = @_;
-    print "makeBed $fasta\\n";
-    print "makeBed $bed\\n";
-    open OUT, ">$bed";
-    open(IN, \$fasta);
-    my $name="";
-    my $seq="";
-    my $i=0;
-    while(my $line=<IN>){
-        chomp($line);
-        if($line=~/^>(.*)/){
-            $i++ if (length($seq)>0);
-            print OUT "$name\\t1\\t".length($seq)."\\t$name\\t0\\t+\\n" if (length($seq)>0); 
-            $name="$1";
-            $seq="";
-        } elsif($line=~/[ACGTNacgtn]+/){
-            $seq.=$line;
-        }
-    }
-    $name=~s/\\r//g;
-    print OUT "$name\\t1\\t".length($seq)."\\t$name\\t0\\t+\\n" if (length($seq)>0); 
-    close OUT;
-}
-
-'''
-}
-
-
 process Sequential_Mapping_Module_Deduplication_Summary {
 
 publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /deduplication_summary.tsv$/) "sequential_mapping_summary/$filename"}
@@ -2584,11 +2191,8 @@ input:
 output:
  path "deduplication_summary.tsv"  ,emit:g256_30_outputFileTSV00 
 
-errorStrategy 'retry'
-maxRetries 2
-
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 use List::Util qw[min max];
 use strict;
@@ -2603,68 +2207,408 @@ my %tsv;
 my %headerHash;
 my %headerText;
 
-my $i=0;
-chomp(my $contents = `ls *_duplicates_stats.log`);
-my @files = split(/[\\n]+/, $contents);
-foreach my $file (@files){
-    $i++;
-    $file=~/(.*)@(.*)@(.*)_duplicates_stats\\.log/;
-    my $mapOrder = int($1); 
-    my $mapper = $2; #mapped element 
-    my $name = $3; ##sample name
-    push(@header, $mapper) unless grep{$_ eq $mapper} @header; 
+my \$i=0;
+chomp(my \$contents = `ls *_duplicates_stats.log`);
+my @files = split(/[\\n]+/, \$contents);
+foreach my \$file (@files){
+    \$i++;
+    \$file=~/(.*)@(.*)@(.*)_duplicates_stats\\.log/;
+    my \$mapOrder = int(\$1); 
+    my \$mapper = \$2; #mapped element 
+    my \$name = \$3; ##sample name
+    push(@header, \$mapper) unless grep{\$_ eq \$mapper} @header; 
         
-    # my $duplicates;
-    my $aligned;
-    my $dedup; #aligned reads after dedup
-    my $percent=0;
-    if ("!{mate}" eq "pair" ){
+    # my \$duplicates;
+    my \$aligned;
+    my \$dedup; #aligned reads after dedup
+    my \$percent=0;
+    if ("${mate}" eq "pair" ){
         #first flagstat belongs to first bam file
-        chomp($aligned = `cat $file | grep 'properly paired (' | sed -n 1p | awk '{sum+=\\$1+\\$3} END {print sum}'`);
+        chomp(\$aligned = `cat \$file | grep 'properly paired (' | sed -n 1p | awk '{sum+=\\\$1+\\\$3} END {print sum}'`);
         #second flagstat belongs to dedup bam file
-        chomp($dedup = `cat $file | grep 'properly paired (' | sed -n 2p | awk '{sum+=\\$1+\\$3} END {print sum}'`);
+        chomp(\$dedup = `cat \$file | grep 'properly paired (' | sed -n 2p | awk '{sum+=\\\$1+\\\$3} END {print sum}'`);
     } else {
-        chomp($aligned = `cat $file | grep 'mapped (' | sed -n 1p | awk '{sum+=\\$1+\\$3} END {print sum}'`);
-        chomp($dedup = `cat $file | grep 'mapped (' | sed -n 2p | awk '{sum+=\\$1+\\$3} END {print sum}'`);
+        chomp(\$aligned = `cat \$file | grep 'mapped (' | sed -n 1p | awk '{sum+=\\\$1+\\\$3} END {print sum}'`);
+        chomp(\$dedup = `cat \$file | grep 'mapped (' | sed -n 2p | awk '{sum+=\\\$1+\\\$3} END {print sum}'`);
     }
-    # chomp($duplicates = `cat $file | grep 'duplicates' | awk '{sum+=\\$1+\\$3} END {print sum}'`);
-    # $dedup = int($aligned) - int($duplicates);
-    if ("!{mate}" eq "pair" ){
-       $dedup = int($dedup/2);
-       $aligned = int($aligned/2);
+    # chomp(\$duplicates = `cat \$file | grep 'duplicates' | awk '{sum+=\\\$1+\\\$3} END {print sum}'`);
+    # \$dedup = int(\$aligned) - int(\$duplicates);
+    if ("${mate}" eq "pair" ){
+       \$dedup = int(\$dedup/2);
+       \$aligned = int(\$aligned/2);
     } 
-    $percent = "0.00";
-    if (int($aligned)  > 0 ){
-       $percent = sprintf("%.2f", ($aligned-$dedup)/$aligned*100); 
+    \$percent = "0.00";
+    if (int(\$aligned)  > 0 ){
+       \$percent = sprintf("%.2f", (\$aligned-\$dedup)/\$aligned*100); 
     } 
-    $tsv{$name}{$mapper}=[$aligned,$dedup,"$percent%"];
-    $headerHash{$mapOrder}=$mapper;
-    $headerText{$mapOrder}=["$mapper (Before Dedup)", "$mapper (After Dedup)", "$mapper (Duplication Ratio %)"];
+    \$tsv{\$name}{\$mapper}=[\$aligned,\$dedup,"\$percent%"];
+    \$headerHash{\$mapOrder}=\$mapper;
+    \$headerText{\$mapOrder}=["\$mapper (Before Dedup)", "\$mapper (After Dedup)", "\$mapper (Duplication Ratio %)"];
 }
 
 my @mapOrderArray = ( keys %headerHash );
-my @sortedOrderArray = sort { $a <=> $b } @mapOrderArray;
+my @sortedOrderArray = sort { \$a <=> \$b } @mapOrderArray;
 
-my $summary = "deduplication_summary.tsv";
-open(OUT, ">$summary");
+my \$summary = "deduplication_summary.tsv";
+open(OUT, ">\$summary");
 print OUT "Sample\\t";
 my @headArr = ();
-for my $mapOrder (@sortedOrderArray) {
-    push (@headArr, @{$headerText{$mapOrder}});
+for my \$mapOrder (@sortedOrderArray) {
+    push (@headArr, @{\$headerText{\$mapOrder}});
 }
-my $headArrAll = join("\\t", @headArr);
-print OUT "$headArrAll\\n";
+my \$headArrAll = join("\\t", @headArr);
+print OUT "\$headArrAll\\n";
 
-foreach my $name (keys %tsv){
+foreach my \$name (keys %tsv){
     my @rowArr = ();
-    for my $mapOrder (@sortedOrderArray) {
-        push (@rowArr, @{$tsv{$name}{$headerHash{$mapOrder}}});
+    for my \$mapOrder (@sortedOrderArray) {
+        push (@rowArr, @{\$tsv{\$name}{\$headerHash{\$mapOrder}}});
     }
-    my $rowArrAll = join("\\t", @rowArr);
-    print OUT "$name\\t$rowArrAll\\n";
+    my \$rowArrAll = join("\\t", @rowArr);
+    print OUT "\$name\\t\$rowArrAll\\n";
 }
 close(OUT);
-'''
+"""
+}
+
+
+process Sequential_Mapping_Module_Sequential_Mapping_Bam_Dedup_count {
+
+input:
+ path bam
+ path index
+ path bowtie_index
+ path bowtie2_index
+ path star_index
+ path commondb
+
+output:
+ path "*.counts.tsv"  ,emit:g256_45_outputFileTSV00 
+
+script:
+mappingListQuoteSep = mapList.collect{ '"' + it + '"'}.join(",")
+rawIndexList = indexList.collect{ '"' + it + '"'}.join(",")
+selectSeqListQuote = selectSequenceList.collect{ '"' + it + '"'}.join(",")
+alignerListQuote = alignerList.collect{ '"' + it + '"'}.join(",")
+"""
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage;
+use Data::Dumper;
+
+my @header;
+my @header_antisense;
+my @header_sense;
+my %all_files;
+my %sense_files;
+my %antisense_files;
+
+my @mappingList = (${mappingListQuoteSep});
+my @rawIndexList = (${rawIndexList});
+my @selectSeqList = (${selectSeqListQuote});
+my @alignerList = (${alignerListQuote});
+
+my %indexHash;
+my %selectSeqHash;
+my %alignerHash;
+my \$dedup = "";
+@indexHash{@mappingList} = @rawIndexList;
+@selectSeqHash{@mappingList} = @selectSeqList;
+@alignerHash{@mappingList} = @alignerList;
+
+chomp(my \$contents = `ls *.bam`);
+my @files = split(/[\\n]+/, \$contents);
+foreach my \$file (@files){
+        \$file=~/(.*)@(.*)_sorted(.*)\\.bam/;
+        my \$mapper = \$1; 
+        my \$name = \$2; ##header
+        #print \$3;
+        if (\$3 eq ".dedup"){
+            \$dedup = ".dedup";
+        }
+        if (\$name=~/_antisense\$/){
+        	push(@header_antisense, \$name) unless grep{\$_ eq \$name} @header_antisense; #mapped element header
+        	\$antisense_files{\$mapper} .= \$file." ";
+        }
+        elsif (\$name=~/_sense\$/){
+        	push(@header_sense, \$name) unless grep{\$_ eq \$name} @header_sense; #mapped element header
+        	\$sense_files{\$mapper} .= \$file." ";
+        }
+        else{
+			push(@header, \$name) unless grep{\$_ eq \$name} @header; #mapped element header
+	        \$all_files{\$mapper} .= \$file." ";
+        }
+}
+
+runCov(\\%all_files, \\@header, \\@indexHash, "", \$dedup);
+runCov(\\%sense_files, \\@header_sense, \\@indexHash, "sense", \$dedup);
+runCov(\\%antisense_files, \\@header_antisense, \\@indexHash, "antisense", \$dedup);
+
+sub runCov {
+	my ( \$files, \$header, \$indexHash, \$sense_antisense, \$dedup) = @_;
+	open OUT, ">header".\$sense_antisense.".tsv";
+	print OUT join ("\\t", "id","len",@{\$header}),"\\n";
+	close OUT;
+	my \$par = "";
+	if (\$sense_antisense=~/^sense\$/){
+      \$par = "-s";
+    }elsif(\$sense_antisense=~/^antisense\$/){
+      \$par = "-S";
+    }
+	
+	foreach my \$key (sort keys %{\$files}) {  
+	   my \$bamFiles = \${\$files}{\$key};
+	   
+	   my \$prefix = \${indexHash}{\$key};
+	   my \$selectedSeq = \${selectSeqHash}{\$key};
+	   my \$aligner = \${alignerHash}{\$key};
+	   if (\$selectedSeq eq "genome"){
+	   	  if (\$aligner eq "bowtie"){
+	   		\$basename = `basename \$prefix/*.rev.1.ebwt | cut -d. -f1`;
+	   	  } elsif (\$aligner eq "bowtie2"){
+	   		\$basename = `basename \$prefix/*.rev.1.bt2 | cut -d. -f1`;
+	   	  } elsif (\$aligner eq "STAR"){
+	   	    \$basename = `basename \$prefix/*.gtf | cut -d. -f1`;
+	   	  }
+	   	  \$basename =~ s|\\s*\$||;
+	   	  \$prefix = \$prefix."/".\$basename;
+	   }  elsif(\$selectedSeq eq "custom"){
+	   	  if (substr(\$prefix, 0, length("s3")) eq "s3"){
+	   	  	 my \$filename = (split '/', \$prefix)[-1];
+	   	  	 \$filename =~ s/\\.fa//;
+	   	  	 \$prefix = "custom_seqs/\${key}/\${filename}";
+	   	  	 print "new prefix \$prefix\\n";
+	   	  }
+       }
+	   
+		unless (-e \$prefix.".bed") {
+            print "2: bed not found run makeBed\\n";
+                if (-e \$prefix.".fa") {
+                    makeBed(\$prefix.".fa", \$key, \$prefix.".bed");
+                } elsif(-e \$prefix.".fasta"){
+                    makeBed(\$prefix.".fasta", \$key, \$prefix.".bed");
+                }
+        }
+	    
+		my \$com =  "bedtools multicov \$par -bams \$bamFiles -bed ".\$prefix.".bed > \$key\${dedup}\${sense_antisense}.counts.tmp\\n";
+        print \$com;
+        `\$com`;
+        my \$iniResColumn = int(countColumn(\$prefix.".bed")) + 1;
+	    `awk -F \\"\\\\t\\" \\'{a=\\"\\";for (i=\$iniResColumn;i<=NF;i++){a=a\\"\\\\t\\"\\\$i;} print \\\$4\\"\\\\t\\"(\\\$3-\\\$2)\\"\\"a}\\' \$key\${dedup}\${sense_antisense}.counts.tmp> \$key\${dedup}\${sense_antisense}.counts.tsv`;
+	    `sort -k3,3nr \$key\${dedup}\${sense_antisense}.counts.tsv>\$key\${dedup}\${sense_antisense}.sorted.tsv`;
+        `cat header\${sense_antisense}.tsv \$key\${dedup}\${sense_antisense}.sorted.tsv> \$key\${dedup}\${sense_antisense}.counts.tsv`;
+	}
+}
+
+sub countColumn {
+    my ( \$file) = @_;
+    open(IN, \$file);
+    my \$line=<IN>;
+    chomp(\$line);
+    my @cols = split('\\t', \$line);
+    my \$n = @cols;
+    close OUT;
+    return \$n;
+}
+
+sub makeBed {
+    my ( \$fasta, \$type, \$bed) = @_;
+    print "makeBed \$fasta\\n";
+    print "makeBed \$bed\\n";
+    open OUT, ">\$bed";
+    open(IN, \$fasta);
+    my \$name="";
+    my \$seq="";
+    my \$i=0;
+    while(my \$line=<IN>){
+        chomp(\$line);
+        if(\$line=~/^>(.*)/){
+            \$i++ if (length(\$seq)>0);
+            print OUT "\$name\\t1\\t".length(\$seq)."\\t\$name\\t0\\t+\\n" if (length(\$seq)>0); 
+            \$name="\$1";
+            \$seq="";
+        } elsif(\$line=~/[ACGTNacgtn]+/){
+            \$seq.=\$line;
+        }
+    }
+    \$name=~s/\\r//g;
+    print OUT "\$name\\t1\\t".length(\$seq)."\\t\$name\\t0\\t+\\n" if (length(\$seq)>0); 
+    close OUT;
+}
+
+"""
+}
+
+
+process Sequential_Mapping_Module_Sequential_Mapping_Bam_count {
+
+input:
+ path bam
+ path index
+ path bowtie_index
+ path bowtie2_index
+ path star_index
+ path commondb
+
+output:
+ path "*.counts.tsv"  ,emit:g256_44_outputFileTSV00 
+
+script:
+mappingListQuoteSep = mapList.collect{ '"' + it + '"'}.join(",")
+rawIndexList = indexList.collect{ '"' + it + '"'}.join(",")
+selectSeqListQuote = selectSequenceList.collect{ '"' + it + '"'}.join(",")
+alignerListQuote = alignerList.collect{ '"' + it + '"'}.join(",")
+"""
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage;
+use Data::Dumper;
+
+my @header;
+my @header_antisense;
+my @header_sense;
+my %all_files;
+my %sense_files;
+my %antisense_files;
+
+my @mappingList = (${mappingListQuoteSep});
+my @rawIndexList = (${rawIndexList});
+my @selectSeqList = (${selectSeqListQuote});
+my @alignerList = (${alignerListQuote});
+
+my %indexHash;
+my %selectSeqHash;
+my %alignerHash;
+my \$dedup = "";
+@indexHash{@mappingList} = @rawIndexList;
+@selectSeqHash{@mappingList} = @selectSeqList;
+@alignerHash{@mappingList} = @alignerList;
+
+chomp(my \$contents = `ls *.bam`);
+my @files = split(/[\\n]+/, \$contents);
+foreach my \$file (@files){
+        \$file=~/(.*)@(.*)_sorted(.*)\\.bam/;
+        my \$mapper = \$1; 
+        my \$name = \$2; ##header
+        #print \$3;
+        if (\$3 eq ".dedup"){
+            \$dedup = ".dedup";
+        }
+        if (\$name=~/_antisense\$/){
+        	push(@header_antisense, \$name) unless grep{\$_ eq \$name} @header_antisense; #mapped element header
+        	\$antisense_files{\$mapper} .= \$file." ";
+        }
+        elsif (\$name=~/_sense\$/){
+        	push(@header_sense, \$name) unless grep{\$_ eq \$name} @header_sense; #mapped element header
+        	\$sense_files{\$mapper} .= \$file." ";
+        }
+        else{
+			push(@header, \$name) unless grep{\$_ eq \$name} @header; #mapped element header
+	        \$all_files{\$mapper} .= \$file." ";
+        }
+}
+
+runCov(\\%all_files, \\@header, \\@indexHash, "", \$dedup);
+runCov(\\%sense_files, \\@header_sense, \\@indexHash, "sense", \$dedup);
+runCov(\\%antisense_files, \\@header_antisense, \\@indexHash, "antisense", \$dedup);
+
+sub runCov {
+	my ( \$files, \$header, \$indexHash, \$sense_antisense, \$dedup) = @_;
+	open OUT, ">header".\$sense_antisense.".tsv";
+	print OUT join ("\\t", "id","len",@{\$header}),"\\n";
+	close OUT;
+	my \$par = "";
+	if (\$sense_antisense=~/^sense\$/){
+      \$par = "-s";
+    }elsif(\$sense_antisense=~/^antisense\$/){
+      \$par = "-S";
+    }
+	
+	foreach my \$key (sort keys %{\$files}) {  
+	   my \$bamFiles = \${\$files}{\$key};
+	   
+	   my \$prefix = \${indexHash}{\$key};
+	   my \$selectedSeq = \${selectSeqHash}{\$key};
+	   my \$aligner = \${alignerHash}{\$key};
+	   if (\$selectedSeq eq "genome"){
+	   	  if (\$aligner eq "bowtie"){
+	   		\$basename = `basename \$prefix/*.rev.1.ebwt | cut -d. -f1`;
+	   	  } elsif (\$aligner eq "bowtie2"){
+	   		\$basename = `basename \$prefix/*.rev.1.bt2 | cut -d. -f1`;
+	   	  } elsif (\$aligner eq "STAR"){
+	   	    \$basename = `basename \$prefix/*.gtf | cut -d. -f1`;
+	   	  }
+	   	  \$basename =~ s|\\s*\$||;
+	   	  \$prefix = \$prefix."/".\$basename;
+	   }  elsif(\$selectedSeq eq "custom"){
+	   	  if (substr(\$prefix, 0, length("s3")) eq "s3"){
+	   	  	 my \$filename = (split '/', \$prefix)[-1];
+	   	  	 \$filename =~ s/\\.fa//;
+	   	  	 \$prefix = "custom_seqs/\${key}/\${filename}";
+	   	  	 print "new prefix \$prefix\\n";
+	   	  }
+       }
+	   
+		unless (-e \$prefix.".bed") {
+            print "2: bed not found run makeBed\\n";
+                if (-e \$prefix.".fa") {
+                    makeBed(\$prefix.".fa", \$key, \$prefix.".bed");
+                } elsif(-e \$prefix.".fasta"){
+                    makeBed(\$prefix.".fasta", \$key, \$prefix.".bed");
+                }
+        }
+	    
+		my \$com =  "bedtools multicov \$par -bams \$bamFiles -bed ".\$prefix.".bed > \$key\${dedup}\${sense_antisense}.counts.tmp\\n";
+        print \$com;
+        `\$com`;
+        my \$iniResColumn = int(countColumn(\$prefix.".bed")) + 1;
+	    `awk -F \\"\\\\t\\" \\'{a=\\"\\";for (i=\$iniResColumn;i<=NF;i++){a=a\\"\\\\t\\"\\\$i;} print \\\$4\\"\\\\t\\"(\\\$3-\\\$2)\\"\\"a}\\' \$key\${dedup}\${sense_antisense}.counts.tmp> \$key\${dedup}\${sense_antisense}.counts.tsv`;
+	    `sort -k3,3nr \$key\${dedup}\${sense_antisense}.counts.tsv>\$key\${dedup}\${sense_antisense}.sorted.tsv`;
+        `cat header\${sense_antisense}.tsv \$key\${dedup}\${sense_antisense}.sorted.tsv> \$key\${dedup}\${sense_antisense}.counts.tsv`;
+	}
+}
+
+sub countColumn {
+    my ( \$file) = @_;
+    open(IN, \$file);
+    my \$line=<IN>;
+    chomp(\$line);
+    my @cols = split('\\t', \$line);
+    my \$n = @cols;
+    close OUT;
+    return \$n;
+}
+
+sub makeBed {
+    my ( \$fasta, \$type, \$bed) = @_;
+    print "makeBed \$fasta\\n";
+    print "makeBed \$bed\\n";
+    open OUT, ">\$bed";
+    open(IN, \$fasta);
+    my \$name="";
+    my \$seq="";
+    my \$i=0;
+    while(my \$line=<IN>){
+        chomp(\$line);
+        if(\$line=~/^>(.*)/){
+            \$i++ if (length(\$seq)>0);
+            print OUT "\$name\\t1\\t".length(\$seq)."\\t\$name\\t0\\t+\\n" if (length(\$seq)>0); 
+            \$name="\$1";
+            \$seq="";
+        } elsif(\$line=~/[ACGTNacgtn]+/){
+            \$seq.=\$line;
+        }
+    }
+    \$name=~s/\\r//g;
+    print OUT "\$name\\t1\\t".length(\$seq)."\\t\$name\\t0\\t+\\n" if (length(\$seq)>0); 
+    close OUT;
+}
+
+"""
 }
 
 //* autofill
@@ -2683,109 +2627,104 @@ output:
  path '*.tsv'  ,emit:g256_26_outputFileTSV00_g256_13 
  val "sequential_mapping_sum"  ,emit:g256_26_name11_g256_13 
 
-errorStrategy 'retry'
-maxRetries 2
-
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
-open(my \$fh, '>', '!{name}.tsv');
-print $fh "Sample\\tGroup\\tTotal Reads\\tReads After Sequential Mapping\\tUniquely Mapped\\tMultimapped\\tMapped\\n";
-my @bowArray = split(' ', "!{bowfile}");
-my $group= "\\t";
-my @filterArray = (!{filtersList});
-foreach my $bowitem(@bowArray) {
+open(my \$fh, '>', '${name}.tsv');
+print \$fh "Sample\\tGroup\\tTotal Reads\\tReads After Sequential Mapping\\tUniquely Mapped\\tMultimapped\\tMapped\\n";
+my @bowArray = split(' ', "${bowfile}");
+my \$group= "\\t";
+my @filterArray = (${filtersList});
+foreach my \$bowitem(@bowArray) {
     # get mapping id
-    my @bowAr = $bowitem.split("_");
-    $bowCount = $bowAr[0] + -1;
+    my @bowAr = \$bowitem.split("_");
+    \$bowCount = \$bowAr[0] + -1;
     # if bowfiles ends with underscore (eg. bow_rRNA), parse rRNA as a group.
-    my ($RDS_In, $RDS_After, $RDS_Uniq, $RDS_Multi, $ALGN_T, $a, $b, $aPer, $bPer)=(0, 0, 0, 0, 0, 0, 0, 0, 0);
-    if ($bowitem =~ m/bow_([^\\.]+)$/){
-        $group = "$1\\t";
-        open(IN, $bowitem);
-        my $i = 0;
-        while(my $line=<IN>){
-            chomp($line);
-            $line=~s/^ +//;
-            my @arr=split(/ /, $line);
-            $RDS_In=$arr[0] if ($i=~/^1$/);
+    my (\$RDS_In, \$RDS_After, \$RDS_Uniq, \$RDS_Multi, \$ALGN_T, \$a, \$b, \$aPer, \$bPer)=(0, 0, 0, 0, 0, 0, 0, 0, 0);
+    if (\$bowitem =~ m/bow_([^\\.]+)\$/){
+        \$group = "\$1\\t";
+        open(IN, \$bowitem);
+        my \$i = 0;
+        while(my \$line=<IN>){
+            chomp(\$line);
+            \$line=~s/^ +//;
+            my @arr=split(/ /, \$line);
+            \$RDS_In=\$arr[0] if (\$i=~/^1\$/);
             # Reads After Filtering column depends on filtering type
-            if ($i == 2){
-                if ($filterArray[$bowCount] eq "Yes"){
-                    $RDS_After=$arr[0];
+            if (\$i == 2){
+                if (\$filterArray[\$bowCount] eq "Yes"){
+                    \$RDS_After=\$arr[0];
                 } else {
-                    $RDS_After=$RDS_In;
+                    \$RDS_After=\$RDS_In;
                 }
             }
-            if ($i == 3){
-                $a=$arr[0];
-                $aPer=$arr[1];
-                $aPer=~ s/([()])//g;
-                $RDS_Uniq=$arr[0];
+            if (\$i == 3){
+                \$a=\$arr[0];
+                \$aPer=\$arr[1];
+                \$aPer=~ s/([()])//g;
+                \$RDS_Uniq=\$arr[0];
             }
-            if ($i == 4){
-                $b=$arr[0];
-                $bPer=$arr[1];
-                $bPer=~ s/([()])//g;
-                $RDS_Multi=$arr[0];
+            if (\$i == 4){
+                \$b=\$arr[0];
+                \$bPer=\$arr[1];
+                \$bPer=~ s/([()])//g;
+                \$RDS_Multi=\$arr[0];
             }
-            $ALGN_T=($a+$b);
-            $i++;
+            \$ALGN_T=(\$a+\$b);
+            \$i++;
         }
         close(IN);
-    } elsif ($bowitem =~ m/star_([^\\.]+)$/){
-        $group = "$1\\t";
-        open(IN2, $bowitem);
-        my $multimapped;
-		my $aligned;
-		my $inputCount;
-		chomp($inputCount = `cat $bowitem | grep 'Number of input reads' | awk '{sum+=\\$6} END {print sum}'`);
-		chomp($uniqAligned = `cat $bowitem | grep 'Uniquely mapped reads number' | awk '{sum+=\\$6} END {print sum}'`);
-		chomp($multimapped = `cat $bowitem | grep 'Number of reads mapped to multiple loci' | awk '{sum+=\\$9} END {print sum}'`);
+    } elsif (\$bowitem =~ m/star_([^\\.]+)\$/){
+        \$group = "\$1\\t";
+        open(IN2, \$bowitem);
+        my \$multimapped;
+		my \$aligned;
+		my \$inputCount;
+		chomp(\$inputCount = `cat \$bowitem | grep 'Number of input reads' | awk '{sum+=\\\$6} END {print sum}'`);
+		chomp(\$uniqAligned = `cat \$bowitem | grep 'Uniquely mapped reads number' | awk '{sum+=\\\$6} END {print sum}'`);
+		chomp(\$multimapped = `cat \$bowitem | grep 'Number of reads mapped to multiple loci' | awk '{sum+=\\\$9} END {print sum}'`);
 		## Here we exclude "Number of reads mapped to too many loci" from multimapped reads since in bam file it called as unmapped.
 		## Besides, these "too many loci" reads exported as unmapped reads from STAR.
-		$RDS_In = int($inputCount);
-		$RDS_Multi = int($multimapped);
-        $RDS_Uniq = int($uniqAligned);
-        $ALGN_T = $RDS_Uniq+$RDS_Multi;
-		if ($filterArray[$bowCount] eq "Yes"){
-            $RDS_After=$RDS_In-$ALGN_T;
+		\$RDS_In = int(\$inputCount);
+		\$RDS_Multi = int(\$multimapped);
+        \$RDS_Uniq = int(\$uniqAligned);
+        \$ALGN_T = \$RDS_Uniq+\$RDS_Multi;
+		if (\$filterArray[\$bowCount] eq "Yes"){
+            \$RDS_After=\$RDS_In-\$ALGN_T;
         } else {
-            $RDS_After=$RDS_In;
+            \$RDS_After=\$RDS_In;
         }
-    } elsif ($bowitem =~ m/bow1_([^\\.]+)$/){
-        $group = "$1\\t";
-        open(IN2, $bowitem);
-        my $multimapped;
-		my $aligned;
-		my $inputCount;
-		my $uniqAligned;
-		chomp($inputCount = `cat $bowitem | grep '# reads processed:' | awk '{sum+=\\$4} END {print sum}'`);
-		chomp($aligned = `cat $bowitem | grep '# reads with at least one reported alignment:' | awk '{sum+=\\$9} END {print sum}'`);
-		chomp($uniqAligned = `cat $bowitem | grep '# unique mapped reads:' | awk '{sum+=\\$5} END {print sum}'`);
+    } elsif (\$bowitem =~ m/bow1_([^\\.]+)\$/){
+        \$group = "\$1\\t";
+        open(IN2, \$bowitem);
+        my \$multimapped;
+		my \$aligned;
+		my \$inputCount;
+		my \$uniqAligned;
+		chomp(\$inputCount = `cat \$bowitem | grep '# reads processed:' | awk '{sum+=\\\$4} END {print sum}'`);
+		chomp(\$aligned = `cat \$bowitem | grep '# reads with at least one reported alignment:' | awk '{sum+=\\\$9} END {print sum}'`);
+		chomp(\$uniqAligned = `cat \$bowitem | grep '# unique mapped reads:' | awk '{sum+=\\\$5} END {print sum}'`);
 		## Here we exclude "Number of reads mapped to too many loci" from multimapped reads since in bam file it called as unmapped.
 		## Besides, these "too many loci" reads exported as unmapped reads from STAR.
-		$RDS_In = int($inputCount);
-		$RDS_Multi = int($aligned) -int($uniqAligned);
-		if ($RDS_Multi < 0 ){
-		    $RDS_Multi = 0;
+		\$RDS_In = int(\$inputCount);
+		\$RDS_Multi = int(\$aligned) -int(\$uniqAligned);
+		if (\$RDS_Multi < 0 ){
+		    \$RDS_Multi = 0;
 		}
-        $RDS_Uniq = int($uniqAligned);
-        $ALGN_T = int($aligned);
-		if ($filterArray[$bowCount] eq "Yes"){
-            $RDS_After=$RDS_In-$ALGN_T;
+        \$RDS_Uniq = int(\$uniqAligned);
+        \$ALGN_T = int(\$aligned);
+		if (\$filterArray[\$bowCount] eq "Yes"){
+            \$RDS_After=\$RDS_In-\$ALGN_T;
         } else {
-            $RDS_After=$RDS_In;
+            \$RDS_After=\$RDS_In;
         }
     }
     
-    print $fh "!{name}\\t$group$RDS_In\\t$RDS_After\\t$RDS_Uniq\\t$RDS_Multi\\t$ALGN_T\\n";
+    print \$fh "${name}\\t\$group\$RDS_In\\t\$RDS_After\\t\$RDS_Uniq\\t\$RDS_Multi\\t\$ALGN_T\\n";
 }
-close($fh);
+close(\$fh);
 
-
-
-'''
+"""
 
 }
 
@@ -2821,11 +2760,8 @@ output:
  path "sequential_mapping_short_sum.tsv"  ,emit:g256_14_outputFileTSV01_g_198 
  path "sequential_mapping_detailed_sum.tsv"  ,emit:g256_14_outputFile11 
 
-errorStrategy 'retry'
-maxRetries 2
-
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 use List::Util qw[min max];
 use File::Basename;
@@ -2837,49 +2773,49 @@ my @header;
 my %all_rows;
 my @seen_cols_short;
 my @seen_cols_detailed;
-my $ID_header;
+my \$ID_header;
 
-chomp(my $contents = `ls *.tsv`);
-my @files = split(/[\\n]+/, $contents);
-foreach my $file (@files){
-        open IN,"$file";
-        my $line1 = <IN>;
-        chomp($line1);
-        ( $ID_header, my @h) = ( split("\\t", $line1) );
-        my $totalHeader = $h[1];
-        my $afterFilteringHeader = $h[2];
-        my $uniqueHeader = $h[3];
-        my $multiHeader = $h[4];
-        my $mappedHeader = $h[5];
-        push(@seen_cols_short, $totalHeader) unless grep{$_ eq $totalHeader} @seen_cols_short; #Total reads Header
-        push(@seen_cols_detailed, $totalHeader) unless grep{$_ eq $totalHeader} @seen_cols_detailed; #Total reads Header
+chomp(my \$contents = `ls *.tsv`);
+my @files = split(/[\\n]+/, \$contents);
+foreach my \$file (@files){
+        open IN,"\$file";
+        my \$line1 = <IN>;
+        chomp(\$line1);
+        ( \$ID_header, my @h) = ( split("\\t", \$line1) );
+        my \$totalHeader = \$h[1];
+        my \$afterFilteringHeader = \$h[2];
+        my \$uniqueHeader = \$h[3];
+        my \$multiHeader = \$h[4];
+        my \$mappedHeader = \$h[5];
+        push(@seen_cols_short, \$totalHeader) unless grep{\$_ eq \$totalHeader} @seen_cols_short; #Total reads Header
+        push(@seen_cols_detailed, \$totalHeader) unless grep{\$_ eq \$totalHeader} @seen_cols_detailed; #Total reads Header
 
-        my $n=0;
-        while (my $line=<IN>) {
+        my \$n=0;
+        while (my \$line=<IN>) {
                 
-                chomp($line);
-                my ( $ID, @fields ) = ( split("\\t", $line) ); 
+                chomp(\$line);
+                my ( \$ID, @fields ) = ( split("\\t", \$line) ); 
                 #SHORT
-                push(@seen_cols_short, $fields[0]) unless grep{$_ eq $fields[0]} @seen_cols_short; #mapped element header
-                $all_rows{$ID}{$fields[0]} = $fields[5];#Mapped Reads
-                #Grep first line $fields[1] as total reads.
-                if (!exists $all_rows{$ID}{$totalHeader}){    
-                        $all_rows{$ID}{$totalHeader} = $fields[1];
+                push(@seen_cols_short, \$fields[0]) unless grep{\$_ eq \$fields[0]} @seen_cols_short; #mapped element header
+                \$all_rows{\$ID}{\$fields[0]} = \$fields[5];#Mapped Reads
+                #Grep first line \$fields[1] as total reads.
+                if (!exists \$all_rows{\$ID}{\$totalHeader}){    
+                        \$all_rows{\$ID}{\$totalHeader} = \$fields[1];
                 } 
-                $all_rows{$ID}{$afterFilteringHeader} = $fields[2]; #only use last entry
+                \$all_rows{\$ID}{\$afterFilteringHeader} = \$fields[2]; #only use last entry
                 #DETAILED
-                $uniqueHeadEach = "$fields[0] (${uniqueHeader})";
-                $multiHeadEach = "$fields[0] (${multiHeader})";
-                $mappedHeadEach = "$fields[0] (${mappedHeader})";
-                push(@seen_cols_detailed, $mappedHeadEach) unless grep{$_ eq $mappedHeadEach} @seen_cols_detailed;
-                push(@seen_cols_detailed, $uniqueHeadEach) unless grep{$_ eq $uniqueHeadEach} @seen_cols_detailed;
-                push(@seen_cols_detailed, $multiHeadEach) unless grep{$_ eq $multiHeadEach} @seen_cols_detailed;
-                $all_rows{$ID}{$mappedHeadEach} = $fields[5];
-                $all_rows{$ID}{$uniqueHeadEach} = $fields[3];
-                $all_rows{$ID}{$multiHeadEach} = $fields[4];
+                \$uniqueHeadEach = "\$fields[0] (\${uniqueHeader})";
+                \$multiHeadEach = "\$fields[0] (\${multiHeader})";
+                \$mappedHeadEach = "\$fields[0] (\${mappedHeader})";
+                push(@seen_cols_detailed, \$mappedHeadEach) unless grep{\$_ eq \$mappedHeadEach} @seen_cols_detailed;
+                push(@seen_cols_detailed, \$uniqueHeadEach) unless grep{\$_ eq \$uniqueHeadEach} @seen_cols_detailed;
+                push(@seen_cols_detailed, \$multiHeadEach) unless grep{\$_ eq \$multiHeadEach} @seen_cols_detailed;
+                \$all_rows{\$ID}{\$mappedHeadEach} = \$fields[5];
+                \$all_rows{\$ID}{\$uniqueHeadEach} = \$fields[3];
+                \$all_rows{\$ID}{\$multiHeadEach} = \$fields[4];
     }
     close IN;
-    push(@seen_cols_short, $afterFilteringHeader) unless grep{$_ eq $afterFilteringHeader} @seen_cols_short; #After filtering Header
+    push(@seen_cols_short, \$afterFilteringHeader) unless grep{\$_ eq \$afterFilteringHeader} @seen_cols_short; #After filtering Header
 }
 
 
@@ -2891,2229 +2827,19 @@ printFiles("sequential_mapping_detailed_sum.tsv",@seen_cols_detailed);
 
 
 sub printFiles {
-    my($summary, @cols_to_print) = @_;
+    my(\$summary, @cols_to_print) = @_;
     
-    open OUT, ">$summary";
-    print OUT join ("\\t", $ID_header,@cols_to_print),"\\n";
-    foreach my $key ( keys %all_rows ) { 
-        print OUT join ("\\t", $key, (map { $all_rows{$key}{$_} // '' } @cols_to_print)),"\\n";
+    open OUT, ">\$summary";
+    print OUT join ("\\t", \$ID_header,@cols_to_print),"\\n";
+    foreach my \$key ( keys %all_rows ) { 
+        print OUT join ("\\t", \$key, (map { \$all_rows{\$key}{\$_} // '' } @cols_to_print)),"\\n";
         }
         close OUT;
 }
 
-'''
-
-
-}
-
-//* params.hisat2_index =  ""  //* @input
-
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 4
-    $MEMORY = 32
-}
-//* platform
-//* platform
-//* autofill
-
-process HISAT2_Module_Map_HISAT2 {
-
-input:
- val mate
- tuple val(name), file(reads)
- path hisat2index
-
-output:
- tuple val(name), file("*.bam")  ,emit:g249_14_mapped_reads00_g249_13 
- tuple val(name), file("*.align_summary.txt")  ,emit:g249_14_outputFileTxt10_g249_2 
- tuple val(name), file("*.flagstat.txt")  ,emit:g249_14_outputFileOut22 
-
-container 'quay.io/viascientific/hisat2:2.2.1.commit7e01700'
-when:
-(params.run_HISAT2 && (params.run_HISAT2 == "yes")) || !params.run_HISAT2
-
-script:
-HISAT2_parameters = params.HISAT2_Module_Map_HISAT2.HISAT2_parameters
-nameAll = reads.toString()
-nameArray = nameAll.split(' ')
-file2 = ""
-if (nameAll.contains('.gz')) {
-    file1 =  nameArray[0]
-    if (mate == "pair") {file2 =  nameArray[1] }
-} 
-
-"""
-basename=\$(basename ${hisat2index}/*.8.ht2 | cut -d. -f1)
-mkdir -p tmp
-if [ "${mate}" == "pair" ]; then
-    hisat2 --temp-directory tmp ${HISAT2_parameters} -x ${hisat2index}/\${basename} -1 ${file1} -2 ${file2} -S ${name}.sam &> ${name}.align_summary.txt
-else
-    hisat2 --temp-directory tmp ${HISAT2_parameters} -x ${hisat2index}/\${basename} -U ${file1} -S ${name}.sam &> ${name}.align_summary.txt
-fi
-samtools view -bS ${name}.sam > ${name}.bam
-rm -rf ${name}.sam tmp
-samtools flagstat ${name}.bam > ${name}.flagstat.txt
 """
 
-}
 
-
-//* autofill
-//* platform
-//* platform
-//* autofill
-
-process HISAT2_Module_Merge_Bam {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*_sorted.*bai$/) "hisat2/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*_sorted.*bam$/) "hisat2/$filename"}
-input:
- tuple val(oldname), file(bamfiles)
-
-output:
- tuple val(oldname), file("${oldname}.bam")  ,emit:g249_13_merged_bams00 
- tuple val(oldname), file("*_sorted*bai")  ,emit:g249_13_bam_index11 
- tuple val(oldname), file("*_sorted*bam")  ,emit:g249_13_sorted_bam20_g280_1 
-
-shell:
-'''
-num=$(echo "!{bamfiles.join(" ")}" | awk -F" " '{print NF-1}')
-if [ "${num}" -gt 0 ]; then
-    samtools merge !{oldname}.bam !{bamfiles.join(" ")} && samtools sort -o !{oldname}_sorted.bam !{oldname}.bam && samtools index !{oldname}_sorted.bam
-else
-    mv !{bamfiles.join(" ")} !{oldname}.bam 2>/dev/null || true
-    samtools sort  -o !{oldname}_sorted.bam !{oldname}.bam && samtools index !{oldname}_sorted.bam
-fi
-'''
-}
-
-
-process BAM_Analysis_Module_HISAT2_bam_sort_index {
-
-input:
- tuple val(name), file(bam)
-
-output:
- tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g252_143_bam_bai00_g252_142 
-
-when:
-params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = "samtools index ${nameAll}"
-    nameFinal = nameAll
-} else {
-    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-
-"""
-$runSamtools
-mkdir -p bam
-mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
-"""
-}
-
-//* params.bed =  ""  //* @input
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 10
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_HISAT2_RSeQC {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "rseqc_hisat2/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path bed
- val mate
-
-output:
- path "*"  ,emit:g252_134_outputFileOut09_g_177 
-
-container 'quay.io/viascientific/rseqc:1.0'
-
-when:
-(params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
-
-script:
-run_bam_stat = params.BAM_Analysis_Module_HISAT2_RSeQC.run_bam_stat
-run_read_distribution = params.BAM_Analysis_Module_HISAT2_RSeQC.run_read_distribution
-run_inner_distance = params.BAM_Analysis_Module_HISAT2_RSeQC.run_inner_distance
-run_junction_annotation = params.BAM_Analysis_Module_HISAT2_RSeQC.run_junction_annotation
-run_junction_saturation = params.BAM_Analysis_Module_HISAT2_RSeQC.run_junction_saturation
-//run_geneBody_coverage and run_infer_experiment needs subsampling
-run_geneBody_coverage = params.BAM_Analysis_Module_HISAT2_RSeQC.run_geneBody_coverage
-run_infer_experiment = params.BAM_Analysis_Module_HISAT2_RSeQC.run_infer_experiment
-"""
-# junction_saturation is memory intensive process, so execute at first in case it hits the memory limit
-if [ "$run_junction_saturation" == "true" ]; then junction_saturation.py -i $bam  -r $bed -o ${name}; fi
-if [ "$run_bam_stat" == "true" ]; then bam_stat.py  -i ${bam} > ${name}.bam_stat.txt; fi
-if [ "$run_read_distribution" == "true" ]; then read_distribution.py  -i ${bam} -r ${bed}> ${name}.read_distribution.out; fi
-
-
-if [ "$run_infer_experiment" == "true" -o "$run_geneBody_coverage" == "true" ]; then
-	numAlignedReads=\$(samtools view -c -F 4 $bam)
-
-	if [ "\$numAlignedReads" -gt 1000000 ]; then
-    	echo "Read number is greater than 1000000. Subsampling..."
-    	finalRead=1000000
-    	fraction=\$(samtools idxstats  $bam | cut -f3 | awk -v ct=\$finalRead 'BEGIN {total=0} {total += \$1} END {print ct/total}')
-    	samtools view -b -s \${fraction} $bam > ${name}_sampled.bam
-    	samtools index ${name}_sampled.bam
-    	if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i ${name}_sampled.bam  -r $bed > ${name}; fi
-		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i ${name}_sampled.bam  -r $bed -o ${name}; fi
-	else
-		if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i $bam  -r $bed > ${name}; fi
-		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i $bam  -r $bed -o ${name}; fi
-	fi
-
-fi
-
-
-if [ "${mate}" == "pair" ]; then
-	if [ "$run_inner_distance" == "true" ]; then inner_distance.py -i $bam  -r $bed -o ${name}.inner_distance > stdout.txt; fi
-	if [ "$run_inner_distance" == "true" ]; then head -n 2 stdout.txt > ${name}.inner_distance_mean.txt; fi
-fi
-if [ "$run_junction_annotation" == "true" ]; then junction_annotation.py -i $bam  -r $bed -o ${name}.junction_annotation 2> ${name}.junction_annotation.log; fi
-if [ -e class.log ] ; then mv class.log ${name}_class.log; fi
-if [ -e log.txt ] ; then mv log.txt ${name}_log.txt; fi
-if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
-
-
-"""
-
-}
-
-
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 30
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_hisat2/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path genomeSizes
-
-output:
- path "*.bw" ,optional:true  ,emit:g252_142_outputFileBw00 
- path "publish/*.bw" ,optional:true  ,emit:g252_142_publishBw10_g252_145 
-
-container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
-
-when:
-params.run_BigWig_Conversion == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = ""
-    nameFinal = nameAll
-} else {
-    runSamtools = "mv $bam ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-deeptools_parameters = params.BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.deeptools_parameters
-visualize_bigwig_in_reports = params.BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
-
-"""
-$runSamtools
-bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
-
-if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
-	mkdir -p publish
-	mv ${name}.bw publish/.
-fi
-"""
-
-}
-
-
-process BAM_Analysis_Module_HISAT2_Genome_Browser {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_hisat2/$filename"}
-input:
- path bigwigs
- path "group.txt"
-
-output:
- path "*"  ,emit:g252_145_bigWig_file00 
-
-container 'quay.io/viascientific/python-basics:3.0'
-
-when:
-(bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
-
-script:
-genome_build = ""
-group_file = "group.txt"
-try { bam_files = bams } catch (MissingPropertyException e) { bam_files = [] }
-try { bed_files = beds } catch (MissingPropertyException e) { bed_files = [] }
-try { bigwig_files = bigwigs } catch (MissingPropertyException e) { bigwig_files = [] }
-try { genome_build = params.genome_build ? params.genome_build : "genome" } catch (MissingPropertyException e) { genome_build = "genome" }
-try { gtf_source = params.gtf_source ? params.gtf_source : gtf_source } catch (MissingPropertyException e) { gtf_source = "" }
-
-if (params.genome_source){
-	genome_source_url = params.genome_source
-	genome_source_file = ""
-} else if (genome_src) {
-	genome_source_url ='{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_hisat2' + "/src/genome.fa"
-	genome_source_file = genome_src
-}
-
-
-sourceFiles=[]
-sourceFiles = bam_files + bed_files + bigwig_files
-sourceFiles = sourceFiles.findAll { !it.startsWith("NO_FILE") }
-sourceFiles = sourceFiles.join(" ")
-
-genome_build_map = [
-    "mm10": "mm10",
-    "hg19": "hg19",
-    "hg38": "hg38",
-    "rn6": "rn6",
-    "GRCz11": "GRCz11",
-    "ce11": "ce11",
-    "dm6": "dm6",
-    "sacCer3": "sacCer3",
-    "ASM294v2": "ASM294v2",
-    "ASM584v2": "ASM584v2",
-    "canFam3": "canFam3"
-]
-
-genome_build_short = ""
-genome_build_map.each { key, value ->
-    if (genome_build.contains(key)) {
-        genome_build_short = value
-    }
-}
-
-"""
-#!/usr/bin/env python3
-
-import glob,json,os,sys,csv,random,shutil,requests,subprocess
-from pathlib import Path
-from typing import Dict, List
-import xml.etree.ElementTree as ET
-from urllib.parse import urlparse
-
-def is_valid_url_string(url):
-    try:
-        result = urlparse(url)
-        # A URL is considered valid if it has a scheme and netloc
-        return all([result.scheme, result.netloc])
-    except ValueError:
-        return False
-
-def check_url_existence(url):
-    if not is_valid_url_string(url):
-        print(f"Invalid URL: {url}")
-        return False
-    try:
-        response = requests.head(url, allow_redirects=True)
-        # Check if the status code is in the success range (200-399)
-        return 200 <= response.status_code < 400
-    except requests.RequestException as e:
-        print(f"Request failed: {e}")
-        return False
-
-def get_lib_val(str, libname):
-    locusLib = {}
-    # MYC locations
-    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
-    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
-    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
-    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
-    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
-    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
-
-    cytobandLib = {}
-    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
-    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
-    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
-    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
-    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
-    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
-    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
-    
-    lib = {}
-    if libname == "cytoband":
-        lib = cytobandLib
-    elif libname == "locus":
-        lib = locusLib
-    
-    for key, value in lib.items():
-        if key.lower() in str.lower():
-            return value
-    return None
-
-def find_and_move_folders_with_bw_files(start_dir):
-    source_dir = "src"
-    if os.path.exists(source_dir)!=True:
-        os.makedirs(source_dir)
-    subprocess.getoutput(f"cp ${sourceFiles} {source_dir}/. ")
-    if os.path.exists("${genome_source_file}")==True:
-        subprocess.getoutput(f"cp ${genome_source_file} {source_dir}/genome.fa")
-        cmd = ["samtools", "faidx", f"{source_dir}/genome.fa"]
-        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        stdout, stderr = p.communicate()
-        print(stdout.decode())
-        print(stderr.decode())
-        if p.returncode != 0:
-            sys.exit(p.returncode)
-
-def Generate_HubFile(groupfile):
-    # hub.txt
-    Hub = open("hub.txt", "w")
-    Hub.write("hub UCSCHub \\n")
-    Hub.write("shortLabel UCSCHub \\n")
-    Hub.write("longLabel UCSCHub \\n")
-    Hub.write("genomesFile genomes.txt \\n")
-    Hub.write("email support@viascientific.com \\n")
-    Hub.write("\\n")
-    Hub.close()
-
-    # genomes.txt
-    genomes = open("genomes.txt", "w")
-    genomes.write("genome ${genome_build_short} \\n")
-    genomes.write("trackDb src/trackDb.txt \\n")
-    genomes.write("\\n")
-    genomes.close()
-    #trackDb = open("src/trackDb.txt", "w")
-    path = r'src/*.bw'
-    files = glob.glob(path)
-    files.sort()
-    sample={}
-    for i in files:
-        temp=i.split('.')[0]
-        temp=temp.replace('src/','')
-        if temp in sample.keys():
-            sample[temp].append(i.replace('src/',''))
-        else:
-            sample[temp]=[]
-            sample[temp].append(i.replace('src/',''))
-    second_layer_indent=" "*2
-    third_layer_indent = " " * 14
-    if not groupfile or not os.path.isfile(groupfile) or os.stat(groupfile).st_size == 0:
-        #No GroupFile
-        trackDb = open("src/trackDb.txt", "w")
-        for i in sample.keys():
-            trackDb.write('track %s\\n' %i)
-            trackDb.write('shortLabel %s\\n' %i)
-            trackDb.write('longLabel %s\\n' %i)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for j in sample[i]:
-                trackDb.write(second_layer_indent+'track %s\\n' % j)
-                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %i)
-                trackDb.write('\\n')
-        trackDb.close()
-    else:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_to_sample={}
-        for cond in condition:
-            if cond not in condition_to_sample.keys():
-                condition_to_sample[cond]=[]
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-            else:
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-        trackDb = open("src/trackDb.txt", "w")
-        for cond in condition:
-            trackDb.write('track %s\\n' %cond)
-            trackDb.write('shortLabel %s\\n' %cond)
-            trackDb.write('longLabel %s\\n' %cond)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for samp in condition_to_sample[cond]:
-                trackDb.write(second_layer_indent+'track %s\\n' % samp)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'view Signal \\n')
-                trackDb.write(second_layer_indent+'visibility full \\n')
-                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
-                trackDb.write(second_layer_indent+'autoScale on \\n')
-                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
-                trackDb.write(second_layer_indent+'configurable on \\n')
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
-                trackDb.write('\\n')
-                for file in sample[samp]:
-                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'type bigWig\\n')
-                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
-
-                    trackDb.write('\\n')
-
-        trackDb.close()
-
-
-
-def getFileFormat(file, type):
-    format = ""
-    parts = file.rsplit('.', 1)
-    if type == "igv_json":
-        if parts[-1] == "bw":
-            format =  "bigwig"
-        elif parts[-1] == "bam":
-            format = "bam"
-        elif parts[-1] == "bed":
-            format = "bed"
-        elif parts[-1] == "bedgraph":
-            format = "bedgraph"
-        elif parts[-1] == "gff":
-            format = "gff"
-        elif parts[-1] == "gtf":
-            format = "gtf"
-    
-    return format
-
-
-def getUrlLib():
-    # Get the basename of the original path
-    gtf_source_base_name = os.path.basename("${gtf_source}")
-    gtf_source_sorted = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
-    print(gtf_source_sorted)
-    gtf_source_sorted_index = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
-    print(gtf_source_sorted_index)
-    lib = {}
-    if check_url_existence(gtf_source_sorted):
-        lib["gtfURL"] = gtf_source_sorted
-    else:
-        lib["gtfURL"] = "${gtf_source}"
-    if check_url_existence(gtf_source_sorted_index):
-        lib["gtfIndexURL"] = gtf_source_sorted_index
-    lib["fastaURL"] = "${genome_source_url}"
-    lib["fastaIndexURL"] = "${genome_source_url}.fai"
-    
-    return lib
-
-
-
-
-def Generating_Json_files(groupfile, publishWebDir):
-    urlLib = getUrlLib()
-    
-    data = {}
-    data["reference"] = {}
-    data["reference"]["id"] = "${genome_build}"
-    data["reference"]["name"] = "${genome_build}"
-    data["reference"]["fastaURL"] = urlLib["fastaURL"]
-    data["reference"]["indexURL"] = urlLib["fastaIndexURL"]
-    cytobandurl = get_lib_val("${genome_build}", "cytoband")
-    locusStr = get_lib_val("${genome_build}", "locus")
-    if cytobandurl is not None:
-        data["reference"]["cytobandURL"] = cytobandurl
-    if locusStr is not None:
-        data["locus"] = []
-        data["locus"].append(locusStr)
-    data["tracks"] = []
-    # prepare gtf Track
-    gtfTrack = {}
-    gtfTrack["name"] = "${genome_build}"
-    gtfTrack["gtf"] = "gtf"
-    gtfTrack["url"] = urlLib["gtfURL"]
-    if "gtfIndexURL" in urlLib:
-        gtfTrack["indexURL"] = urlLib["gtfIndexURL"]
-
-    # prepare cytobands Track
-    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_color_dict = dict()
-        for cond in condition:
-            r = lambda: random.randint(0, 255)
-            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
-
-    # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./src/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                if basename in data_parsed:
-                    newdata[file] = data_parsed[basename]
-                    newdata[file]["fullname"] = file
-
-        tracks = []
-        for j in newdata.keys():
-            parts = j.split(".")
-            format = getFileFormat(j, "igv_json")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": condition_color_dict[newdata[j]['group']],
-                "format": format,
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-    else:
-
-        # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./src/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                newdata[file] = basename
-                newdata[file] = file
-        tracks = []
-        for j in newdata.keys():
-            format = getFileFormat(j, "igv_json")
-            parts = j.split(".")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            r = lambda: random.randint(0, 255)
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": '#%02X%02X%02X' % (r(), r(), r()),
-                "format": format,
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-        
-def read_group_file(groupfile: Path) -> Dict[str, Dict[str, str]]:
-    if os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
-        groupfile = Path(groupfile)
-        with groupfile.open("r") as file:
-            reader = csv.DictReader(file, delimiter="\t")
-            return {row["sample_name"]: row for row in reader}
-    else:
-        return 0
-
-def generate_color_dict(groups: List[str]) -> Dict[str, str]:
-    return {
-        group: f"#{random.randint(0, 255):02X}{random.randint(0, 255):02X}{random.randint(0, 255):02X}"
-        for group in groups
-    }
-
-def create_igv_session(
-    data: Dict[str, Dict[str, str]], publish_web_dir: Path
-) -> str:
-    urlLib = getUrlLib()
-    cytobandurl = get_lib_val("${genome_build}", "cytoband")
-    locusStr = get_lib_val("${genome_build}", "locus")
-    locusStrAll = ""
-    indexUrlText = ""
-    cytobandURLText = ""
-    gtfIndexText = ""
-    
-    if "fastaIndexURL" in urlLib:
-        indexUrlText = f'index="{urlLib["fastaIndexURL"]}"'
-    if cytobandurl is not None:
-        cytobandURLText = f'cytoband="{cytobandurl}"'
-    if locusStr is not None:
-        locusStrAll = f'locus="{locusStr}"'
-    if "gtfIndexURL" in urlLib:
-        gtfIndexText = f'index="{urlLib["gtfIndexURL"]}"'
-        
-        
-    header = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'
-    session_start = f'<Session {indexUrlText} {cytobandURLText} genome="{urlLib["fastaURL"]}"  {locusStrAll} nextAutoscaleGroup="9" version="8">'
-    resource_start = '<Resources>'
-    resource_end = '</Resources>'
-    resources = []
-    tracks = []
-    panel_start = '<Panel height="622" name="DataPanel" width="1456">'
-    if "gtfURL" in urlLib and check_url_existence(urlLib["gtfURL"]):
-        resources.append(f'<Resource {gtfIndexText} path="{urlLib["gtfURL"]}" type="gtf" name="${genome_build}"/>')
-        track = f'<Track attributeKey="{urlLib["gtfURL"]}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{urlLib["gtfURL"]}" name="${genome_build}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false" type="LOG"/></Track>'
-        tracks.append(track)
-    if data!=0:
-        groups = set(sample_data["group"] for sample_data in data.values())
-        color_dict = generate_color_dict(list(groups))
-        for filepath in Path('./src').glob('*'):
-            print("suffix:")
-            print(filepath.suffix)
-            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
-                print("2")
-                if filepath.stem in data:
-                    track_info = data[filepath.stem]
-                    track_color = color_dict[track_info["group"]]
-                    track = f'<Track altColor="{track_color}" attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" color="{track_color}" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
-                    resource = f'<Resource name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
-                    tracks.append(track)
-                    resources.append(resource)
-                else:
-                    track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
-                    resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
-                    tracks.append(track)
-                    resources.append(resource)
-    else:
-        for filepath in Path('./src').glob('*'):
-            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
-                track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
-                tracks.append(track)
-                resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}" />'
-                resources.append(resource)
-
-    panel_end = "</Panel>"
-    hidden_attributes = '<HiddenAttributes><Attribute name="DATA FILE"/><Attribute name="DATA TYPE"/><Attribute name="NAME"/></HiddenAttributes>'
-    session_end = "</Session>"
-    if len(resources) == 1:
-        resources.insert(0, resources[0])
-    if len(tracks) == 1:
-        tracks.insert(0, '<Track></Track>')
-
-    xml_content = header + session_start + resource_start + "".join(resources) + resource_end + panel_start + "".join(tracks) + panel_end + hidden_attributes + session_end
-    write_xml_file(xml_content, Path("./access_IGV.xml"))
-
-
-def write_xml_file(xml_content: str, output_path: Path):
-    with output_path.open("w") as file:
-        file.write(xml_content)
-
-if __name__ == "__main__":
-    publish_web_dir = '{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_hisat2' + "/src"
-    find_and_move_folders_with_bw_files(".")
-    if "${genome_build_short}" != "":
-        Generate_HubFile("${group_file}")
-    # Generating_Json_files("${group_file}", publish_web_dir)
-    # XML File Generation
-    group_data = read_group_file("${group_file}")
-    create_igv_session(group_data, publish_web_dir)
-    
-"""
-}
-
-//* params.pdfbox_path =  ""  //* @input
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 32
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_HISAT2_Picard {
-
-input:
- tuple val(name), file(bam)
-
-output:
- path "*_metrics"  ,emit:g252_121_outputFileOut00_g252_82 
- path "results/*.pdf"  ,emit:g252_121_outputFilePdf12_g252_82 
-
-container 'quay.io/viascientific/picard:1.0'
-
-when:
-(params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
-
-script:
-"""
-picard CollectMultipleMetrics OUTPUT=${name}_multiple.out VALIDATION_STRINGENCY=LENIENT INPUT=${bam}
-mkdir results && java -jar ${params.pdfbox_path} PDFMerger *.pdf results/${name}_multi_metrics.pdf
-"""
-}
-
-
-process BAM_Analysis_Module_HISAT2_Picard_Summary {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "picard_summary_hisat2/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rseqc_summary_hisat2/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /results\/.*.pdf$/) "picard_summary_pdf_hisat2/$filename"}
-input:
- path picardOut
- val mate
- path picardPdf
-
-output:
- path "*.tsv"  ,emit:g252_82_outputFileTSV00 
- path "results/*.pdf"  ,emit:g252_82_outputFilePdf11 
-
-shell:
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use strict;
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage; 
-use Data::Dumper;
-
-runCommand("mkdir results && mv *.pdf results/. ");
-
-my $indir = $ENV{'PWD'};
-my $outd = $ENV{'PWD'};
-my @files = ();
-my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
-
-foreach my $outtype (@outtypes)
-{
-my $ext="_multiple.out";
-$ext.=".$outtype" if ($outtype ne "CollectRnaSeqMetrics");
-@files = <$indir/*$ext>;
-
-my @rowheaders=();
-my @libs=();
-my %metricvals=();
-my %histvals=();
-
-my $pdffile="";
-my $libname="";
-foreach my $d (@files){
-  my $libname=basename($d, $ext);
-  print $libname."\\n";
-  push(@libs, $libname); 
-  getMetricVals($d, $libname, \\%metricvals, \\%histvals, \\@rowheaders);
-}
-
-my $sizemetrics = keys %metricvals;
-write_results("$outd/$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if ($sizemetrics>0);
-my $sizehist = keys %histvals;
-write_results("$outd/$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if ($sizehist>0);
-
-}
-
-sub write_results
-{
-  my ($outfile, $libs, $vals, $rowheaders, $name )=@_;
-  open(OUT, ">$outfile");
-  print OUT "$name\\t".join("\\t", @{$libs})."\\n";
-  my $size=0;
-  $size=scalar(@{${$vals}{${$libs}[0]}}) if(exists ${$libs}[0] and exists ${$vals}{${$libs}[0]} );
-  
-  for (my $i=0; $i<$size;$i++)
-  { 
-    my $rowname=$i;
-    $rowname = ${$rowheaders}[$i] if ($name=~/metric/);
-    print OUT $rowname;
-    foreach my $lib (@{$libs})
-    {
-      print OUT "\\t".${${$vals}{$lib}}[$i];
-    } 
-    print OUT "\\n";
-  }
-  close(OUT);
-}
-
-sub getMetricVals{
-  my ($filename, $libname, $metricvals, $histvals,$rowheaders)=@_;
-  if (-e $filename){
-     my $nextisheader=0;
-     my $nextisvals=0;
-     my $nexthist=0;
-     open(IN, $filename);
-     while(my $line=<IN>)
-     {
-       chomp($line);
-       @{$rowheaders}=split(/\\t/, $line) if ($nextisheader && !scalar(@{$rowheaders})); 
-       if ($nextisvals) {
-         @{${$metricvals}{$libname}}=split(/\\t/, $line);
-         $nextisvals=0;
-       }
-       if($nexthist){
-          my @vals=split(/[\\s\\t]+/,$line); 
-          push(@{${$histvals}{$libname}}, $vals[1]) if (exists $vals[1]);
-       }
-       $nextisvals=1 if ($nextisheader); $nextisheader=0;
-       $nextisheader=1 if ($line=~/METRICS CLASS/);
-       $nexthist=1 if ($line=~/normalized_position/);
-     } 
-  }
-  
-}
-
-
-sub runCommand {
-	my ($com) = @_;
-	if ($com eq ""){
-		return "";
-    }
-    my $error = system(@_);
-	if   ($error) { die "Command failed: $error $com\\n"; }
-    else          { print "Command successful: $com\\n"; }
-}
-'''
-
-}
-
-igv_extention_factor = params.BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.igv_extention_factor
-igv_window_size = params.BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.igv_window_size
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 24
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tdf$/) "igvtools_hisat2/$filename"}
-input:
- val mate
- tuple val(name), file(bam)
- path genomeSizes
-
-output:
- path "*.tdf"  ,emit:g252_131_outputFileOut00 
-
-when:
-(params.run_IGV_TDF_Conversion && (params.run_IGV_TDF_Conversion == "yes")) || !params.run_IGV_TDF_Conversion
-
-script:
-pairedText = (params.nucleicAcidType == "dna" && mate == "pair") ? " --pairs " : ""
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = "samtools index ${nameAll}"
-    nameFinal = nameAll
-} else {
-    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-"""
-$runSamtools
-igvtools count -w ${igv_window_size} -e ${igv_extention_factor} ${pairedText} ${nameFinal} ${name}.tdf ${genomeSizes}
-"""
-}
-
-
-process HISAT2_Module_HISAT2_Summary {
-
-input:
- tuple val(name), file(alignSum)
-
-output:
- path "*.tsv"  ,emit:g249_2_outputFile00_g249_10 
- val "hisat2_alignment_sum"  ,emit:g249_2_name11_g249_10 
-
-shell:
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use strict;
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage; 
-use Data::Dumper;
-
-my %tsv;
-my @headers = ();
-my $name = "!{name}";
-
-
-alteredAligned();
-
-my @keys = keys %tsv;
-my $summary = "$name"."_hisat_sum.tsv";
-my $header_string = join("\\t", @headers);
-`echo "$header_string" > $summary`;
-foreach my $key (@keys){
-	my $values = join("\\t", @{ $tsv{$key} });
-	`echo "$values" >> $summary`;
-}
-
-
-sub alteredAligned
-{
-	my @files = qw(!{alignSum});
-	my $multimappedSum;
-	my $alignedSum;
-	my $inputCountSum;
-	push(@headers, "Sample");
-    push(@headers, "Total Reads");
-	push(@headers, "Multimapped Reads Aligned (HISAT2)");
-	push(@headers, "Unique Reads Aligned (HISAT2)");
-	foreach my $file (@files){
-		my $multimapped;
-		my $aligned;
-		my $inputCount;
-		chomp($inputCount = `cat $file | grep 'reads; of these:' | awk '{sum+=\\$1} END {print sum}'`);
-		chomp($aligned = `cat $file | grep 'aligned.*exactly 1 time' | awk '{sum+=\\$1} END {print sum}'`);
-		chomp($multimapped = `cat $file | grep 'aligned.*>1 times' | awk '{sum+=\\$1} END {print sum}'`);
-		$multimappedSum += int($multimapped);
-        $alignedSum += int($aligned);
-        $inputCountSum += int($inputCount);
-	}
-	$tsv{$name} = [$name, $inputCountSum];
-	push(@{$tsv{$name}}, $multimappedSum);
-	push(@{$tsv{$name}}, $alignedSum);
-}
-'''
-
-}
-
-
-process HISAT2_Module_Merge_TSV_Files {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /${name}.tsv$/) "hisat2_summary/$filename"}
-input:
- path tsv
- val outputFileName
-
-output:
- path "${name}.tsv"  ,emit:g249_10_outputFileTSV02_g_198 
-
-errorStrategy 'retry'
-maxRetries 3
-
-script:
-name = outputFileName[0]
-"""    
-awk 'FNR==1 && NR!=1 {  getline; } 1 {print} ' *.tsv > ${name}.tsv
-"""
-}
-
-//* params.rsem_ref_using_star_index =  ""  //* @input
-//* params.rsem_ref_using_bowtie2_index =  ""  //* @input
-//* params.rsem_ref_using_bowtie_index =  ""  //* @input
-//* @style @condition:{no_bam_output="false", output_genome_bam}, {no_bam_output="true"} @multicolumn:{no_bam_output, output_genome_bam}
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 4
-    $MEMORY = 40
-}
-//* platform
-//* platform
-//* autofill
-
-
-process RSEM_module_RSEM {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /pipe.rsem.${name}$/) "rsem/$filename"}
-input:
- val mate
- tuple val(name), file(reads)
- path rsemIndex
-
-output:
- path "pipe.rsem.${name}"  ,emit:g250_26_rsemOut00_g250_17 
- tuple val(name), file("pipe.rsem.*/*.genome.bam") ,optional:true  ,emit:g250_26_bam_file11_g251_131 
-
-container "quay.io/viascientific/rsem:1.0"
-
-when:
-(params.run_RSEM && (params.run_RSEM == "yes")) || !params.run_RSEM
-
-script:
-RSEM_reference_type = params.RSEM_module_RSEM.RSEM_reference_type
-RSEM_parameters = params.RSEM_module_RSEM.RSEM_parameters
-no_bam_output = params.RSEM_module_RSEM.no_bam_output
-output_genome_bam = params.RSEM_module_RSEM.output_genome_bam
-sense_antisense = params.RSEM_module_RSEM.sense_antisense
-
-nameAll = reads.toString()
-nameArray = nameAll.split(' ')
-def file2=""
-if (nameAll.contains('.gz')) {
-    file1 =  nameArray[0] - '.gz' 
-    if (mate == "pair") {file2 =  nameArray[1] - '.gz'}
-    runGzip = "ls *.gz | xargs -i echo gzip -df {} | sh"
-} 
-noBamText = ""
-genome_BamText = ""
-
-if (output_genome_bam.toString() != "false"){
-	genome_BamText = "--output-genome-bam"
-	// to prevent "two mates are aligned to two different transcripts" error, we use --star-output-genome-bam
-	// so we need to sort bam file after rsem
-	if (RSEM_reference_type == "star"){
-		genome_BamText = "--star-output-genome-bam"
-	}
-}
-
-if (no_bam_output.toString() != "false"){
-    noBamText = "--no-bam-output"
-    genome_BamText = ""
-} 
-
-
-refType = ""
-finalReads = ""
-if (RSEM_reference_type == "star"){
-    refType = "--star --star-gzipped-read-file"
-    runGzip = ''
-    finalReads= "${reads}"
-} else if (RSEM_reference_type == "bowtie2"){
-    refType = "--bowtie2"
-    finalReads= "${file1} ${file2}"
-} else if (RSEM_reference_type == "bowtie"){
-    refType = ""
-    finalReads= "${file1} ${file2}"
-}
-"""
-basename=\$(basename ${rsemIndex}/*.ti | cut -d. -f1)
-rsemRef=${rsemIndex}/\${basename}
-$runGzip
-mkdir -p pipe.rsem.${name}
-
-if [ "${mate}" == "pair" ]; then
-    echo "rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --paired-end ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.${name}"
-    rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --paired-end ${finalReads}  \${rsemRef} pipe.rsem.${name}/rsem.out.${name}
-	if [ "${sense_antisense}" == "Yes" ]; then
-		 rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --forward-prob 1 --paired-end ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.forward.${name}
-		 rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --forward-prob 0 --paired-end ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.reverse.${name}
-	fi
-else
-    echo "rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText}  ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.${name}"
-    rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText}  ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.${name}
-	if [ "${sense_antisense}" == "Yes" ]; then
-	    rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --forward-prob 1 ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.forward.${name}
-    	rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --forward-prob 0 ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.reverse.${name}
-	fi
-fi
-
-## --star-output-genome-bam flag creates unsorted STAR genome bam
-if [ -e "pipe.rsem.${name}/rsem.out.${name}.STAR.genome.bam" ] ; then
-	mv pipe.rsem.${name}/rsem.out.${name}.STAR.genome.bam pipe.rsem.${name}/rsem.out.${name}.genome.bam
-fi
-
-if [ -e "pipe.rsem.${name}/rsem.out.${name}.genome.bam" ] ; then
-    mv pipe.rsem.${name}/rsem.out.${name}.genome.bam pipe.rsem.${name}/rsem.out.${name}.genome.unsorted.bam
-    samtools sort -o pipe.rsem.${name}/rsem.out.${name}.genome.bam pipe.rsem.${name}/rsem.out.${name}.genome.unsorted.bam
-    rm pipe.rsem.${name}/rsem.out.${name}.genome.unsorted.bam
-fi
-"""
-
-}
-
-//* autofill
-//* platform
-//* platform
-//* autofill
-
-process RSEM_module_RSEM_Count {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rsem_summary/$filename"}
-input:
- path rsemOut
-
-output:
- path "*.tsv"  ,emit:g250_21_outputFile00_g292_42 
-
-shell:
-if (params.gtf){
-	gtf=params.gtf
-}
-if (params.senseantisense){
-	senseantisense = params.senseantisense
-}
-'''
-#!/usr/bin/env perl
-
-my %tf = (
-        expected_count => 4,
-        tpm => 5,
-        fpkm => 6,
-    );
-
-my $indir = $ENV{'PWD'};
-$outdir = $ENV{'PWD'};
-
-my @sense_antisense = ("", ".forward", ".reverse");
-my @gene_iso_ar = ("genes", "isoforms");
-my @tpm_fpkm_expectedCount_ar = ("expected_count", "tpm");
-for($m = 0; $m <= $#sense_antisense; $m++) {
-	my $sa = $sense_antisense[$m];
-	for($l = 0; $l <= $#gene_iso_ar; $l++) {
-	    my $gene_iso = $gene_iso_ar[$l];
-	    for($ll = 0; $ll <= $#tpm_fpkm_expectedCount_ar; $ll++) {
-	        my $tpm_fpkm_expectedCount = $tpm_fpkm_expectedCount_ar[$ll];
-	
-	        opendir D, $indir or die "Could not open $indir\n";
-	        my @alndirs = sort { $a cmp $b } grep /^pipe/, readdir(D);
-	        closedir D;
-	    
-	        my @a=();
-	        my %b=();
-	        my %c=();
-	        my $i=0;
-	        my $saexist=0;
-	        foreach my $d (@alndirs){ 
-	            my $dir = "${indir}/$d";
-	            print $d."\n";
-	            my $libname=$d;
-	            $libname=~s/pipe\\.rsem\\.//;
-	    
-	            $i++;
-	            $a[$i]=$libname;
-	            if (-e "${dir}/rsem.out$sa.$libname.$gene_iso.results"){
-	            	$saexist=1;
-	         
-		            open IN,"${dir}/rsem.out$sa.$libname.$gene_iso.results";
-		            $_=<IN>;
-		            while(<IN>)
-		            {
-		                my @v=split; 
-		                $b{$v[0]}{$i}=$v[$tf{$tpm_fpkm_expectedCount}];
-		                $c{$v[0]}=$v[1];
-		            }
-		            close IN;
-	            }
-	        }
-	        if ($saexist==1){
-		        my $outfile="${indir}/${gene_iso}${sa}_expression_"."$tpm_fpkm_expectedCount".".tsv";
-		        open OUT, ">$outfile";
-		        if ($gene_iso ne "isoforms") {
-		            print OUT "gene\ttranscript";
-		        } else {
-		            print OUT "transcript\tgene";
-		        }
-		    
-		        for(my $j=1;$j<=$i;$j++) {
-		            print OUT "\t$a[$j]";
-		        }
-		        print OUT "\n";
-		    
-		        foreach my $key (keys %b) {
-		            print OUT "$key\t$c{$key}";
-		            for(my $j=1;$j<=$i;$j++){
-		                print OUT "\t$b{$key}{$j}";
-		            }
-		            print OUT "\n";
-		        }
-		        close OUT;
-		        if ($sa eq ".reverse"){
-		        	my $com = "perl !{senseantisense} !{gtf} ${indir}/${gene_iso}.forward_expression_${tpm_fpkm_expectedCount}.tsv ${indir}/${gene_iso}${sa}_expression_${tpm_fpkm_expectedCount}.tsv";
-		        	`$com`;
-		        	$com = "rm -rf ${indir}/${gene_iso}.forward_expression_${tpm_fpkm_expectedCount}.tsv ${indir}/${gene_iso}${sa}_expression_${tpm_fpkm_expectedCount}.tsv";
-		        	`$com`;
-		        }
-	        }
-	    }
-	}
-}
-'''
-}
-
-//* autofill
-//* platform
-//* platform
-//* autofill
-
-process RSEM_module_RSEM_Alignment_Summary {
-
-input:
- path rsemDir
-
-output:
- path "rsem_alignment_sum.tsv"  ,emit:g250_17_outputFileTSV03_g_198 
-
-shell:
-'''
-
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use strict;
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage;
-use Data::Dumper;
-my $indir = $ENV{'PWD'};
-
-opendir D, $indir or die "Could not open $indir";
-my @alndirs = sort { $a cmp $b } grep /^pipe/, readdir(D);
-closedir D;
-
-my @a=();
-my %b=();
-my %c=();
-my $i=0;
-my @headers = ();
-my %tsv;
-foreach my $d (@alndirs){
-    my $dir = "${indir}/$d";
-    my $libname=$d;
-    $libname=~s/pipe\\.rsem\\.//;
-    my $multimapped;
-    my $aligned;
-    my $total;
-    
-    chomp($total = `awk 'NR == 1 {print \\$4}' ${dir}/rsem.out.$libname.stat/rsem.out.$libname.cnt`);
-    chomp($aligned = `awk 'NR == 1 {print \\$2}' ${dir}/rsem.out.$libname.stat/rsem.out.$libname.cnt`);
-    chomp($multimapped = `awk 'NR == 2 {print \\$2}' ${dir}/rsem.out.$libname.stat/rsem.out.$libname.cnt`);
-    $tsv{$libname}=[$libname, $total];
-    push(@{$tsv{$libname}}, $multimapped);
-    push(@{$tsv{$libname}}, (int($aligned) - int($multimapped))."");
-}
-
-
-push(@headers, "Sample");
-push(@headers, "Total Reads");
-push(@headers, "Multimapped Reads Aligned (RSEM)");
-push(@headers, "Unique Aligned Reads (RSEM)");
-
-
-my @keys = keys %tsv;
-my $summary = "rsem_alignment_sum.tsv";
-my $header_string = join("\\t", @headers);
-`echo "$header_string" > $summary`;
-foreach my $key (@keys){
-    my $values = join("\\t", @{ $tsv{$key} });
-        `echo "$values" >> $summary`;
-}
-'''
-}
-
-
-process BAM_Analysis_Module_RSEM_bam_sort_index {
-
-input:
- tuple val(name), file(bam)
-
-output:
- tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g251_143_bam_bai00_g251_142 
-
-when:
-params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = "samtools index ${nameAll}"
-    nameFinal = nameAll
-} else {
-    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-
-"""
-$runSamtools
-mkdir -p bam
-mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
-"""
-}
-
-//* params.bed =  ""  //* @input
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 10
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_RSEM_RSeQC {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "rseqc_rsem/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path bed
- val mate
-
-output:
- path "*"  ,emit:g251_134_outputFileOut07_g_177 
-
-container 'quay.io/viascientific/rseqc:1.0'
-
-when:
-(params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
-
-script:
-run_bam_stat = params.BAM_Analysis_Module_RSEM_RSeQC.run_bam_stat
-run_read_distribution = params.BAM_Analysis_Module_RSEM_RSeQC.run_read_distribution
-run_inner_distance = params.BAM_Analysis_Module_RSEM_RSeQC.run_inner_distance
-run_junction_annotation = params.BAM_Analysis_Module_RSEM_RSeQC.run_junction_annotation
-run_junction_saturation = params.BAM_Analysis_Module_RSEM_RSeQC.run_junction_saturation
-//run_geneBody_coverage and run_infer_experiment needs subsampling
-run_geneBody_coverage = params.BAM_Analysis_Module_RSEM_RSeQC.run_geneBody_coverage
-run_infer_experiment = params.BAM_Analysis_Module_RSEM_RSeQC.run_infer_experiment
-"""
-# junction_saturation is memory intensive process, so execute at first in case it hits the memory limit
-if [ "$run_junction_saturation" == "true" ]; then junction_saturation.py -i $bam  -r $bed -o ${name}; fi
-if [ "$run_bam_stat" == "true" ]; then bam_stat.py  -i ${bam} > ${name}.bam_stat.txt; fi
-if [ "$run_read_distribution" == "true" ]; then read_distribution.py  -i ${bam} -r ${bed}> ${name}.read_distribution.out; fi
-
-
-if [ "$run_infer_experiment" == "true" -o "$run_geneBody_coverage" == "true" ]; then
-	numAlignedReads=\$(samtools view -c -F 4 $bam)
-
-	if [ "\$numAlignedReads" -gt 1000000 ]; then
-    	echo "Read number is greater than 1000000. Subsampling..."
-    	finalRead=1000000
-    	fraction=\$(samtools idxstats  $bam | cut -f3 | awk -v ct=\$finalRead 'BEGIN {total=0} {total += \$1} END {print ct/total}')
-    	samtools view -b -s \${fraction} $bam > ${name}_sampled.bam
-    	samtools index ${name}_sampled.bam
-    	if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i ${name}_sampled.bam  -r $bed > ${name}; fi
-		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i ${name}_sampled.bam  -r $bed -o ${name}; fi
-	else
-		if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i $bam  -r $bed > ${name}; fi
-		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i $bam  -r $bed -o ${name}; fi
-	fi
-
-fi
-
-
-if [ "${mate}" == "pair" ]; then
-	if [ "$run_inner_distance" == "true" ]; then inner_distance.py -i $bam  -r $bed -o ${name}.inner_distance > stdout.txt; fi
-	if [ "$run_inner_distance" == "true" ]; then head -n 2 stdout.txt > ${name}.inner_distance_mean.txt; fi
-fi
-if [ "$run_junction_annotation" == "true" ]; then junction_annotation.py -i $bam  -r $bed -o ${name}.junction_annotation 2> ${name}.junction_annotation.log; fi
-if [ -e class.log ] ; then mv class.log ${name}_class.log; fi
-if [ -e log.txt ] ; then mv log.txt ${name}_log.txt; fi
-if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
-
-
-"""
-
-}
-
-
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 30
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_rsem/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path genomeSizes
-
-output:
- path "*.bw" ,optional:true  ,emit:g251_142_outputFileBw00 
- path "publish/*.bw" ,optional:true  ,emit:g251_142_publishBw10_g251_145 
-
-container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
-
-when:
-params.run_BigWig_Conversion == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = ""
-    nameFinal = nameAll
-} else {
-    runSamtools = "mv $bam ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-deeptools_parameters = params.BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.deeptools_parameters
-visualize_bigwig_in_reports = params.BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
-
-"""
-$runSamtools
-bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
-
-if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
-	mkdir -p publish
-	mv ${name}.bw publish/.
-fi
-"""
-
-}
-
-
-process BAM_Analysis_Module_RSEM_Genome_Browser {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_rsem/$filename"}
-input:
- path bigwigs
- path "group.txt"
-
-output:
- path "*"  ,emit:g251_145_bigWig_file00 
-
-container 'quay.io/viascientific/python-basics:3.0'
-
-when:
-(bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
-
-script:
-genome_build = ""
-group_file = "group.txt"
-try { bam_files = bams } catch (MissingPropertyException e) { bam_files = [] }
-try { bed_files = beds } catch (MissingPropertyException e) { bed_files = [] }
-try { bigwig_files = bigwigs } catch (MissingPropertyException e) { bigwig_files = [] }
-try { genome_build = params.genome_build ? params.genome_build : "genome" } catch (MissingPropertyException e) { genome_build = "genome" }
-try { gtf_source = params.gtf_source ? params.gtf_source : gtf_source } catch (MissingPropertyException e) { gtf_source = "" }
-
-if (params.genome_source){
-	genome_source_url = params.genome_source
-	genome_source_file = ""
-} else if (genome_src) {
-	genome_source_url ='{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_rsem' + "/src/genome.fa"
-	genome_source_file = genome_src
-}
-
-
-sourceFiles=[]
-sourceFiles = bam_files + bed_files + bigwig_files
-sourceFiles = sourceFiles.findAll { !it.startsWith("NO_FILE") }
-sourceFiles = sourceFiles.join(" ")
-
-genome_build_map = [
-    "mm10": "mm10",
-    "hg19": "hg19",
-    "hg38": "hg38",
-    "rn6": "rn6",
-    "GRCz11": "GRCz11",
-    "ce11": "ce11",
-    "dm6": "dm6",
-    "sacCer3": "sacCer3",
-    "ASM294v2": "ASM294v2",
-    "ASM584v2": "ASM584v2",
-    "canFam3": "canFam3"
-]
-
-genome_build_short = ""
-genome_build_map.each { key, value ->
-    if (genome_build.contains(key)) {
-        genome_build_short = value
-    }
-}
-
-"""
-#!/usr/bin/env python3
-
-import glob,json,os,sys,csv,random,shutil,requests,subprocess
-from pathlib import Path
-from typing import Dict, List
-import xml.etree.ElementTree as ET
-from urllib.parse import urlparse
-
-def is_valid_url_string(url):
-    try:
-        result = urlparse(url)
-        # A URL is considered valid if it has a scheme and netloc
-        return all([result.scheme, result.netloc])
-    except ValueError:
-        return False
-
-def check_url_existence(url):
-    if not is_valid_url_string(url):
-        print(f"Invalid URL: {url}")
-        return False
-    try:
-        response = requests.head(url, allow_redirects=True)
-        # Check if the status code is in the success range (200-399)
-        return 200 <= response.status_code < 400
-    except requests.RequestException as e:
-        print(f"Request failed: {e}")
-        return False
-
-def get_lib_val(str, libname):
-    locusLib = {}
-    # MYC locations
-    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
-    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
-    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
-    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
-    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
-    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
-
-    cytobandLib = {}
-    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
-    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
-    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
-    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
-    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
-    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
-    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
-    
-    lib = {}
-    if libname == "cytoband":
-        lib = cytobandLib
-    elif libname == "locus":
-        lib = locusLib
-    
-    for key, value in lib.items():
-        if key.lower() in str.lower():
-            return value
-    return None
-
-def find_and_move_folders_with_bw_files(start_dir):
-    source_dir = "src"
-    if os.path.exists(source_dir)!=True:
-        os.makedirs(source_dir)
-    subprocess.getoutput(f"cp ${sourceFiles} {source_dir}/. ")
-    if os.path.exists("${genome_source_file}")==True:
-        subprocess.getoutput(f"cp ${genome_source_file} {source_dir}/genome.fa")
-        cmd = ["samtools", "faidx", f"{source_dir}/genome.fa"]
-        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        stdout, stderr = p.communicate()
-        print(stdout.decode())
-        print(stderr.decode())
-        if p.returncode != 0:
-            sys.exit(p.returncode)
-
-def Generate_HubFile(groupfile):
-    # hub.txt
-    Hub = open("hub.txt", "w")
-    Hub.write("hub UCSCHub \\n")
-    Hub.write("shortLabel UCSCHub \\n")
-    Hub.write("longLabel UCSCHub \\n")
-    Hub.write("genomesFile genomes.txt \\n")
-    Hub.write("email support@viascientific.com \\n")
-    Hub.write("\\n")
-    Hub.close()
-
-    # genomes.txt
-    genomes = open("genomes.txt", "w")
-    genomes.write("genome ${genome_build_short} \\n")
-    genomes.write("trackDb src/trackDb.txt \\n")
-    genomes.write("\\n")
-    genomes.close()
-    #trackDb = open("src/trackDb.txt", "w")
-    path = r'src/*.bw'
-    files = glob.glob(path)
-    files.sort()
-    sample={}
-    for i in files:
-        temp=i.split('.')[0]
-        temp=temp.replace('src/','')
-        if temp in sample.keys():
-            sample[temp].append(i.replace('src/',''))
-        else:
-            sample[temp]=[]
-            sample[temp].append(i.replace('src/',''))
-    second_layer_indent=" "*2
-    third_layer_indent = " " * 14
-    if not groupfile or not os.path.isfile(groupfile) or os.stat(groupfile).st_size == 0:
-        #No GroupFile
-        trackDb = open("src/trackDb.txt", "w")
-        for i in sample.keys():
-            trackDb.write('track %s\\n' %i)
-            trackDb.write('shortLabel %s\\n' %i)
-            trackDb.write('longLabel %s\\n' %i)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for j in sample[i]:
-                trackDb.write(second_layer_indent+'track %s\\n' % j)
-                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %i)
-                trackDb.write('\\n')
-        trackDb.close()
-    else:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_to_sample={}
-        for cond in condition:
-            if cond not in condition_to_sample.keys():
-                condition_to_sample[cond]=[]
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-            else:
-                for i in sample.keys():
-                    if data_parsed[i]['group']==cond:
-                        condition_to_sample[cond].append(i)
-        trackDb = open("src/trackDb.txt", "w")
-        for cond in condition:
-            trackDb.write('track %s\\n' %cond)
-            trackDb.write('shortLabel %s\\n' %cond)
-            trackDb.write('longLabel %s\\n' %cond)
-            trackDb.write('visibility full\\n')
-            trackDb.write('compositeTrack on\\n')
-            trackDb.write('type bigWig\\n')
-            trackDb.write('\\n')
-            for samp in condition_to_sample[cond]:
-                trackDb.write(second_layer_indent+'track %s\\n' % samp)
-                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
-                trackDb.write(second_layer_indent+'view Signal \\n')
-                trackDb.write(second_layer_indent+'visibility full \\n')
-                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
-                trackDb.write(second_layer_indent+'autoScale on \\n')
-                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
-                trackDb.write(second_layer_indent+'configurable on \\n')
-                trackDb.write(second_layer_indent+'type bigWig\\n')
-                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
-                trackDb.write('\\n')
-                for file in sample[samp]:
-                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
-                    trackDb.write(third_layer_indent + 'type bigWig\\n')
-                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
-
-                    trackDb.write('\\n')
-
-        trackDb.close()
-
-
-
-def getFileFormat(file, type):
-    format = ""
-    parts = file.rsplit('.', 1)
-    if type == "igv_json":
-        if parts[-1] == "bw":
-            format =  "bigwig"
-        elif parts[-1] == "bam":
-            format = "bam"
-        elif parts[-1] == "bed":
-            format = "bed"
-        elif parts[-1] == "bedgraph":
-            format = "bedgraph"
-        elif parts[-1] == "gff":
-            format = "gff"
-        elif parts[-1] == "gtf":
-            format = "gtf"
-    
-    return format
-
-
-def getUrlLib():
-    # Get the basename of the original path
-    gtf_source_base_name = os.path.basename("${gtf_source}")
-    gtf_source_sorted = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
-    print(gtf_source_sorted)
-    gtf_source_sorted_index = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
-    print(gtf_source_sorted_index)
-    lib = {}
-    if check_url_existence(gtf_source_sorted):
-        lib["gtfURL"] = gtf_source_sorted
-    else:
-        lib["gtfURL"] = "${gtf_source}"
-    if check_url_existence(gtf_source_sorted_index):
-        lib["gtfIndexURL"] = gtf_source_sorted_index
-    lib["fastaURL"] = "${genome_source_url}"
-    lib["fastaIndexURL"] = "${genome_source_url}.fai"
-    
-    return lib
-
-
-
-
-def Generating_Json_files(groupfile, publishWebDir):
-    urlLib = getUrlLib()
-    
-    data = {}
-    data["reference"] = {}
-    data["reference"]["id"] = "${genome_build}"
-    data["reference"]["name"] = "${genome_build}"
-    data["reference"]["fastaURL"] = urlLib["fastaURL"]
-    data["reference"]["indexURL"] = urlLib["fastaIndexURL"]
-    cytobandurl = get_lib_val("${genome_build}", "cytoband")
-    locusStr = get_lib_val("${genome_build}", "locus")
-    if cytobandurl is not None:
-        data["reference"]["cytobandURL"] = cytobandurl
-    if locusStr is not None:
-        data["locus"] = []
-        data["locus"].append(locusStr)
-    data["tracks"] = []
-    # prepare gtf Track
-    gtfTrack = {}
-    gtfTrack["name"] = "${genome_build}"
-    gtfTrack["gtf"] = "gtf"
-    gtfTrack["url"] = urlLib["gtfURL"]
-    if "gtfIndexURL" in urlLib:
-        gtfTrack["indexURL"] = urlLib["gtfIndexURL"]
-
-    # prepare cytobands Track
-    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
-        samplesheet = open(groupfile)
-        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
-        table_parsed = []
-        data_parsed = dict()
-        for rows in table:
-            table_parsed.append(rows)
-        data_column = table_parsed[0]
-        table_parsed.pop(0)
-        for rows in table_parsed:
-            data_parsed[rows[0]] = dict()
-            for i in range(len(data_column)):
-                data_parsed[rows[0]][data_column[i]] = rows[i]
-        condition = list()
-        samplesheet.close()
-        for j in data_parsed.keys():
-            if data_parsed[j]['group'] not in condition:
-                condition.append(data_parsed[j]['group'])
-        condition_color_dict = dict()
-        for cond in condition:
-            r = lambda: random.randint(0, 255)
-            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
-
-    # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./src/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                if basename in data_parsed:
-                    newdata[file] = data_parsed[basename]
-                    newdata[file]["fullname"] = file
-
-        tracks = []
-        for j in newdata.keys():
-            parts = j.split(".")
-            format = getFileFormat(j, "igv_json")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": condition_color_dict[newdata[j]['group']],
-                "format": format,
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-    else:
-
-        # get all the files in directories
-        newdata = {}
-        for filepath in glob.iglob('./src/*.bw', recursive=True):
-            if os.path.isfile(filepath):
-                file = os.path.basename(filepath)
-                basename = file.split('.')[0]
-                newdata[file] = basename
-                newdata[file] = file
-        tracks = []
-        for j in newdata.keys():
-            format = getFileFormat(j, "igv_json")
-            parts = j.split(".")
-            sortName = parts[0]
-            sortGroup = parts[-2] + "_" + parts[-1]
-            r = lambda: random.randint(0, 255)
-            tracktoadd = {
-                "url": publishWebDir + "/" + j,
-                "color": '#%02X%02X%02X' % (r(), r(), r()),
-                "format": format,
-                "filename": j,
-                "sortName": sortName,
-                "sortGroup": sortGroup,
-                "sourceType": "file",
-                "height": 50,
-                "autoscale": True,
-                "order": 4}
-            tracks.append(tracktoadd)
-
-        tracks.sort(key=lambda x: x["sortName"])
-        tracks.sort(key=lambda x: x["sortGroup"])
-
-        data['tracks'] = tracks
-        data['tracks'].insert(0, gtfTrack)
-
-        with open('./access_IGV.json', 'w') as f:
-            json.dump(data, f, ensure_ascii=False, indent=4)
-        f.close()
-        
-def read_group_file(groupfile: Path) -> Dict[str, Dict[str, str]]:
-    if os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
-        groupfile = Path(groupfile)
-        with groupfile.open("r") as file:
-            reader = csv.DictReader(file, delimiter="\t")
-            return {row["sample_name"]: row for row in reader}
-    else:
-        return 0
-
-def generate_color_dict(groups: List[str]) -> Dict[str, str]:
-    return {
-        group: f"#{random.randint(0, 255):02X}{random.randint(0, 255):02X}{random.randint(0, 255):02X}"
-        for group in groups
-    }
-
-def create_igv_session(
-    data: Dict[str, Dict[str, str]], publish_web_dir: Path
-) -> str:
-    urlLib = getUrlLib()
-    cytobandurl = get_lib_val("${genome_build}", "cytoband")
-    locusStr = get_lib_val("${genome_build}", "locus")
-    locusStrAll = ""
-    indexUrlText = ""
-    cytobandURLText = ""
-    gtfIndexText = ""
-    
-    if "fastaIndexURL" in urlLib:
-        indexUrlText = f'index="{urlLib["fastaIndexURL"]}"'
-    if cytobandurl is not None:
-        cytobandURLText = f'cytoband="{cytobandurl}"'
-    if locusStr is not None:
-        locusStrAll = f'locus="{locusStr}"'
-    if "gtfIndexURL" in urlLib:
-        gtfIndexText = f'index="{urlLib["gtfIndexURL"]}"'
-        
-        
-    header = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'
-    session_start = f'<Session {indexUrlText} {cytobandURLText} genome="{urlLib["fastaURL"]}"  {locusStrAll} nextAutoscaleGroup="9" version="8">'
-    resource_start = '<Resources>'
-    resource_end = '</Resources>'
-    resources = []
-    tracks = []
-    panel_start = '<Panel height="622" name="DataPanel" width="1456">'
-    if "gtfURL" in urlLib and check_url_existence(urlLib["gtfURL"]):
-        resources.append(f'<Resource {gtfIndexText} path="{urlLib["gtfURL"]}" type="gtf" name="${genome_build}"/>')
-        track = f'<Track attributeKey="{urlLib["gtfURL"]}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{urlLib["gtfURL"]}" name="${genome_build}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false" type="LOG"/></Track>'
-        tracks.append(track)
-    if data!=0:
-        groups = set(sample_data["group"] for sample_data in data.values())
-        color_dict = generate_color_dict(list(groups))
-        for filepath in Path('./src').glob('*'):
-            print("suffix:")
-            print(filepath.suffix)
-            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
-                print("2")
-                if filepath.stem in data:
-                    track_info = data[filepath.stem]
-                    track_color = color_dict[track_info["group"]]
-                    track = f'<Track altColor="{track_color}" attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" color="{track_color}" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
-                    resource = f'<Resource name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
-                    tracks.append(track)
-                    resources.append(resource)
-                else:
-                    track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
-                    resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
-                    tracks.append(track)
-                    resources.append(resource)
-    else:
-        for filepath in Path('./src').glob('*'):
-            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
-                track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
-                tracks.append(track)
-                resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}" />'
-                resources.append(resource)
-
-    panel_end = "</Panel>"
-    hidden_attributes = '<HiddenAttributes><Attribute name="DATA FILE"/><Attribute name="DATA TYPE"/><Attribute name="NAME"/></HiddenAttributes>'
-    session_end = "</Session>"
-    if len(resources) == 1:
-        resources.insert(0, resources[0])
-    if len(tracks) == 1:
-        tracks.insert(0, '<Track></Track>')
-
-    xml_content = header + session_start + resource_start + "".join(resources) + resource_end + panel_start + "".join(tracks) + panel_end + hidden_attributes + session_end
-    write_xml_file(xml_content, Path("./access_IGV.xml"))
-
-
-def write_xml_file(xml_content: str, output_path: Path):
-    with output_path.open("w") as file:
-        file.write(xml_content)
-
-if __name__ == "__main__":
-    publish_web_dir = '{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_rsem' + "/src"
-    find_and_move_folders_with_bw_files(".")
-    if "${genome_build_short}" != "":
-        Generate_HubFile("${group_file}")
-    # Generating_Json_files("${group_file}", publish_web_dir)
-    # XML File Generation
-    group_data = read_group_file("${group_file}")
-    create_igv_session(group_data, publish_web_dir)
-    
-"""
-}
-
-//* params.pdfbox_path =  ""  //* @input
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 32
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_RSEM_Picard {
-
-input:
- tuple val(name), file(bam)
-
-output:
- path "*_metrics"  ,emit:g251_121_outputFileOut00_g251_82 
- path "results/*.pdf"  ,emit:g251_121_outputFilePdf12_g251_82 
-
-container 'quay.io/viascientific/picard:1.0'
-
-when:
-(params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
-
-script:
-"""
-picard CollectMultipleMetrics OUTPUT=${name}_multiple.out VALIDATION_STRINGENCY=LENIENT INPUT=${bam}
-mkdir results && java -jar ${params.pdfbox_path} PDFMerger *.pdf results/${name}_multi_metrics.pdf
-"""
-}
-
-
-process BAM_Analysis_Module_RSEM_Picard_Summary {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "picard_summary_rsem/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rseqc_summary_rsem/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /results\/.*.pdf$/) "picard_summary_pdf_rsem/$filename"}
-input:
- path picardOut
- val mate
- path picardPdf
-
-output:
- path "*.tsv"  ,emit:g251_82_outputFileTSV00 
- path "results/*.pdf"  ,emit:g251_82_outputFilePdf11 
-
-shell:
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use strict;
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage; 
-use Data::Dumper;
-
-runCommand("mkdir results && mv *.pdf results/. ");
-
-my $indir = $ENV{'PWD'};
-my $outd = $ENV{'PWD'};
-my @files = ();
-my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
-
-foreach my $outtype (@outtypes)
-{
-my $ext="_multiple.out";
-$ext.=".$outtype" if ($outtype ne "CollectRnaSeqMetrics");
-@files = <$indir/*$ext>;
-
-my @rowheaders=();
-my @libs=();
-my %metricvals=();
-my %histvals=();
-
-my $pdffile="";
-my $libname="";
-foreach my $d (@files){
-  my $libname=basename($d, $ext);
-  print $libname."\\n";
-  push(@libs, $libname); 
-  getMetricVals($d, $libname, \\%metricvals, \\%histvals, \\@rowheaders);
-}
-
-my $sizemetrics = keys %metricvals;
-write_results("$outd/$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if ($sizemetrics>0);
-my $sizehist = keys %histvals;
-write_results("$outd/$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if ($sizehist>0);
-
-}
-
-sub write_results
-{
-  my ($outfile, $libs, $vals, $rowheaders, $name )=@_;
-  open(OUT, ">$outfile");
-  print OUT "$name\\t".join("\\t", @{$libs})."\\n";
-  my $size=0;
-  $size=scalar(@{${$vals}{${$libs}[0]}}) if(exists ${$libs}[0] and exists ${$vals}{${$libs}[0]} );
-  
-  for (my $i=0; $i<$size;$i++)
-  { 
-    my $rowname=$i;
-    $rowname = ${$rowheaders}[$i] if ($name=~/metric/);
-    print OUT $rowname;
-    foreach my $lib (@{$libs})
-    {
-      print OUT "\\t".${${$vals}{$lib}}[$i];
-    } 
-    print OUT "\\n";
-  }
-  close(OUT);
-}
-
-sub getMetricVals{
-  my ($filename, $libname, $metricvals, $histvals,$rowheaders)=@_;
-  if (-e $filename){
-     my $nextisheader=0;
-     my $nextisvals=0;
-     my $nexthist=0;
-     open(IN, $filename);
-     while(my $line=<IN>)
-     {
-       chomp($line);
-       @{$rowheaders}=split(/\\t/, $line) if ($nextisheader && !scalar(@{$rowheaders})); 
-       if ($nextisvals) {
-         @{${$metricvals}{$libname}}=split(/\\t/, $line);
-         $nextisvals=0;
-       }
-       if($nexthist){
-          my @vals=split(/[\\s\\t]+/,$line); 
-          push(@{${$histvals}{$libname}}, $vals[1]) if (exists $vals[1]);
-       }
-       $nextisvals=1 if ($nextisheader); $nextisheader=0;
-       $nextisheader=1 if ($line=~/METRICS CLASS/);
-       $nexthist=1 if ($line=~/normalized_position/);
-     } 
-  }
-  
-}
-
-
-sub runCommand {
-	my ($com) = @_;
-	if ($com eq ""){
-		return "";
-    }
-    my $error = system(@_);
-	if   ($error) { die "Command failed: $error $com\\n"; }
-    else          { print "Command successful: $com\\n"; }
-}
-'''
-
-}
-
-igv_extention_factor = params.BAM_Analysis_Module_RSEM_IGV_BAM2TDF_converter.igv_extention_factor
-igv_window_size = params.BAM_Analysis_Module_RSEM_IGV_BAM2TDF_converter.igv_window_size
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 24
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_RSEM_IGV_BAM2TDF_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tdf$/) "igvtools_rsem/$filename"}
-input:
- val mate
- tuple val(name), file(bam)
- path genomeSizes
-
-output:
- path "*.tdf"  ,emit:g251_131_outputFileOut00 
-
-when:
-(params.run_IGV_TDF_Conversion && (params.run_IGV_TDF_Conversion == "yes")) || !params.run_IGV_TDF_Conversion
-
-script:
-pairedText = (params.nucleicAcidType == "dna" && mate == "pair") ? " --pairs " : ""
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = "samtools index ${nameAll}"
-    nameFinal = nameAll
-} else {
-    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-"""
-$runSamtools
-igvtools count -w ${igv_window_size} -e ${igv_extention_factor} ${pairedText} ${nameFinal} ${name}.tdf ${genomeSizes}
-"""
 }
 
 //* params.kallisto_index =  ""  //* @input
@@ -5224,44 +2950,44 @@ input:
 output:
  path newoutDir  ,emit:g248_38_outputDir00_g248_39 
 
-shell:
+script:
 newoutDir = "genes_" + outDir
-'''
+"""
 #!/usr/bin/env perl
 use strict;
 use Getopt::Long;
 use IO::File;
 use Data::Dumper;
 
-my $gtf_file = "!{gtf}";
-my $kallisto_transcript_matrix_in = "!{outDir}/abundance_isoforms.tsv";
-my $kallisto_transcript_matrix_out = "!{outDir}/abundance_genes.tsv";
-open(IN, "<$gtf_file") or die "Can't open $gtf_file.\\n";
+my \$gtf_file = "${gtf}";
+my \$kallisto_transcript_matrix_in = "${outDir}/abundance_isoforms.tsv";
+my \$kallisto_transcript_matrix_out = "${outDir}/abundance_genes.tsv";
+open(IN, "<\$gtf_file") or die "Can't open \$gtf_file.\\n";
 my %all_genes; # save gene_id of transcript_id
 while(<IN>){
   next if(/^##/); #ignore header
   chomp;
   my %attribs = ();
-  my ($chr, $source, $type, $start, $end, $score,
-    $strand, $phase, $attributes) = split("\\t");
-  my @add_attributes = split(";", $attributes);
+  my (\$chr, \$source, \$type, \$start, \$end, \$score,
+    \$strand, \$phase, \$attributes) = split("\\t");
+  my @add_attributes = split(";", \$attributes);
   # store ids and additional information in second hash
-  foreach my $attr ( @add_attributes ) {
-     next unless $attr =~ /^\\s*(.+)\\s(.+)$/;
-     my $c_type  = $1;
-     my $c_value = $2;
-     $c_value =~ s/\\"//g;
-     if($c_type  && $c_value){
-       if(!exists($attribs{$c_type})){
-         $attribs{$c_type} = [];
+  foreach my \$attr ( @add_attributes ) {
+     next unless \$attr =~ /^\\s*(.+)\\s(.+)\$/;
+     my \$c_type  = \$1;
+     my \$c_value = \$2;
+     \$c_value =~ s/\\"//g;
+     if(\$c_type  && \$c_value){
+       if(!exists(\$attribs{\$c_type})){
+         \$attribs{\$c_type} = [];
        }
-       push(@{ $attribs{$c_type} }, $c_value);
+       push(@{ \$attribs{\$c_type} }, \$c_value);
      }
   }
   #work with the information from the two hashes...
-  if(exists($attribs{'transcript_id'}->[0]) && exists($attribs{'gene_id'}->[0])){
-    if(!exists($all_genes{$attribs{'transcript_id'}->[0]})){
-        $all_genes{$attribs{'transcript_id'}->[0]} = $attribs{'gene_id'}->[0];
+  if(exists(\$attribs{'transcript_id'}->[0]) && exists(\$attribs{'gene_id'}->[0])){
+    if(!exists(\$all_genes{\$attribs{'transcript_id'}->[0]})){
+        \$all_genes{\$attribs{'transcript_id'}->[0]} = \$attribs{'gene_id'}->[0];
     }
   } 
 }
@@ -5273,77 +2999,77 @@ while(<IN>){
 my %gene_exp;
 my %gene_length;
 my %samples;
-my $ki_fh = IO::File->new($kallisto_transcript_matrix_in, 'r');
-my $header = '';
-my $h = 0;
-while (my $ki_line = $ki_fh->getline) {
-  $h++;
-  chomp($ki_line);
-  my @ki_entry = split("\\t", $ki_line);
-  my $s = 0;
-  if ($h == 1){
-    $header = $ki_line;
-    my $first_col = shift @ki_entry;
-    my $second_col = shift @ki_entry;
-    foreach my $sample (@ki_entry){
-      $s++;
-      $samples{$s}{name} = $sample;
+my \$ki_fh = IO::File->new(\$kallisto_transcript_matrix_in, 'r');
+my \$header = '';
+my \$h = 0;
+while (my \$ki_line = \$ki_fh->getline) {
+  \$h++;
+  chomp(\$ki_line);
+  my @ki_entry = split("\\t", \$ki_line);
+  my \$s = 0;
+  if (\$h == 1){
+    \$header = \$ki_line;
+    my \$first_col = shift @ki_entry;
+    my \$second_col = shift @ki_entry;
+    foreach my \$sample (@ki_entry){
+      \$s++;
+      \$samples{\$s}{name} = \$sample;
     }
     next;
   }
-  my $trans_id = shift @ki_entry;
-  my $length = shift @ki_entry;
-  my $gene_id;
-  if ($all_genes{$trans_id}){
-    $gene_id = $all_genes{$trans_id};
-  }elsif($trans_id =~ /ERCC/){
-    $gene_id = $trans_id;
+  my \$trans_id = shift @ki_entry;
+  my \$length = shift @ki_entry;
+  my \$gene_id;
+  if (\$all_genes{\$trans_id}){
+    \$gene_id = \$all_genes{\$trans_id};
+  }elsif(\$trans_id =~ /ERCC/){
+    \$gene_id = \$trans_id;
   }else{
-    print "\\n\\nCould not identify gene id from trans id: $trans_id\\n\\n";
+    print "\\n\\nCould not identify gene id from trans id: \$trans_id\\n\\n";
   }
 
-  $s = 0;
-  foreach my $value (@ki_entry){
-    $s++;
-    $gene_exp{$gene_id}{$s} += $value;
+  \$s = 0;
+  foreach my \$value (@ki_entry){
+    \$s++;
+    \$gene_exp{\$gene_id}{\$s} += \$value;
   }
-  if ($gene_length{$gene_id}){
-    $gene_length{$gene_id} = $length if ($length > $gene_length{$gene_id});
+  if (\$gene_length{\$gene_id}){
+    \$gene_length{\$gene_id} = \$length if (\$length > \$gene_length{\$gene_id});
   }else{
-    $gene_length{$gene_id} = $length;
+    \$gene_length{\$gene_id} = \$length;
   }
 
 }
-$ki_fh->close;
+\$ki_fh->close;
 
-my $ko_fh = IO::File->new($kallisto_transcript_matrix_out, 'w');
-unless ($ko_fh) { die('Failed to open file: '. $kallisto_transcript_matrix_out); }
+my \$ko_fh = IO::File->new(\$kallisto_transcript_matrix_out, 'w');
+unless (\$ko_fh) { die('Failed to open file: '. \$kallisto_transcript_matrix_out); }
 
-print $ko_fh "$header\\n";
-foreach my $gene_id (sort {$a cmp $b} keys %gene_exp){
-  print $ko_fh "$gene_id\\t$gene_length{$gene_id}\\t";
+print \$ko_fh "\$header\\n";
+foreach my \$gene_id (sort {\$a cmp \$b} keys %gene_exp){
+  print \$ko_fh "\$gene_id\\t\$gene_length{\$gene_id}\\t";
   my @vals;
-  foreach my $s (sort {$a <=> $b} keys %samples){
-     push(@vals, $gene_exp{$gene_id}{$s});
+  foreach my \$s (sort {\$a <=> \$b} keys %samples){
+     push(@vals, \$gene_exp{\$gene_id}{\$s});
   }
-  my $val_string = join("\\t", @vals);
-  print $ko_fh "$val_string\\n";
+  my \$val_string = join("\\t", @vals);
+  print \$ko_fh "\$val_string\\n";
 }
 
 
-$ko_fh->close;
-if (checkFile("!{outDir}")){
-	rename ("!{outDir}", "!{newoutDir}");
+\$ko_fh->close;
+if (checkFile("${outDir}")){
+	rename ("${outDir}", "${newoutDir}");
 }
 
 sub checkFile {
-    my ($file) = @_;
-    print "$file\\n";
-    return 1 if ( -e $file );
+    my (\$file) = @_;
+    print "\$file\\n";
+    return 1 if ( -e \$file );
     return 0;
 }
 
-'''
+"""
 }
 
 //* params.gtf =  ""  //* @input
@@ -5363,47 +3089,47 @@ input:
 output:
  path "*.tsv"  ,emit:g248_39_outputFile00_g303_42 
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 use Data::Dumper;
 use strict;
 
 ### Parse gtf file
-my $gtf_file = "!{gtf}";
-open(IN, "<$gtf_file") or die "Can't open $gtf_file.\\n";
+my \$gtf_file = "${gtf}";
+open(IN, "<\$gtf_file") or die "Can't open \$gtf_file.\\n";
 my %all_genes; # save gene_id of transcript_id
 my %all_trans; # map transcript_id of genes
 while(<IN>){
   next if(/^##/); #ignore header
   chomp;
   my %attribs = ();
-  my ($chr, $source, $type, $start, $end, $score,
-    $strand, $phase, $attributes) = split("\\t");
-  my @add_attributes = split(";", $attributes);
+  my (\$chr, \$source, \$type, \$start, \$end, \$score,
+    \$strand, \$phase, \$attributes) = split("\\t");
+  my @add_attributes = split(";", \$attributes);
   # store ids and additional information in second hash
-  foreach my $attr ( @add_attributes ) {
-     next unless $attr =~ /^\\s*(.+)\\s(.+)$/;
-     my $c_type  = $1;
-     my $c_value = $2;
-     $c_value =~ s/\\"//g;
-     if($c_type  && $c_value){
-       if(!exists($attribs{$c_type})){
-         $attribs{$c_type} = [];
+  foreach my \$attr ( @add_attributes ) {
+     next unless \$attr =~ /^\\s*(.+)\\s(.+)\$/;
+     my \$c_type  = \$1;
+     my \$c_value = \$2;
+     \$c_value =~ s/\\"//g;
+     if(\$c_type  && \$c_value){
+       if(!exists(\$attribs{\$c_type})){
+         \$attribs{\$c_type} = [];
        }
-       push(@{ $attribs{$c_type} }, $c_value);
+       push(@{ \$attribs{\$c_type} }, \$c_value);
      }
   }
   #work with the information from the two hashes...
-  if(exists($attribs{'transcript_id'}->[0]) && exists($attribs{'gene_id'}->[0])){
-    if(!exists($all_genes{$attribs{'transcript_id'}->[0]})){
-        $all_genes{$attribs{'transcript_id'}->[0]} = $attribs{'gene_id'}->[0];
+  if(exists(\$attribs{'transcript_id'}->[0]) && exists(\$attribs{'gene_id'}->[0])){
+    if(!exists(\$all_genes{\$attribs{'transcript_id'}->[0]})){
+        \$all_genes{\$attribs{'transcript_id'}->[0]} = \$attribs{'gene_id'}->[0];
     }
-    if(!exists($all_trans{$attribs{'gene_id'}->[0]})){
-        $all_trans{$attribs{'gene_id'}->[0]} = $attribs{'transcript_id'}->[0];
+    if(!exists(\$all_trans{\$attribs{'gene_id'}->[0]})){
+        \$all_trans{\$attribs{'gene_id'}->[0]} = \$attribs{'transcript_id'}->[0];
     } else {
-    	if (index($all_trans{$attribs{'gene_id'}->[0]}, $attribs{'transcript_id'}->[0]) == -1) {
-			$all_trans{$attribs{'gene_id'}->[0]} = $all_trans{$attribs{'gene_id'}->[0]} . "," .$attribs{'transcript_id'}->[0];
+    	if (index(\$all_trans{\$attribs{'gene_id'}->[0]}, \$attribs{'transcript_id'}->[0]) == -1) {
+			\$all_trans{\$attribs{'gene_id'}->[0]} = \$all_trans{\$attribs{'gene_id'}->[0]} . "," .\$attribs{'transcript_id'}->[0];
 		}
     	
     }
@@ -5422,73 +3148,72 @@ my %tf = (
         tpm => 4
     );
 
-my $indir = $ENV{'PWD'};
-my $outdir = $ENV{'PWD'};
+my \$indir = \$ENV{'PWD'};
+my \$outdir = \$ENV{'PWD'};
 
 my @gene_iso_ar = ("genes","isoforms");
 my @tpm_fpkm_expectedCount_ar = ("expected_count", "tpm");
-for(my $l = 0; $l <= $#gene_iso_ar; $l++) {
-    my $gene_iso = $gene_iso_ar[$l];
-    for(my $ll = 0; $ll <= $#tpm_fpkm_expectedCount_ar; $ll++) {
-        my $tpm_fpkm_expectedCount = $tpm_fpkm_expectedCount_ar[$ll];
+for(my \$l = 0; \$l <= \$#gene_iso_ar; \$l++) {
+    my \$gene_iso = \$gene_iso_ar[\$l];
+    for(my \$ll = 0; \$ll <= \$#tpm_fpkm_expectedCount_ar; \$ll++) {
+        my \$tpm_fpkm_expectedCount = \$tpm_fpkm_expectedCount_ar[\$ll];
 
-        opendir D, $indir or die "Could not open $indir\\n";
-        my @alndirs = sort { $a cmp $b } grep /^genes_kallisto_/, readdir(D);
+        opendir D, \$indir or die "Could not open \$indir\\n";
+        my @alndirs = sort { \$a cmp \$b } grep /^genes_kallisto_/, readdir(D);
         closedir D;
     
         my @a=();
         my %b=();
         my %c=();
-        my $i=0;
-        foreach my $d (@alndirs){ 
-            my $dir = "${indir}/$d";
-            print $d."\\n";
-            my $libname=$d;
-            $libname=~s/genes_kallisto_//;
-            $i++;
-            $a[$i]=$libname;
-            open IN,"${dir}/abundance_${gene_iso}.tsv";
-            $_=<IN>;
+        my \$i=0;
+        foreach my \$d (@alndirs){ 
+            my \$dir = "\${indir}/\$d";
+            print \$d."\\n";
+            my \$libname=\$d;
+            \$libname=~s/genes_kallisto_//;
+            \$i++;
+            \$a[\$i]=\$libname;
+            open IN,"\${dir}/abundance_\${gene_iso}.tsv";
+            \$_=<IN>;
             while(<IN>)
             {
                 my @v=split; 
-                # $v[0] -> transcript_id
-                # $all_genes{$v[0]} -> $gene_id
-                if ($gene_iso eq "isoforms"){
-                	$c{$v[0]}=$all_genes{$v[0]};
-                } elsif ($gene_iso eq "genes"){
-                	$c{$v[0]}=$all_trans{$v[0]};
+                # \$v[0] -> transcript_id
+                # \$all_genes{\$v[0]} -> \$gene_id
+                if (\$gene_iso eq "isoforms"){
+                	\$c{\$v[0]}=\$all_genes{\$v[0]};
+                } elsif (\$gene_iso eq "genes"){
+                	\$c{\$v[0]}=\$all_trans{\$v[0]};
                 } 
-                $b{$v[0]}{$i}=$v[$tf{$tpm_fpkm_expectedCount}];
+                \$b{\$v[0]}{\$i}=\$v[\$tf{\$tpm_fpkm_expectedCount}];
                  
             }
             close IN;
         }
-        my $outfile="${indir}/"."$gene_iso"."_expression_"."$tpm_fpkm_expectedCount".".tsv";
-        open OUT, ">$outfile";
-        if ($gene_iso ne "isoforms") {
+        my \$outfile="\${indir}/"."\$gene_iso"."_expression_"."\$tpm_fpkm_expectedCount".".tsv";
+        open OUT, ">\$outfile";
+        if (\$gene_iso ne "isoforms") {
             print OUT "gene\\ttranscript";
         } else {
             print OUT "transcript\\tgene";
         }
     
-        for(my $j=1;$j<=$i;$j++) {
-            print OUT "\\t$a[$j]";
+        for(my \$j=1;\$j<=\$i;\$j++) {
+            print OUT "\\t\$a[\$j]";
         }
         print OUT "\\n";
     
-        foreach my $key (keys %b) {
-            print OUT "$key\\t$c{$key}";
-            for(my $j=1;$j<=$i;$j++){
-                print OUT "\\t$b{$key}{$j}";
+        foreach my \$key (keys %b) {
+            print OUT "\$key\\t\$c{\$key}";
+            for(my \$j=1;\$j<=\$i;\$j++){
+                print OUT "\\t\$b{\$key}{\$j}";
             }
             print OUT "\\n";
         }
         close OUT;
     }
 }
-
-'''
+"""
 }
 
 //* autofill
@@ -5504,8 +3229,8 @@ input:
 output:
  path "kallisto_alignment_sum.tsv"  ,emit:g248_22_outFileTSV09_g_198 
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 use List::Util qw[min max];
 use strict;
@@ -5513,34 +3238,34 @@ use File::Basename;
 use Getopt::Long;
 use Pod::Usage;
 use Data::Dumper;
-my $indir = $ENV{'PWD'};
+my \$indir = \$ENV{'PWD'};
 
-opendir D, $indir or die "Could not open $indir";
-my @alndirs = sort { $a cmp $b } grep /^kallisto_/, readdir(D);
+opendir D, \$indir or die "Could not open \$indir";
+my @alndirs = sort { \$a cmp \$b } grep /^kallisto_/, readdir(D);
 closedir D;
 
 my @a=();
 my %b=();
 my %c=();
-my $i=0;
+my \$i=0;
 my @headers = ();
 my %tsv;
-foreach my $d (@alndirs){
-    my $dir = "${indir}/$d";
-    my $libname=$d;
-    $libname=~s/kallisto_//;
-    my $multimapped;
-    my $aligned;
-    my $total;
-    my $unique;
+foreach my \$d (@alndirs){
+    my \$dir = "\${indir}/\$d";
+    my \$libname=\$d;
+    \$libname=~s/kallisto_//;
+    my \$multimapped;
+    my \$aligned;
+    my \$total;
+    my \$unique;
     
     # eg. [quant] processed 24,788 reads, 19,238 reads pseudoaligned
-	chomp($total   = `cat ${dir}/kallisto.log | grep 'pseudoaligned' | sed 's/,//g' | awk '{sum+=\\$3} END {print sum}'`);
-	chomp($aligned = `cat ${dir}/kallisto.log | grep 'pseudoaligned' | sed 's/,//g' | awk '{sum+=\\$5} END {print sum}'`);
-	chomp($unique = `cat ${dir}/run_info.json | grep 'n_unique' | sed 's/,//g' | sed 's/"//g' | sed 's/://g' | awk '{sum+=\\$2} END {print sum}'`);
-    $tsv{$libname}=[$libname, $total];
-    push(@{$tsv{$libname}}, $aligned);
-    push(@{$tsv{$libname}}, $unique);
+	chomp(\$total   = `cat \${dir}/kallisto.log | grep 'pseudoaligned' | sed 's/,//g' | awk '{sum+=\\\$3} END {print sum}'`);
+	chomp(\$aligned = `cat \${dir}/kallisto.log | grep 'pseudoaligned' | sed 's/,//g' | awk '{sum+=\\\$5} END {print sum}'`);
+	chomp(\$unique = `cat \${dir}/run_info.json | grep 'n_unique' | sed 's/,//g' | sed 's/"//g' | sed 's/://g' | awk '{sum+=\\\$2} END {print sum}'`);
+    \$tsv{\$libname}=[\$libname, \$total];
+    push(@{\$tsv{\$libname}}, \$aligned);
+    push(@{\$tsv{\$libname}}, \$unique);
 }
 
 push(@headers, "Sample");
@@ -5549,14 +3274,167 @@ push(@headers, "Pseudoaligned Reads (Kallisto)");
 push(@headers, "Uniquely Mapped Reads (Kallisto)");
 
 my @keys = keys %tsv;
-my $summary = "kallisto_alignment_sum.tsv";
-my $header_string = join("\\t", @headers);
-`echo "$header_string" > $summary`;
-foreach my $key (@keys){
-    my $values = join("\\t", @{ $tsv{$key} });
-        `echo "$values" >> $summary`;
+my \$summary = "kallisto_alignment_sum.tsv";
+my \$header_string = join("\\t", @headers);
+`echo "\$header_string" > \$summary`;
+foreach my \$key (@keys){
+    my \$values = join("\\t", @{ \$tsv{\$key} });
+        `echo "\$values" >> \$summary`;
 }
-'''
+"""
+}
+
+//* params.pdfbox_path =  ""  //* @input
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 32
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_Kallisto_Picard {
+
+input:
+ tuple val(name), file(bam)
+
+output:
+ path "*_metrics"  ,emit:g255_121_outputFileOut00_g255_82 
+ path "results/*.pdf"  ,emit:g255_121_outputFilePdf12_g255_82 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/viascientific/picard:1.0" }"
+
+when:
+(params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
+
+script:
+"""
+picard CollectMultipleMetrics OUTPUT=${name}_multiple.out VALIDATION_STRINGENCY=LENIENT INPUT=${bam}
+mkdir results && java -jar ${params.pdfbox_path} PDFMerger *.pdf results/${name}_multi_metrics.pdf
+"""
+}
+
+
+process BAM_Analysis_Module_Kallisto_Picard_Summary {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "picard_summary_kallisto/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rseqc_summary_kallisto/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /results\/.*.pdf$/) "picard_summary_pdf_kallisto/$filename"}
+input:
+ path picardOut
+ val mate
+ path picardPdf
+
+output:
+ path "*.tsv"  ,emit:g255_82_outputFileTSV00 
+ path "results/*.pdf"  ,emit:g255_82_outputFilePdf11 
+
+script:
+"""
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use strict;
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage; 
+use Data::Dumper;
+
+runCommand("mkdir results && mv *.pdf results/. ");
+
+my \$indir = \$ENV{'PWD'};
+my \$outd = \$ENV{'PWD'};
+my @files = ();
+my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
+
+foreach my \$outtype (@outtypes)
+{
+my \$ext="_multiple.out";
+\$ext.=".\$outtype" if (\$outtype ne "CollectRnaSeqMetrics");
+@files = <\$indir/*\$ext>;
+
+my @rowheaders=();
+my @libs=();
+my %metricvals=();
+my %histvals=();
+
+my \$pdffile="";
+my \$libname="";
+foreach my \$d (@files){
+  my \$libname=basename(\$d, \$ext);
+  print \$libname."\\n";
+  push(@libs, \$libname); 
+  getMetricVals(\$d, \$libname, \\%metricvals, \\%histvals, \\@rowheaders);
+}
+
+my \$sizemetrics = keys %metricvals;
+write_results("\$outd/\$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if (\$sizemetrics>0);
+my \$sizehist = keys %histvals;
+write_results("\$outd/\$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if (\$sizehist>0);
+
+}
+
+sub write_results
+{
+  my (\$outfile, \$libs, \$vals, \$rowheaders, \$name )=@_;
+  open(OUT, ">\$outfile");
+  print OUT "\$name\\t".join("\\t", @{\$libs})."\\n";
+  my \$size=0;
+  \$size=scalar(@{\${\$vals}{\${\$libs}[0]}}) if(exists \${\$libs}[0] and exists \${\$vals}{\${\$libs}[0]} );
+  
+  for (my \$i=0; \$i<\$size;\$i++)
+  { 
+    my \$rowname=\$i;
+    \$rowname = \${\$rowheaders}[\$i] if (\$name=~/metric/);
+    print OUT \$rowname;
+    foreach my \$lib (@{\$libs})
+    {
+      print OUT "\\t".\${\${\$vals}{\$lib}}[\$i];
+    } 
+    print OUT "\\n";
+  }
+  close(OUT);
+}
+
+sub getMetricVals{
+  my (\$filename, \$libname, \$metricvals, \$histvals,\$rowheaders)=@_;
+  if (-e \$filename){
+     my \$nextisheader=0;
+     my \$nextisvals=0;
+     my \$nexthist=0;
+     open(IN, \$filename);
+     while(my \$line=<IN>)
+     {
+       chomp(\$line);
+       @{\$rowheaders}=split(/\\t/, \$line) if (\$nextisheader && !scalar(@{\$rowheaders})); 
+       if (\$nextisvals) {
+         @{\${\$metricvals}{\$libname}}=split(/\\t/, \$line);
+         \$nextisvals=0;
+       }
+       if(\$nexthist){
+          my @vals=split(/[\\s\\t]+/,\$line); 
+          push(@{\${\$histvals}{\$libname}}, \$vals[1]) if (exists \$vals[1]);
+       }
+       \$nextisvals=1 if (\$nextisheader); \$nextisheader=0;
+       \$nextisheader=1 if (\$line=~/METRICS CLASS/);
+       \$nexthist=1 if (\$line=~/normalized_position/);
+     } 
+  }
+  
+}
+
+
+sub runCommand {
+	my (\$com) = @_;
+	if (\$com eq ""){
+		return "";
+    }
+    my \$error = system(@_);
+	if   (\$error) { die "Command failed: \$error \$com\\n"; }
+    else          { print "Command successful: \$com\\n"; }
+}
+"""
+
 }
 
 
@@ -5566,7 +3444,7 @@ input:
  tuple val(name), file(bam)
 
 output:
- tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g255_143_bam_bai00_g255_142 
+ tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g255_143_bam_bai00_g255_134 
 
 when:
 params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
@@ -5586,81 +3464,6 @@ $runSamtools
 mkdir -p bam
 mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
 """
-}
-
-//* params.bed =  ""  //* @input
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 10
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_Kallisto_RSeQC {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "rseqc_kallisto/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path bed
- val mate
-
-output:
- path "*"  ,emit:g255_134_outputFileOut014_g_177 
-
-container 'quay.io/viascientific/rseqc:1.0'
-
-when:
-(params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
-
-script:
-run_bam_stat = params.BAM_Analysis_Module_Kallisto_RSeQC.run_bam_stat
-run_read_distribution = params.BAM_Analysis_Module_Kallisto_RSeQC.run_read_distribution
-run_inner_distance = params.BAM_Analysis_Module_Kallisto_RSeQC.run_inner_distance
-run_junction_annotation = params.BAM_Analysis_Module_Kallisto_RSeQC.run_junction_annotation
-run_junction_saturation = params.BAM_Analysis_Module_Kallisto_RSeQC.run_junction_saturation
-//run_geneBody_coverage and run_infer_experiment needs subsampling
-run_geneBody_coverage = params.BAM_Analysis_Module_Kallisto_RSeQC.run_geneBody_coverage
-run_infer_experiment = params.BAM_Analysis_Module_Kallisto_RSeQC.run_infer_experiment
-"""
-# junction_saturation is memory intensive process, so execute at first in case it hits the memory limit
-if [ "$run_junction_saturation" == "true" ]; then junction_saturation.py -i $bam  -r $bed -o ${name}; fi
-if [ "$run_bam_stat" == "true" ]; then bam_stat.py  -i ${bam} > ${name}.bam_stat.txt; fi
-if [ "$run_read_distribution" == "true" ]; then read_distribution.py  -i ${bam} -r ${bed}> ${name}.read_distribution.out; fi
-
-
-if [ "$run_infer_experiment" == "true" -o "$run_geneBody_coverage" == "true" ]; then
-	numAlignedReads=\$(samtools view -c -F 4 $bam)
-
-	if [ "\$numAlignedReads" -gt 1000000 ]; then
-    	echo "Read number is greater than 1000000. Subsampling..."
-    	finalRead=1000000
-    	fraction=\$(samtools idxstats  $bam | cut -f3 | awk -v ct=\$finalRead 'BEGIN {total=0} {total += \$1} END {print ct/total}')
-    	samtools view -b -s \${fraction} $bam > ${name}_sampled.bam
-    	samtools index ${name}_sampled.bam
-    	if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i ${name}_sampled.bam  -r $bed > ${name}; fi
-		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i ${name}_sampled.bam  -r $bed -o ${name}; fi
-	else
-		if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i $bam  -r $bed > ${name}; fi
-		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i $bam  -r $bed -o ${name}; fi
-	fi
-
-fi
-
-
-if [ "${mate}" == "pair" ]; then
-	if [ "$run_inner_distance" == "true" ]; then inner_distance.py -i $bam  -r $bed -o ${name}.inner_distance > stdout.txt; fi
-	if [ "$run_inner_distance" == "true" ]; then head -n 2 stdout.txt > ${name}.inner_distance_mean.txt; fi
-fi
-if [ "$run_junction_annotation" == "true" ]; then junction_annotation.py -i $bam  -r $bed -o ${name}.junction_annotation 2> ${name}.junction_annotation.log; fi
-if [ -e class.log ] ; then mv class.log ${name}_class.log; fi
-if [ -e log.txt ] ; then mv log.txt ${name}_log.txt; fi
-if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
-
-
-"""
-
 }
 
 
@@ -5685,7 +3488,7 @@ output:
  path "*.bw" ,optional:true  ,emit:g255_142_outputFileBw00 
  path "publish/*.bw" ,optional:true  ,emit:g255_142_publishBw10_g255_145 
 
-container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1" }"
 
 when:
 params.run_BigWig_Conversion == "yes"
@@ -5725,7 +3528,7 @@ input:
 output:
  path "*"  ,emit:g255_145_bigWig_file00 
 
-container 'quay.io/viascientific/python-basics:3.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/viascientific/python-basics:3.0" }"
 
 when:
 (bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
@@ -6238,156 +4041,78 @@ if __name__ == "__main__":
 """
 }
 
-//* params.pdfbox_path =  ""  //* @input
+//* params.bed =  ""  //* @input
 //* autofill
 if ($HOSTNAME == "default"){
     $CPU  = 1
-    $MEMORY = 32
+    $MEMORY = 10
 }
 //* platform
 //* platform
 //* autofill
 
-process BAM_Analysis_Module_Kallisto_Picard {
+process BAM_Analysis_Module_Kallisto_RSeQC {
 
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "rseqc_kallisto/$filename"}
 input:
- tuple val(name), file(bam)
+ tuple val(name), file(bam), file(bai)
+ path bed
+ val mate
 
 output:
- path "*_metrics"  ,emit:g255_121_outputFileOut00_g255_82 
- path "results/*.pdf"  ,emit:g255_121_outputFilePdf12_g255_82 
+ path "*"  ,emit:g255_134_outputFileOut014_g_177 
 
-container 'quay.io/viascientific/picard:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/viascientific/rseqc:1.0" }"
 
 when:
-(params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
+(params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
 
 script:
+run_bam_stat = params.BAM_Analysis_Module_Kallisto_RSeQC.run_bam_stat
+run_read_distribution = params.BAM_Analysis_Module_Kallisto_RSeQC.run_read_distribution
+run_inner_distance = params.BAM_Analysis_Module_Kallisto_RSeQC.run_inner_distance
+run_junction_annotation = params.BAM_Analysis_Module_Kallisto_RSeQC.run_junction_annotation
+run_junction_saturation = params.BAM_Analysis_Module_Kallisto_RSeQC.run_junction_saturation
+//run_geneBody_coverage and run_infer_experiment needs subsampling
+run_geneBody_coverage = params.BAM_Analysis_Module_Kallisto_RSeQC.run_geneBody_coverage
+run_infer_experiment = params.BAM_Analysis_Module_Kallisto_RSeQC.run_infer_experiment
 """
-picard CollectMultipleMetrics OUTPUT=${name}_multiple.out VALIDATION_STRINGENCY=LENIENT INPUT=${bam}
-mkdir results && java -jar ${params.pdfbox_path} PDFMerger *.pdf results/${name}_multi_metrics.pdf
+# junction_saturation is memory intensive process, so execute at first in case it hits the memory limit
+if [ "$run_junction_saturation" == "true" ]; then junction_saturation.py -i $bam  -r $bed -o ${name}; fi
+if [ "$run_bam_stat" == "true" ]; then bam_stat.py  -i ${bam} > ${name}.bam_stat.txt; fi
+if [ "$run_read_distribution" == "true" ]; then read_distribution.py  -i ${bam} -r ${bed}> ${name}.read_distribution.out; fi
+
+
+if [ "$run_infer_experiment" == "true" -o "$run_geneBody_coverage" == "true" ]; then
+	numAlignedReads=\$(samtools view -c -F 4 $bam)
+
+	if [ "\$numAlignedReads" -gt 1000000 ]; then
+    	echo "Read number is greater than 1000000. Subsampling..."
+    	finalRead=1000000
+    	fraction=\$(samtools idxstats  $bam | cut -f3 | awk -v ct=\$finalRead 'BEGIN {total=0} {total += \$1} END {print ct/total}')
+    	samtools view -b -s \${fraction} $bam > ${name}_sampled.bam
+    	samtools index ${name}_sampled.bam
+    	if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i ${name}_sampled.bam  -r $bed > ${name}; fi
+		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i ${name}_sampled.bam  -r $bed -o ${name}; fi
+	else
+		if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i $bam  -r $bed > ${name}; fi
+		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i $bam  -r $bed -o ${name}; fi
+	fi
+
+fi
+
+
+if [ "${mate}" == "pair" ]; then
+	if [ "$run_inner_distance" == "true" ]; then inner_distance.py -i $bam  -r $bed -o ${name}.inner_distance > stdout.txt; fi
+	if [ "$run_inner_distance" == "true" ]; then head -n 2 stdout.txt > ${name}.inner_distance_mean.txt; fi
+fi
+if [ "$run_junction_annotation" == "true" ]; then junction_annotation.py -i $bam  -r $bed -o ${name}.junction_annotation 2> ${name}.junction_annotation.log; fi
+if [ -e class.log ] ; then mv class.log ${name}_class.log; fi
+if [ -e log.txt ] ; then mv log.txt ${name}_log.txt; fi
+if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
+
+
 """
-}
-
-
-process BAM_Analysis_Module_Kallisto_Picard_Summary {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "picard_summary_kallisto/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rseqc_summary_kallisto/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /results\/.*.pdf$/) "picard_summary_pdf_kallisto/$filename"}
-input:
- path picardOut
- val mate
- path picardPdf
-
-output:
- path "*.tsv"  ,emit:g255_82_outputFileTSV00 
- path "results/*.pdf"  ,emit:g255_82_outputFilePdf11 
-
-shell:
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use strict;
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage; 
-use Data::Dumper;
-
-runCommand("mkdir results && mv *.pdf results/. ");
-
-my $indir = $ENV{'PWD'};
-my $outd = $ENV{'PWD'};
-my @files = ();
-my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
-
-foreach my $outtype (@outtypes)
-{
-my $ext="_multiple.out";
-$ext.=".$outtype" if ($outtype ne "CollectRnaSeqMetrics");
-@files = <$indir/*$ext>;
-
-my @rowheaders=();
-my @libs=();
-my %metricvals=();
-my %histvals=();
-
-my $pdffile="";
-my $libname="";
-foreach my $d (@files){
-  my $libname=basename($d, $ext);
-  print $libname."\\n";
-  push(@libs, $libname); 
-  getMetricVals($d, $libname, \\%metricvals, \\%histvals, \\@rowheaders);
-}
-
-my $sizemetrics = keys %metricvals;
-write_results("$outd/$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if ($sizemetrics>0);
-my $sizehist = keys %histvals;
-write_results("$outd/$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if ($sizehist>0);
-
-}
-
-sub write_results
-{
-  my ($outfile, $libs, $vals, $rowheaders, $name )=@_;
-  open(OUT, ">$outfile");
-  print OUT "$name\\t".join("\\t", @{$libs})."\\n";
-  my $size=0;
-  $size=scalar(@{${$vals}{${$libs}[0]}}) if(exists ${$libs}[0] and exists ${$vals}{${$libs}[0]} );
-  
-  for (my $i=0; $i<$size;$i++)
-  { 
-    my $rowname=$i;
-    $rowname = ${$rowheaders}[$i] if ($name=~/metric/);
-    print OUT $rowname;
-    foreach my $lib (@{$libs})
-    {
-      print OUT "\\t".${${$vals}{$lib}}[$i];
-    } 
-    print OUT "\\n";
-  }
-  close(OUT);
-}
-
-sub getMetricVals{
-  my ($filename, $libname, $metricvals, $histvals,$rowheaders)=@_;
-  if (-e $filename){
-     my $nextisheader=0;
-     my $nextisvals=0;
-     my $nexthist=0;
-     open(IN, $filename);
-     while(my $line=<IN>)
-     {
-       chomp($line);
-       @{$rowheaders}=split(/\\t/, $line) if ($nextisheader && !scalar(@{$rowheaders})); 
-       if ($nextisvals) {
-         @{${$metricvals}{$libname}}=split(/\\t/, $line);
-         $nextisvals=0;
-       }
-       if($nexthist){
-          my @vals=split(/[\\s\\t]+/,$line); 
-          push(@{${$histvals}{$libname}}, $vals[1]) if (exists $vals[1]);
-       }
-       $nextisvals=1 if ($nextisheader); $nextisheader=0;
-       $nextisheader=1 if ($line=~/METRICS CLASS/);
-       $nexthist=1 if ($line=~/normalized_position/);
-     } 
-  }
-  
-}
-
-
-sub runCommand {
-	my ($com) = @_;
-	if ($com eq ""){
-		return "";
-    }
-    my $error = system(@_);
-	if   ($error) { die "Command failed: $error $com\\n"; }
-    else          { print "Command successful: $com\\n"; }
-}
-'''
 
 }
 
@@ -6433,6 +4158,2320 @@ igvtools count -w ${igv_window_size} -e ${igv_extention_factor} ${pairedText} ${
 """
 }
 
+//* params.hisat2_index =  ""  //* @input
+
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 4
+    $MEMORY = 32
+}
+//* platform
+//* platform
+//* autofill
+
+process HISAT2_Module_Map_HISAT2 {
+
+input:
+ val mate
+ tuple val(name), file(reads)
+ path hisat2index
+
+output:
+ tuple val(name), file("*.bam")  ,emit:g249_14_mapped_reads00_g249_13 
+ tuple val(name), file("*.align_summary.txt")  ,emit:g249_14_outputFileTxt10_g249_2 
+ tuple val(name), file("*.flagstat.txt")  ,emit:g249_14_outputFileOut22 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/hisat2:2.2.1.commit7e01700" : "quay.io/viascientific/hisat2:2.2.1.commit7e01700" }"
+when:
+(params.run_HISAT2 && (params.run_HISAT2 == "yes")) || !params.run_HISAT2
+
+script:
+HISAT2_parameters = params.HISAT2_Module_Map_HISAT2.HISAT2_parameters
+nameAll = reads.toString()
+nameArray = nameAll.split(' ')
+file2 = ""
+if (nameAll.contains('.gz')) {
+    file1 =  nameArray[0]
+    if (mate == "pair") {file2 =  nameArray[1] }
+} 
+
+"""
+basename=\$(basename ${hisat2index}/*.8.ht2 | cut -d. -f1)
+mkdir -p tmp
+if [ "${mate}" == "pair" ]; then
+    hisat2 --temp-directory tmp ${HISAT2_parameters} -x ${hisat2index}/\${basename} -1 ${file1} -2 ${file2} -S ${name}.sam &> ${name}.align_summary.txt
+else
+    hisat2 --temp-directory tmp ${HISAT2_parameters} -x ${hisat2index}/\${basename} -U ${file1} -S ${name}.sam &> ${name}.align_summary.txt
+fi
+samtools view -bS ${name}.sam > ${name}.bam
+rm -rf ${name}.sam tmp
+samtools flagstat ${name}.bam > ${name}.flagstat.txt
+"""
+
+}
+
+
+
+//* autofill
+//* platform
+//* platform
+//* autofill
+
+process HISAT2_Module_Merge_Bam {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*_sorted.*bai$/) "hisat2/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*_sorted.*bam$/) "hisat2/$filename"}
+input:
+ tuple val(oldname), file(bamfiles)
+
+output:
+ tuple val(oldname), file("${oldname}.bam")  ,emit:g249_13_merged_bams00 
+ tuple val(oldname), file("*_sorted*bai")  ,emit:g249_13_bam_index11 
+ tuple val(oldname), file("*_sorted*bam")  ,emit:g249_13_sorted_bam21_g252_131 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/bowtie2-samtools:1.0.0" : "quay.io/viascientific/bowtie2-samtools:1.0.0" }"
+
+script:
+"""
+num=\$(echo "${bamfiles.join(" ")}" | awk -F" " '{print NF-1}')
+if [ "\${num}" -gt 0 ]; then
+    samtools merge ${oldname}.bam ${bamfiles.join(" ")} && samtools sort -T ${oldname} -O bam -o ${oldname}_sorted.bam ${oldname}.bam && samtools index ${oldname}_sorted.bam
+else
+    mv ${bamfiles.join(" ")} ${oldname}.bam 2>/dev/null || true
+    samtools sort -T ${oldname} -O bam -o ${oldname}_sorted.bam ${oldname}.bam && samtools index ${oldname}_sorted.bam
+fi
+"""
+}
+
+//* params.pdfbox_path =  ""  //* @input
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 32
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_HISAT2_Picard {
+
+input:
+ tuple val(name), file(bam)
+
+output:
+ path "*_metrics"  ,emit:g252_121_outputFileOut00_g252_82 
+ path "results/*.pdf"  ,emit:g252_121_outputFilePdf12_g252_82 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/viascientific/picard:1.0" }"
+
+when:
+(params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
+
+script:
+"""
+picard CollectMultipleMetrics OUTPUT=${name}_multiple.out VALIDATION_STRINGENCY=LENIENT INPUT=${bam}
+mkdir results && java -jar ${params.pdfbox_path} PDFMerger *.pdf results/${name}_multi_metrics.pdf
+"""
+}
+
+
+process BAM_Analysis_Module_HISAT2_Picard_Summary {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "picard_summary_hisat2/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rseqc_summary_hisat2/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /results\/.*.pdf$/) "picard_summary_pdf_hisat2/$filename"}
+input:
+ path picardOut
+ val mate
+ path picardPdf
+
+output:
+ path "*.tsv"  ,emit:g252_82_outputFileTSV00 
+ path "results/*.pdf"  ,emit:g252_82_outputFilePdf11 
+
+script:
+"""
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use strict;
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage; 
+use Data::Dumper;
+
+runCommand("mkdir results && mv *.pdf results/. ");
+
+my \$indir = \$ENV{'PWD'};
+my \$outd = \$ENV{'PWD'};
+my @files = ();
+my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
+
+foreach my \$outtype (@outtypes)
+{
+my \$ext="_multiple.out";
+\$ext.=".\$outtype" if (\$outtype ne "CollectRnaSeqMetrics");
+@files = <\$indir/*\$ext>;
+
+my @rowheaders=();
+my @libs=();
+my %metricvals=();
+my %histvals=();
+
+my \$pdffile="";
+my \$libname="";
+foreach my \$d (@files){
+  my \$libname=basename(\$d, \$ext);
+  print \$libname."\\n";
+  push(@libs, \$libname); 
+  getMetricVals(\$d, \$libname, \\%metricvals, \\%histvals, \\@rowheaders);
+}
+
+my \$sizemetrics = keys %metricvals;
+write_results("\$outd/\$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if (\$sizemetrics>0);
+my \$sizehist = keys %histvals;
+write_results("\$outd/\$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if (\$sizehist>0);
+
+}
+
+sub write_results
+{
+  my (\$outfile, \$libs, \$vals, \$rowheaders, \$name )=@_;
+  open(OUT, ">\$outfile");
+  print OUT "\$name\\t".join("\\t", @{\$libs})."\\n";
+  my \$size=0;
+  \$size=scalar(@{\${\$vals}{\${\$libs}[0]}}) if(exists \${\$libs}[0] and exists \${\$vals}{\${\$libs}[0]} );
+  
+  for (my \$i=0; \$i<\$size;\$i++)
+  { 
+    my \$rowname=\$i;
+    \$rowname = \${\$rowheaders}[\$i] if (\$name=~/metric/);
+    print OUT \$rowname;
+    foreach my \$lib (@{\$libs})
+    {
+      print OUT "\\t".\${\${\$vals}{\$lib}}[\$i];
+    } 
+    print OUT "\\n";
+  }
+  close(OUT);
+}
+
+sub getMetricVals{
+  my (\$filename, \$libname, \$metricvals, \$histvals,\$rowheaders)=@_;
+  if (-e \$filename){
+     my \$nextisheader=0;
+     my \$nextisvals=0;
+     my \$nexthist=0;
+     open(IN, \$filename);
+     while(my \$line=<IN>)
+     {
+       chomp(\$line);
+       @{\$rowheaders}=split(/\\t/, \$line) if (\$nextisheader && !scalar(@{\$rowheaders})); 
+       if (\$nextisvals) {
+         @{\${\$metricvals}{\$libname}}=split(/\\t/, \$line);
+         \$nextisvals=0;
+       }
+       if(\$nexthist){
+          my @vals=split(/[\\s\\t]+/,\$line); 
+          push(@{\${\$histvals}{\$libname}}, \$vals[1]) if (exists \$vals[1]);
+       }
+       \$nextisvals=1 if (\$nextisheader); \$nextisheader=0;
+       \$nextisheader=1 if (\$line=~/METRICS CLASS/);
+       \$nexthist=1 if (\$line=~/normalized_position/);
+     } 
+  }
+  
+}
+
+
+sub runCommand {
+	my (\$com) = @_;
+	if (\$com eq ""){
+		return "";
+    }
+    my \$error = system(@_);
+	if   (\$error) { die "Command failed: \$error \$com\\n"; }
+    else          { print "Command successful: \$com\\n"; }
+}
+"""
+
+}
+
+
+process BAM_Analysis_Module_HISAT2_bam_sort_index {
+
+input:
+ tuple val(name), file(bam)
+
+output:
+ tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g252_143_bam_bai00_g252_134 
+
+when:
+params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = "samtools index ${nameAll}"
+    nameFinal = nameAll
+} else {
+    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+
+"""
+$runSamtools
+mkdir -p bam
+mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
+"""
+}
+
+
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 30
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_hisat2/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path genomeSizes
+
+output:
+ path "*.bw" ,optional:true  ,emit:g252_142_outputFileBw00 
+ path "publish/*.bw" ,optional:true  ,emit:g252_142_publishBw10_g252_145 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1" }"
+
+when:
+params.run_BigWig_Conversion == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = ""
+    nameFinal = nameAll
+} else {
+    runSamtools = "mv $bam ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+deeptools_parameters = params.BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.deeptools_parameters
+visualize_bigwig_in_reports = params.BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
+
+"""
+$runSamtools
+bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
+
+if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
+	mkdir -p publish
+	mv ${name}.bw publish/.
+fi
+"""
+
+}
+
+
+process BAM_Analysis_Module_HISAT2_Genome_Browser {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_hisat2/$filename"}
+input:
+ path bigwigs
+ path "group.txt"
+
+output:
+ path "*"  ,emit:g252_145_bigWig_file00 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/viascientific/python-basics:3.0" }"
+
+when:
+(bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
+
+script:
+genome_build = ""
+group_file = "group.txt"
+try { bam_files = bams } catch (MissingPropertyException e) { bam_files = [] }
+try { bed_files = beds } catch (MissingPropertyException e) { bed_files = [] }
+try { bigwig_files = bigwigs } catch (MissingPropertyException e) { bigwig_files = [] }
+try { genome_build = params.genome_build ? params.genome_build : "genome" } catch (MissingPropertyException e) { genome_build = "genome" }
+try { gtf_source = params.gtf_source ? params.gtf_source : gtf_source } catch (MissingPropertyException e) { gtf_source = "" }
+
+if (params.genome_source){
+	genome_source_url = params.genome_source
+	genome_source_file = ""
+} else if (genome_src) {
+	genome_source_url ='{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_hisat2' + "/src/genome.fa"
+	genome_source_file = genome_src
+}
+
+
+sourceFiles=[]
+sourceFiles = bam_files + bed_files + bigwig_files
+sourceFiles = sourceFiles.findAll { !it.startsWith("NO_FILE") }
+sourceFiles = sourceFiles.join(" ")
+
+genome_build_map = [
+    "mm10": "mm10",
+    "hg19": "hg19",
+    "hg38": "hg38",
+    "rn6": "rn6",
+    "GRCz11": "GRCz11",
+    "ce11": "ce11",
+    "dm6": "dm6",
+    "sacCer3": "sacCer3",
+    "ASM294v2": "ASM294v2",
+    "ASM584v2": "ASM584v2",
+    "canFam3": "canFam3"
+]
+
+genome_build_short = ""
+genome_build_map.each { key, value ->
+    if (genome_build.contains(key)) {
+        genome_build_short = value
+    }
+}
+
+"""
+#!/usr/bin/env python3
+
+import glob,json,os,sys,csv,random,shutil,requests,subprocess
+from pathlib import Path
+from typing import Dict, List
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
+
+def is_valid_url_string(url):
+    try:
+        result = urlparse(url)
+        # A URL is considered valid if it has a scheme and netloc
+        return all([result.scheme, result.netloc])
+    except ValueError:
+        return False
+
+def check_url_existence(url):
+    if not is_valid_url_string(url):
+        print(f"Invalid URL: {url}")
+        return False
+    try:
+        response = requests.head(url, allow_redirects=True)
+        # Check if the status code is in the success range (200-399)
+        return 200 <= response.status_code < 400
+    except requests.RequestException as e:
+        print(f"Request failed: {e}")
+        return False
+
+def get_lib_val(str, libname):
+    locusLib = {}
+    # MYC locations
+    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
+    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
+    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
+    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
+    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
+    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
+
+    cytobandLib = {}
+    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
+    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
+    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
+    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
+    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
+    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
+    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
+    
+    lib = {}
+    if libname == "cytoband":
+        lib = cytobandLib
+    elif libname == "locus":
+        lib = locusLib
+    
+    for key, value in lib.items():
+        if key.lower() in str.lower():
+            return value
+    return None
+
+def find_and_move_folders_with_bw_files(start_dir):
+    source_dir = "src"
+    if os.path.exists(source_dir)!=True:
+        os.makedirs(source_dir)
+    subprocess.getoutput(f"cp ${sourceFiles} {source_dir}/. ")
+    if os.path.exists("${genome_source_file}")==True:
+        subprocess.getoutput(f"cp ${genome_source_file} {source_dir}/genome.fa")
+        cmd = ["samtools", "faidx", f"{source_dir}/genome.fa"]
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        stdout, stderr = p.communicate()
+        print(stdout.decode())
+        print(stderr.decode())
+        if p.returncode != 0:
+            sys.exit(p.returncode)
+
+def Generate_HubFile(groupfile):
+    # hub.txt
+    Hub = open("hub.txt", "w")
+    Hub.write("hub UCSCHub \\n")
+    Hub.write("shortLabel UCSCHub \\n")
+    Hub.write("longLabel UCSCHub \\n")
+    Hub.write("genomesFile genomes.txt \\n")
+    Hub.write("email support@viascientific.com \\n")
+    Hub.write("\\n")
+    Hub.close()
+
+    # genomes.txt
+    genomes = open("genomes.txt", "w")
+    genomes.write("genome ${genome_build_short} \\n")
+    genomes.write("trackDb src/trackDb.txt \\n")
+    genomes.write("\\n")
+    genomes.close()
+    #trackDb = open("src/trackDb.txt", "w")
+    path = r'src/*.bw'
+    files = glob.glob(path)
+    files.sort()
+    sample={}
+    for i in files:
+        temp=i.split('.')[0]
+        temp=temp.replace('src/','')
+        if temp in sample.keys():
+            sample[temp].append(i.replace('src/',''))
+        else:
+            sample[temp]=[]
+            sample[temp].append(i.replace('src/',''))
+    second_layer_indent=" "*2
+    third_layer_indent = " " * 14
+    if not groupfile or not os.path.isfile(groupfile) or os.stat(groupfile).st_size == 0:
+        #No GroupFile
+        trackDb = open("src/trackDb.txt", "w")
+        for i in sample.keys():
+            trackDb.write('track %s\\n' %i)
+            trackDb.write('shortLabel %s\\n' %i)
+            trackDb.write('longLabel %s\\n' %i)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for j in sample[i]:
+                trackDb.write(second_layer_indent+'track %s\\n' % j)
+                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %i)
+                trackDb.write('\\n')
+        trackDb.close()
+    else:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_to_sample={}
+        for cond in condition:
+            if cond not in condition_to_sample.keys():
+                condition_to_sample[cond]=[]
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+            else:
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+        trackDb = open("src/trackDb.txt", "w")
+        for cond in condition:
+            trackDb.write('track %s\\n' %cond)
+            trackDb.write('shortLabel %s\\n' %cond)
+            trackDb.write('longLabel %s\\n' %cond)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for samp in condition_to_sample[cond]:
+                trackDb.write(second_layer_indent+'track %s\\n' % samp)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'view Signal \\n')
+                trackDb.write(second_layer_indent+'visibility full \\n')
+                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
+                trackDb.write(second_layer_indent+'autoScale on \\n')
+                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
+                trackDb.write(second_layer_indent+'configurable on \\n')
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
+                trackDb.write('\\n')
+                for file in sample[samp]:
+                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'type bigWig\\n')
+                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
+
+                    trackDb.write('\\n')
+
+        trackDb.close()
+
+
+
+def getFileFormat(file, type):
+    format = ""
+    parts = file.rsplit('.', 1)
+    if type == "igv_json":
+        if parts[-1] == "bw":
+            format =  "bigwig"
+        elif parts[-1] == "bam":
+            format = "bam"
+        elif parts[-1] == "bed":
+            format = "bed"
+        elif parts[-1] == "bedgraph":
+            format = "bedgraph"
+        elif parts[-1] == "gff":
+            format = "gff"
+        elif parts[-1] == "gtf":
+            format = "gtf"
+    
+    return format
+
+
+def getUrlLib():
+    # Get the basename of the original path
+    gtf_source_base_name = os.path.basename("${gtf_source}")
+    gtf_source_sorted = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
+    print(gtf_source_sorted)
+    gtf_source_sorted_index = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
+    print(gtf_source_sorted_index)
+    lib = {}
+    if check_url_existence(gtf_source_sorted):
+        lib["gtfURL"] = gtf_source_sorted
+    else:
+        lib["gtfURL"] = "${gtf_source}"
+    if check_url_existence(gtf_source_sorted_index):
+        lib["gtfIndexURL"] = gtf_source_sorted_index
+    lib["fastaURL"] = "${genome_source_url}"
+    lib["fastaIndexURL"] = "${genome_source_url}.fai"
+    
+    return lib
+
+
+
+
+def Generating_Json_files(groupfile, publishWebDir):
+    urlLib = getUrlLib()
+    
+    data = {}
+    data["reference"] = {}
+    data["reference"]["id"] = "${genome_build}"
+    data["reference"]["name"] = "${genome_build}"
+    data["reference"]["fastaURL"] = urlLib["fastaURL"]
+    data["reference"]["indexURL"] = urlLib["fastaIndexURL"]
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    if cytobandurl is not None:
+        data["reference"]["cytobandURL"] = cytobandurl
+    if locusStr is not None:
+        data["locus"] = []
+        data["locus"].append(locusStr)
+    data["tracks"] = []
+    # prepare gtf Track
+    gtfTrack = {}
+    gtfTrack["name"] = "${genome_build}"
+    gtfTrack["gtf"] = "gtf"
+    gtfTrack["url"] = urlLib["gtfURL"]
+    if "gtfIndexURL" in urlLib:
+        gtfTrack["indexURL"] = urlLib["gtfIndexURL"]
+
+    # prepare cytobands Track
+    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_color_dict = dict()
+        for cond in condition:
+            r = lambda: random.randint(0, 255)
+            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
+
+    # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                if basename in data_parsed:
+                    newdata[file] = data_parsed[basename]
+                    newdata[file]["fullname"] = file
+
+        tracks = []
+        for j in newdata.keys():
+            parts = j.split(".")
+            format = getFileFormat(j, "igv_json")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": condition_color_dict[newdata[j]['group']],
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+    else:
+
+        # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                newdata[file] = basename
+                newdata[file] = file
+        tracks = []
+        for j in newdata.keys():
+            format = getFileFormat(j, "igv_json")
+            parts = j.split(".")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            r = lambda: random.randint(0, 255)
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": '#%02X%02X%02X' % (r(), r(), r()),
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+        
+def read_group_file(groupfile: Path) -> Dict[str, Dict[str, str]]:
+    if os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        groupfile = Path(groupfile)
+        with groupfile.open("r") as file:
+            reader = csv.DictReader(file, delimiter="\t")
+            return {row["sample_name"]: row for row in reader}
+    else:
+        return 0
+
+def generate_color_dict(groups: List[str]) -> Dict[str, str]:
+    return {
+        group: f"#{random.randint(0, 255):02X}{random.randint(0, 255):02X}{random.randint(0, 255):02X}"
+        for group in groups
+    }
+
+def create_igv_session(
+    data: Dict[str, Dict[str, str]], publish_web_dir: Path
+) -> str:
+    urlLib = getUrlLib()
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    locusStrAll = ""
+    indexUrlText = ""
+    cytobandURLText = ""
+    gtfIndexText = ""
+    
+    if "fastaIndexURL" in urlLib:
+        indexUrlText = f'index="{urlLib["fastaIndexURL"]}"'
+    if cytobandurl is not None:
+        cytobandURLText = f'cytoband="{cytobandurl}"'
+    if locusStr is not None:
+        locusStrAll = f'locus="{locusStr}"'
+    if "gtfIndexURL" in urlLib:
+        gtfIndexText = f'index="{urlLib["gtfIndexURL"]}"'
+        
+        
+    header = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'
+    session_start = f'<Session {indexUrlText} {cytobandURLText} genome="{urlLib["fastaURL"]}"  {locusStrAll} nextAutoscaleGroup="9" version="8">'
+    resource_start = '<Resources>'
+    resource_end = '</Resources>'
+    resources = []
+    tracks = []
+    panel_start = '<Panel height="622" name="DataPanel" width="1456">'
+    if "gtfURL" in urlLib and check_url_existence(urlLib["gtfURL"]):
+        resources.append(f'<Resource {gtfIndexText} path="{urlLib["gtfURL"]}" type="gtf" name="${genome_build}"/>')
+        track = f'<Track attributeKey="{urlLib["gtfURL"]}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{urlLib["gtfURL"]}" name="${genome_build}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false" type="LOG"/></Track>'
+        tracks.append(track)
+    if data!=0:
+        groups = set(sample_data["group"] for sample_data in data.values())
+        color_dict = generate_color_dict(list(groups))
+        for filepath in Path('./src').glob('*'):
+            print("suffix:")
+            print(filepath.suffix)
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                print("2")
+                if filepath.stem in data:
+                    track_info = data[filepath.stem]
+                    track_color = color_dict[track_info["group"]]
+                    track = f'<Track altColor="{track_color}" attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" color="{track_color}" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+                else:
+                    track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+    else:
+        for filepath in Path('./src').glob('*'):
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                tracks.append(track)
+                resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}" />'
+                resources.append(resource)
+
+    panel_end = "</Panel>"
+    hidden_attributes = '<HiddenAttributes><Attribute name="DATA FILE"/><Attribute name="DATA TYPE"/><Attribute name="NAME"/></HiddenAttributes>'
+    session_end = "</Session>"
+    if len(resources) == 1:
+        resources.insert(0, resources[0])
+    if len(tracks) == 1:
+        tracks.insert(0, '<Track></Track>')
+
+    xml_content = header + session_start + resource_start + "".join(resources) + resource_end + panel_start + "".join(tracks) + panel_end + hidden_attributes + session_end
+    write_xml_file(xml_content, Path("./access_IGV.xml"))
+
+
+def write_xml_file(xml_content: str, output_path: Path):
+    with output_path.open("w") as file:
+        file.write(xml_content)
+
+if __name__ == "__main__":
+    publish_web_dir = '{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_hisat2' + "/src"
+    find_and_move_folders_with_bw_files(".")
+    if "${genome_build_short}" != "":
+        Generate_HubFile("${group_file}")
+    # Generating_Json_files("${group_file}", publish_web_dir)
+    # XML File Generation
+    group_data = read_group_file("${group_file}")
+    create_igv_session(group_data, publish_web_dir)
+    
+"""
+}
+
+//* params.bed =  ""  //* @input
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 10
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_HISAT2_RSeQC {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "rseqc_hisat2/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path bed
+ val mate
+
+output:
+ path "*"  ,emit:g252_134_outputFileOut09_g_177 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/viascientific/rseqc:1.0" }"
+
+when:
+(params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
+
+script:
+run_bam_stat = params.BAM_Analysis_Module_HISAT2_RSeQC.run_bam_stat
+run_read_distribution = params.BAM_Analysis_Module_HISAT2_RSeQC.run_read_distribution
+run_inner_distance = params.BAM_Analysis_Module_HISAT2_RSeQC.run_inner_distance
+run_junction_annotation = params.BAM_Analysis_Module_HISAT2_RSeQC.run_junction_annotation
+run_junction_saturation = params.BAM_Analysis_Module_HISAT2_RSeQC.run_junction_saturation
+//run_geneBody_coverage and run_infer_experiment needs subsampling
+run_geneBody_coverage = params.BAM_Analysis_Module_HISAT2_RSeQC.run_geneBody_coverage
+run_infer_experiment = params.BAM_Analysis_Module_HISAT2_RSeQC.run_infer_experiment
+"""
+# junction_saturation is memory intensive process, so execute at first in case it hits the memory limit
+if [ "$run_junction_saturation" == "true" ]; then junction_saturation.py -i $bam  -r $bed -o ${name}; fi
+if [ "$run_bam_stat" == "true" ]; then bam_stat.py  -i ${bam} > ${name}.bam_stat.txt; fi
+if [ "$run_read_distribution" == "true" ]; then read_distribution.py  -i ${bam} -r ${bed}> ${name}.read_distribution.out; fi
+
+
+if [ "$run_infer_experiment" == "true" -o "$run_geneBody_coverage" == "true" ]; then
+	numAlignedReads=\$(samtools view -c -F 4 $bam)
+
+	if [ "\$numAlignedReads" -gt 1000000 ]; then
+    	echo "Read number is greater than 1000000. Subsampling..."
+    	finalRead=1000000
+    	fraction=\$(samtools idxstats  $bam | cut -f3 | awk -v ct=\$finalRead 'BEGIN {total=0} {total += \$1} END {print ct/total}')
+    	samtools view -b -s \${fraction} $bam > ${name}_sampled.bam
+    	samtools index ${name}_sampled.bam
+    	if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i ${name}_sampled.bam  -r $bed > ${name}; fi
+		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i ${name}_sampled.bam  -r $bed -o ${name}; fi
+	else
+		if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i $bam  -r $bed > ${name}; fi
+		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i $bam  -r $bed -o ${name}; fi
+	fi
+
+fi
+
+
+if [ "${mate}" == "pair" ]; then
+	if [ "$run_inner_distance" == "true" ]; then inner_distance.py -i $bam  -r $bed -o ${name}.inner_distance > stdout.txt; fi
+	if [ "$run_inner_distance" == "true" ]; then head -n 2 stdout.txt > ${name}.inner_distance_mean.txt; fi
+fi
+if [ "$run_junction_annotation" == "true" ]; then junction_annotation.py -i $bam  -r $bed -o ${name}.junction_annotation 2> ${name}.junction_annotation.log; fi
+if [ -e class.log ] ; then mv class.log ${name}_class.log; fi
+if [ -e log.txt ] ; then mv log.txt ${name}_log.txt; fi
+if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
+
+
+"""
+
+}
+
+igv_extention_factor = params.BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.igv_extention_factor
+igv_window_size = params.BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.igv_window_size
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 24
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tdf$/) "igvtools_hisat2/$filename"}
+input:
+ val mate
+ tuple val(name), file(bam)
+ path genomeSizes
+
+output:
+ path "*.tdf"  ,emit:g252_131_outputFileOut00 
+
+when:
+(params.run_IGV_TDF_Conversion && (params.run_IGV_TDF_Conversion == "yes")) || !params.run_IGV_TDF_Conversion
+
+script:
+pairedText = (params.nucleicAcidType == "dna" && mate == "pair") ? " --pairs " : ""
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = "samtools index ${nameAll}"
+    nameFinal = nameAll
+} else {
+    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+"""
+$runSamtools
+igvtools count -w ${igv_window_size} -e ${igv_extention_factor} ${pairedText} ${nameFinal} ${name}.tdf ${genomeSizes}
+"""
+}
+
+
+process HISAT2_Module_HISAT2_Summary {
+
+input:
+ tuple val(name), file(alignSum)
+
+output:
+ path "*.tsv"  ,emit:g249_2_outputFile00_g249_10 
+ val "hisat2_alignment_sum"  ,emit:g249_2_name11_g249_10 
+
+script:
+"""
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use strict;
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage; 
+use Data::Dumper;
+
+my %tsv;
+my @headers = ();
+my \$name = "${name}";
+
+
+alteredAligned();
+
+my @keys = keys %tsv;
+my \$summary = "\$name"."_hisat_sum.tsv";
+my \$header_string = join("\\t", @headers);
+`echo "\$header_string" > \$summary`;
+foreach my \$key (@keys){
+	my \$values = join("\\t", @{ \$tsv{\$key} });
+	`echo "\$values" >> \$summary`;
+}
+
+
+sub alteredAligned
+{
+	my @files = qw(${alignSum});
+	my \$multimappedSum;
+	my \$alignedSum;
+	my \$inputCountSum;
+	push(@headers, "Sample");
+    push(@headers, "Total Reads");
+	push(@headers, "Multimapped Reads Aligned (HISAT2)");
+	push(@headers, "Unique Reads Aligned (HISAT2)");
+	foreach my \$file (@files){
+		my \$multimapped;
+		my \$aligned;
+		my \$inputCount;
+		chomp(\$inputCount = `cat \$file | grep 'reads; of these:' | awk '{sum+=\\\$1} END {print sum}'`);
+		chomp(\$aligned = `cat \$file | grep 'aligned.*exactly 1 time' | awk '{sum+=\\\$1} END {print sum}'`);
+		chomp(\$multimapped = `cat \$file | grep 'aligned.*>1 times' | awk '{sum+=\\\$1} END {print sum}'`);
+		\$multimappedSum += int(\$multimapped);
+        \$alignedSum += int(\$aligned);
+        \$inputCountSum += int(\$inputCount);
+	}
+	\$tsv{\$name} = [\$name, \$inputCountSum];
+	push(@{\$tsv{\$name}}, \$multimappedSum);
+	push(@{\$tsv{\$name}}, \$alignedSum);
+}
+"""
+
+}
+
+
+process HISAT2_Module_Merge_TSV_Files {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /${name}.tsv$/) "hisat2_summary/$filename"}
+input:
+ path tsv
+ val outputFileName
+
+output:
+ path "${name}.tsv"  ,emit:g249_10_outputFileTSV02_g_198 
+
+errorStrategy 'retry'
+maxRetries 3
+
+script:
+name = outputFileName[0]
+"""    
+awk 'FNR==1 && NR!=1 {  getline; } 1 {print} ' *.tsv > ${name}.tsv
+"""
+}
+
+//* params.rsem_ref_using_star_index =  ""  //* @input
+//* params.rsem_ref_using_bowtie2_index =  ""  //* @input
+//* params.rsem_ref_using_bowtie_index =  ""  //* @input
+//* @style @condition:{no_bam_output="false", output_genome_bam}, {no_bam_output="true"} @multicolumn:{no_bam_output, output_genome_bam}
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 4
+    $MEMORY = 40
+}
+//* platform
+//* platform
+//* autofill
+
+
+process RSEM_module_RSEM {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /pipe.rsem.${name}$/) "rsem/$filename"}
+input:
+ val mate
+ tuple val(name), file(reads)
+ path rsemIndex
+
+output:
+ path "pipe.rsem.${name}"  ,emit:g250_26_rsemOut00_g250_21 
+ tuple val(name), file("pipe.rsem.*/*.genome.bam") ,optional:true  ,emit:g250_26_bam_file11_g251_131 
+
+stageOutMode 'copy'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/viascientific/rsem:1.0" }"
+
+when:
+(params.run_RSEM && (params.run_RSEM == "yes")) || !params.run_RSEM
+
+script:
+RSEM_reference_type = params.RSEM_module_RSEM.RSEM_reference_type
+RSEM_parameters = params.RSEM_module_RSEM.RSEM_parameters
+no_bam_output = params.RSEM_module_RSEM.no_bam_output
+output_genome_bam = params.RSEM_module_RSEM.output_genome_bam
+sense_antisense = params.RSEM_module_RSEM.sense_antisense
+
+nameAll = reads.toString()
+nameArray = nameAll.split(' ')
+def file2=""
+if (nameAll.contains('.gz')) {
+    file1 =  nameArray[0] - '.gz' 
+    if (mate == "pair") {file2 =  nameArray[1] - '.gz'}
+    runGzip = "ls *.gz | xargs -i echo gzip -df {} | sh"
+} 
+noBamText = ""
+genome_BamText = ""
+
+if (output_genome_bam.toString() != "false"){
+	genome_BamText = "--output-genome-bam"
+	// to prevent "two mates are aligned to two different transcripts" error, we use --star-output-genome-bam
+	// so we need to sort bam file after rsem
+	if (RSEM_reference_type == "star"){
+		genome_BamText = "--star-output-genome-bam"
+	}
+}
+
+if (no_bam_output.toString() != "false"){
+    noBamText = "--no-bam-output"
+    genome_BamText = ""
+} 
+
+
+refType = ""
+finalReads = ""
+if (RSEM_reference_type == "star"){
+    refType = "--star --star-gzipped-read-file"
+    runGzip = ''
+    finalReads= "${reads}"
+} else if (RSEM_reference_type == "bowtie2"){
+    refType = "--bowtie2"
+    finalReads= "${file1} ${file2}"
+} else if (RSEM_reference_type == "bowtie"){
+    refType = ""
+    finalReads= "${file1} ${file2}"
+}
+"""
+basename=\$(basename ${rsemIndex}/*.ti | cut -d. -f1)
+rsemRef=${rsemIndex}/\${basename}
+$runGzip
+mkdir -p pipe.rsem.${name}
+
+if [ "${mate}" == "pair" ]; then
+    echo "rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --paired-end ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.${name}"
+    rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --paired-end ${finalReads}  \${rsemRef} pipe.rsem.${name}/rsem.out.${name}
+	if [ "${sense_antisense}" == "Yes" ]; then
+		 rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --forward-prob 1 --paired-end ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.forward.${name}
+		 rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --forward-prob 0 --paired-end ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.reverse.${name}
+	fi
+else
+    echo "rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText}  ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.${name}"
+    rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText}  ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.${name}
+	if [ "${sense_antisense}" == "Yes" ]; then
+	    rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --forward-prob 1 ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.forward.${name}
+    	rsem-calculate-expression ${refType} -p ${task.cpus} ${RSEM_parameters} ${genome_BamText} ${noBamText} --forward-prob 0 ${finalReads} \${rsemRef} pipe.rsem.${name}/rsem.out.reverse.${name}
+	fi
+fi
+
+## --star-output-genome-bam flag creates unsorted STAR genome bam
+if [ -e "pipe.rsem.${name}/rsem.out.${name}.STAR.genome.bam" ] ; then
+	mv pipe.rsem.${name}/rsem.out.${name}.STAR.genome.bam pipe.rsem.${name}/rsem.out.${name}.genome.bam
+fi
+
+if [ -e "pipe.rsem.${name}/rsem.out.${name}.genome.bam" ] ; then
+    mv pipe.rsem.${name}/rsem.out.${name}.genome.bam pipe.rsem.${name}/rsem.out.${name}.genome.unsorted.bam
+    samtools sort -o pipe.rsem.${name}/rsem.out.${name}.genome.bam pipe.rsem.${name}/rsem.out.${name}.genome.unsorted.bam
+    rm pipe.rsem.${name}/rsem.out.${name}.genome.unsorted.bam
+fi
+"""
+
+}
+
+//* autofill
+//* platform
+//* platform
+//* autofill
+
+process RSEM_module_RSEM_Alignment_Summary {
+
+input:
+ path rsemDir
+
+output:
+ path "rsem_alignment_sum.tsv"  ,emit:g250_17_outputFileTSV03_g_198 
+
+disk 1000.GB 
+script:
+"""
+
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use strict;
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage;
+use Data::Dumper;
+my \$indir = \$ENV{'PWD'};
+
+opendir D, \$indir or die "Could not open \$indir";
+my @alndirs = sort { \$a cmp \$b } grep /^pipe/, readdir(D);
+closedir D;
+
+my @a=();
+my %b=();
+my %c=();
+my \$i=0;
+my @headers = ();
+my %tsv;
+foreach my \$d (@alndirs){
+    my \$dir = "\${indir}/\$d";
+    my \$libname=\$d;
+    \$libname=~s/pipe\\.rsem\\.//;
+    my \$multimapped;
+    my \$aligned;
+    my \$total;
+    
+    chomp(\$total = `awk 'NR == 1 {print \\\$4}' \${dir}/rsem.out.\$libname.stat/rsem.out.\$libname.cnt`);
+    chomp(\$aligned = `awk 'NR == 1 {print \\\$2}' \${dir}/rsem.out.\$libname.stat/rsem.out.\$libname.cnt`);
+    chomp(\$multimapped = `awk 'NR == 2 {print \\\$2}' \${dir}/rsem.out.\$libname.stat/rsem.out.\$libname.cnt`);
+    \$tsv{\$libname}=[\$libname, \$total];
+    push(@{\$tsv{\$libname}}, \$multimapped);
+    push(@{\$tsv{\$libname}}, (int(\$aligned) - int(\$multimapped))."");
+}
+
+
+push(@headers, "Sample");
+push(@headers, "Total Reads");
+push(@headers, "Multimapped Reads Aligned (RSEM)");
+push(@headers, "Unique Aligned Reads (RSEM)");
+
+
+my @keys = keys %tsv;
+my \$summary = "rsem_alignment_sum.tsv";
+my \$header_string = join("\\t", @headers);
+`echo "\$header_string" > \$summary`;
+foreach my \$key (@keys){
+    my \$values = join("\\t", @{ \$tsv{\$key} });
+        `echo "\$values" >> \$summary`;
+}
+"""
+}
+
+//* autofill
+//* platform
+//* platform
+//* autofill
+
+process RSEM_module_RSEM_Count {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rsem_summary/$filename"}
+input:
+ path rsemOut
+
+output:
+ path "*.tsv"  ,emit:g250_21_outputFile00_g292_42 
+
+script:
+if (params.gtf){
+	gtf=params.gtf
+}
+if (params.senseantisense){
+	senseantisense = params.senseantisense
+}
+"""
+#!/usr/bin/env perl
+
+my %tf = (
+        expected_count => 4,
+        tpm => 5,
+        fpkm => 6,
+    );
+
+my \$indir = \$ENV{'PWD'};
+\$outdir = \$ENV{'PWD'};
+
+my @sense_antisense = ("", ".forward", ".reverse");
+my @gene_iso_ar = ("genes", "isoforms");
+my @tpm_fpkm_expectedCount_ar = ("expected_count", "tpm");
+for(\$m = 0; \$m <= \$#sense_antisense; \$m++) {
+	my \$sa = \$sense_antisense[\$m];
+	for(\$l = 0; \$l <= \$#gene_iso_ar; \$l++) {
+	    my \$gene_iso = \$gene_iso_ar[\$l];
+	    for(\$ll = 0; \$ll <= \$#tpm_fpkm_expectedCount_ar; \$ll++) {
+	        my \$tpm_fpkm_expectedCount = \$tpm_fpkm_expectedCount_ar[\$ll];
+	
+	        opendir D, \$indir or die "Could not open \$indir\n";
+	        my @alndirs = sort { \$a cmp \$b } grep /^pipe/, readdir(D);
+	        closedir D;
+	    
+	        my @a=();
+	        my %b=();
+	        my %c=();
+	        my \$i=0;
+	        my \$saexist=0;
+	        foreach my \$d (@alndirs){ 
+	            my \$dir = "\${indir}/\$d";
+	            print \$d."\n";
+	            my \$libname=\$d;
+	            \$libname=~s/pipe\\.rsem\\.//;
+	    
+	            \$i++;
+	            \$a[\$i]=\$libname;
+	            if (-e "\${dir}/rsem.out\$sa.\$libname.\$gene_iso.results"){
+	            	\$saexist=1;
+	         
+		            open IN,"\${dir}/rsem.out\$sa.\$libname.\$gene_iso.results";
+		            \$_=<IN>;
+		            while(<IN>)
+		            {
+		                my @v=split; 
+		                \$b{\$v[0]}{\$i}=\$v[\$tf{\$tpm_fpkm_expectedCount}];
+		                \$c{\$v[0]}=\$v[1];
+		            }
+		            close IN;
+	            }
+	        }
+	        if (\$saexist==1){
+		        my \$outfile="\${indir}/\${gene_iso}\${sa}_expression_"."\$tpm_fpkm_expectedCount".".tsv";
+		        open OUT, ">\$outfile";
+		        if (\$gene_iso ne "isoforms") {
+		            print OUT "gene\ttranscript";
+		        } else {
+		            print OUT "transcript\tgene";
+		        }
+		    
+		        for(my \$j=1;\$j<=\$i;\$j++) {
+		            print OUT "\t\$a[\$j]";
+		        }
+		        print OUT "\n";
+		    
+		        foreach my \$key (keys %b) {
+		            print OUT "\$key\t\$c{\$key}";
+		            for(my \$j=1;\$j<=\$i;\$j++){
+		                print OUT "\t\$b{\$key}{\$j}";
+		            }
+		            print OUT "\n";
+		        }
+		        close OUT;
+		        if (\$sa eq ".reverse"){
+		        	my \$com = "perl ${senseantisense} ${gtf} \${indir}/\${gene_iso}.forward_expression_\${tpm_fpkm_expectedCount}.tsv \${indir}/\${gene_iso}\${sa}_expression_\${tpm_fpkm_expectedCount}.tsv";
+		        	`\$com`;
+		        	\$com = "rm -rf \${indir}/\${gene_iso}.forward_expression_\${tpm_fpkm_expectedCount}.tsv \${indir}/\${gene_iso}\${sa}_expression_\${tpm_fpkm_expectedCount}.tsv";
+		        	`\$com`;
+		        }
+	        }
+	    }
+	}
+}
+"""
+}
+
+//* params.pdfbox_path =  ""  //* @input
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 32
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_RSEM_Picard {
+
+input:
+ tuple val(name), file(bam)
+
+output:
+ path "*_metrics"  ,emit:g251_121_outputFileOut00_g251_82 
+ path "results/*.pdf"  ,emit:g251_121_outputFilePdf12_g251_82 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/viascientific/picard:1.0" }"
+
+when:
+(params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
+
+script:
+"""
+picard CollectMultipleMetrics OUTPUT=${name}_multiple.out VALIDATION_STRINGENCY=LENIENT INPUT=${bam}
+mkdir results && java -jar ${params.pdfbox_path} PDFMerger *.pdf results/${name}_multi_metrics.pdf
+"""
+}
+
+
+process BAM_Analysis_Module_RSEM_Picard_Summary {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "picard_summary_rsem/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rseqc_summary_rsem/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /results\/.*.pdf$/) "picard_summary_pdf_rsem/$filename"}
+input:
+ path picardOut
+ val mate
+ path picardPdf
+
+output:
+ path "*.tsv"  ,emit:g251_82_outputFileTSV00 
+ path "results/*.pdf"  ,emit:g251_82_outputFilePdf11 
+
+script:
+"""
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use strict;
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage; 
+use Data::Dumper;
+
+runCommand("mkdir results && mv *.pdf results/. ");
+
+my \$indir = \$ENV{'PWD'};
+my \$outd = \$ENV{'PWD'};
+my @files = ();
+my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
+
+foreach my \$outtype (@outtypes)
+{
+my \$ext="_multiple.out";
+\$ext.=".\$outtype" if (\$outtype ne "CollectRnaSeqMetrics");
+@files = <\$indir/*\$ext>;
+
+my @rowheaders=();
+my @libs=();
+my %metricvals=();
+my %histvals=();
+
+my \$pdffile="";
+my \$libname="";
+foreach my \$d (@files){
+  my \$libname=basename(\$d, \$ext);
+  print \$libname."\\n";
+  push(@libs, \$libname); 
+  getMetricVals(\$d, \$libname, \\%metricvals, \\%histvals, \\@rowheaders);
+}
+
+my \$sizemetrics = keys %metricvals;
+write_results("\$outd/\$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if (\$sizemetrics>0);
+my \$sizehist = keys %histvals;
+write_results("\$outd/\$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if (\$sizehist>0);
+
+}
+
+sub write_results
+{
+  my (\$outfile, \$libs, \$vals, \$rowheaders, \$name )=@_;
+  open(OUT, ">\$outfile");
+  print OUT "\$name\\t".join("\\t", @{\$libs})."\\n";
+  my \$size=0;
+  \$size=scalar(@{\${\$vals}{\${\$libs}[0]}}) if(exists \${\$libs}[0] and exists \${\$vals}{\${\$libs}[0]} );
+  
+  for (my \$i=0; \$i<\$size;\$i++)
+  { 
+    my \$rowname=\$i;
+    \$rowname = \${\$rowheaders}[\$i] if (\$name=~/metric/);
+    print OUT \$rowname;
+    foreach my \$lib (@{\$libs})
+    {
+      print OUT "\\t".\${\${\$vals}{\$lib}}[\$i];
+    } 
+    print OUT "\\n";
+  }
+  close(OUT);
+}
+
+sub getMetricVals{
+  my (\$filename, \$libname, \$metricvals, \$histvals,\$rowheaders)=@_;
+  if (-e \$filename){
+     my \$nextisheader=0;
+     my \$nextisvals=0;
+     my \$nexthist=0;
+     open(IN, \$filename);
+     while(my \$line=<IN>)
+     {
+       chomp(\$line);
+       @{\$rowheaders}=split(/\\t/, \$line) if (\$nextisheader && !scalar(@{\$rowheaders})); 
+       if (\$nextisvals) {
+         @{\${\$metricvals}{\$libname}}=split(/\\t/, \$line);
+         \$nextisvals=0;
+       }
+       if(\$nexthist){
+          my @vals=split(/[\\s\\t]+/,\$line); 
+          push(@{\${\$histvals}{\$libname}}, \$vals[1]) if (exists \$vals[1]);
+       }
+       \$nextisvals=1 if (\$nextisheader); \$nextisheader=0;
+       \$nextisheader=1 if (\$line=~/METRICS CLASS/);
+       \$nexthist=1 if (\$line=~/normalized_position/);
+     } 
+  }
+  
+}
+
+
+sub runCommand {
+	my (\$com) = @_;
+	if (\$com eq ""){
+		return "";
+    }
+    my \$error = system(@_);
+	if   (\$error) { die "Command failed: \$error \$com\\n"; }
+    else          { print "Command successful: \$com\\n"; }
+}
+"""
+
+}
+
+
+process BAM_Analysis_Module_RSEM_bam_sort_index {
+
+input:
+ tuple val(name), file(bam)
+
+output:
+ tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g251_143_bam_bai00_g251_134 
+
+when:
+params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = "samtools index ${nameAll}"
+    nameFinal = nameAll
+} else {
+    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+
+"""
+$runSamtools
+mkdir -p bam
+mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
+"""
+}
+
+
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 30
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_rsem/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path genomeSizes
+
+output:
+ path "*.bw" ,optional:true  ,emit:g251_142_outputFileBw00 
+ path "publish/*.bw" ,optional:true  ,emit:g251_142_publishBw10_g251_145 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1" }"
+
+when:
+params.run_BigWig_Conversion == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = ""
+    nameFinal = nameAll
+} else {
+    runSamtools = "mv $bam ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+deeptools_parameters = params.BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.deeptools_parameters
+visualize_bigwig_in_reports = params.BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
+
+"""
+$runSamtools
+bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
+
+if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
+	mkdir -p publish
+	mv ${name}.bw publish/.
+fi
+"""
+
+}
+
+
+process BAM_Analysis_Module_RSEM_Genome_Browser {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_rsem/$filename"}
+input:
+ path bigwigs
+ path "group.txt"
+
+output:
+ path "*"  ,emit:g251_145_bigWig_file00 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/viascientific/python-basics:3.0" }"
+
+when:
+(bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
+
+script:
+genome_build = ""
+group_file = "group.txt"
+try { bam_files = bams } catch (MissingPropertyException e) { bam_files = [] }
+try { bed_files = beds } catch (MissingPropertyException e) { bed_files = [] }
+try { bigwig_files = bigwigs } catch (MissingPropertyException e) { bigwig_files = [] }
+try { genome_build = params.genome_build ? params.genome_build : "genome" } catch (MissingPropertyException e) { genome_build = "genome" }
+try { gtf_source = params.gtf_source ? params.gtf_source : gtf_source } catch (MissingPropertyException e) { gtf_source = "" }
+
+if (params.genome_source){
+	genome_source_url = params.genome_source
+	genome_source_file = ""
+} else if (genome_src) {
+	genome_source_url ='{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_rsem' + "/src/genome.fa"
+	genome_source_file = genome_src
+}
+
+
+sourceFiles=[]
+sourceFiles = bam_files + bed_files + bigwig_files
+sourceFiles = sourceFiles.findAll { !it.startsWith("NO_FILE") }
+sourceFiles = sourceFiles.join(" ")
+
+genome_build_map = [
+    "mm10": "mm10",
+    "hg19": "hg19",
+    "hg38": "hg38",
+    "rn6": "rn6",
+    "GRCz11": "GRCz11",
+    "ce11": "ce11",
+    "dm6": "dm6",
+    "sacCer3": "sacCer3",
+    "ASM294v2": "ASM294v2",
+    "ASM584v2": "ASM584v2",
+    "canFam3": "canFam3"
+]
+
+genome_build_short = ""
+genome_build_map.each { key, value ->
+    if (genome_build.contains(key)) {
+        genome_build_short = value
+    }
+}
+
+"""
+#!/usr/bin/env python3
+
+import glob,json,os,sys,csv,random,shutil,requests,subprocess
+from pathlib import Path
+from typing import Dict, List
+import xml.etree.ElementTree as ET
+from urllib.parse import urlparse
+
+def is_valid_url_string(url):
+    try:
+        result = urlparse(url)
+        # A URL is considered valid if it has a scheme and netloc
+        return all([result.scheme, result.netloc])
+    except ValueError:
+        return False
+
+def check_url_existence(url):
+    if not is_valid_url_string(url):
+        print(f"Invalid URL: {url}")
+        return False
+    try:
+        response = requests.head(url, allow_redirects=True)
+        # Check if the status code is in the success range (200-399)
+        return 200 <= response.status_code < 400
+    except requests.RequestException as e:
+        print(f"Request failed: {e}")
+        return False
+
+def get_lib_val(str, libname):
+    locusLib = {}
+    # MYC locations
+    locusLib["hg19"] = "chr8:128,746,315-128,755,680"
+    locusLib["hg38"] = "chr8:127,733,434-127,744,951"
+    locusLib["mm10"] = "chr15:61,983,341-61,992,361"
+    locusLib["rn6"] = "chr7:102,584,313-102,593,240"
+    locusLib["dm6"] = "chrX:3,371,159-3,393,697"
+    locusLib["canFam3"] = "chr13:25,198,772-25,207,309"
+
+    cytobandLib = {}
+    cytobandLib["hg19"] = "https://igv-genepattern-org.s3.amazonaws.com/genomes/seq/hg19/cytoBand.txt"
+    cytobandLib["hg38"] = "https://s3.amazonaws.com/igv.org.genomes/hg38/annotations/cytoBandIdeo.txt.gz"
+    cytobandLib["mm10"] = "https://s3.amazonaws.com/igv.broadinstitute.org/annotations/mm10/cytoBandIdeo.txt.gz"
+    cytobandLib["rn6"] = "https://s3.amazonaws.com/igv.org.genomes/rn6/cytoBand.txt.gz"
+    cytobandLib["dm6"] = "https://s3.amazonaws.com/igv.org.genomes/dm6/cytoBandIdeo.txt.gz"
+    cytobandLib["ce11"] = "https://s3.amazonaws.com/igv.org.genomes/ce11/cytoBandIdeo.txt.gz"
+    cytobandLib["canFam3"] = "https://s3.amazonaws.com/igv.org.genomes/canFam3/cytoBandIdeo.txt.gz"
+    
+    lib = {}
+    if libname == "cytoband":
+        lib = cytobandLib
+    elif libname == "locus":
+        lib = locusLib
+    
+    for key, value in lib.items():
+        if key.lower() in str.lower():
+            return value
+    return None
+
+def find_and_move_folders_with_bw_files(start_dir):
+    source_dir = "src"
+    if os.path.exists(source_dir)!=True:
+        os.makedirs(source_dir)
+    subprocess.getoutput(f"cp ${sourceFiles} {source_dir}/. ")
+    if os.path.exists("${genome_source_file}")==True:
+        subprocess.getoutput(f"cp ${genome_source_file} {source_dir}/genome.fa")
+        cmd = ["samtools", "faidx", f"{source_dir}/genome.fa"]
+        p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        stdout, stderr = p.communicate()
+        print(stdout.decode())
+        print(stderr.decode())
+        if p.returncode != 0:
+            sys.exit(p.returncode)
+
+def Generate_HubFile(groupfile):
+    # hub.txt
+    Hub = open("hub.txt", "w")
+    Hub.write("hub UCSCHub \\n")
+    Hub.write("shortLabel UCSCHub \\n")
+    Hub.write("longLabel UCSCHub \\n")
+    Hub.write("genomesFile genomes.txt \\n")
+    Hub.write("email support@viascientific.com \\n")
+    Hub.write("\\n")
+    Hub.close()
+
+    # genomes.txt
+    genomes = open("genomes.txt", "w")
+    genomes.write("genome ${genome_build_short} \\n")
+    genomes.write("trackDb src/trackDb.txt \\n")
+    genomes.write("\\n")
+    genomes.close()
+    #trackDb = open("src/trackDb.txt", "w")
+    path = r'src/*.bw'
+    files = glob.glob(path)
+    files.sort()
+    sample={}
+    for i in files:
+        temp=i.split('.')[0]
+        temp=temp.replace('src/','')
+        if temp in sample.keys():
+            sample[temp].append(i.replace('src/',''))
+        else:
+            sample[temp]=[]
+            sample[temp].append(i.replace('src/',''))
+    second_layer_indent=" "*2
+    third_layer_indent = " " * 14
+    if not groupfile or not os.path.isfile(groupfile) or os.stat(groupfile).st_size == 0:
+        #No GroupFile
+        trackDb = open("src/trackDb.txt", "w")
+        for i in sample.keys():
+            trackDb.write('track %s\\n' %i)
+            trackDb.write('shortLabel %s\\n' %i)
+            trackDb.write('longLabel %s\\n' %i)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for j in sample[i]:
+                trackDb.write(second_layer_indent+'track %s\\n' % j)
+                trackDb.write(second_layer_indent+'bigDataUrl %s\\n' % j)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % j)
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %i)
+                trackDb.write('\\n')
+        trackDb.close()
+    else:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_to_sample={}
+        for cond in condition:
+            if cond not in condition_to_sample.keys():
+                condition_to_sample[cond]=[]
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+            else:
+                for i in sample.keys():
+                    if data_parsed[i]['group']==cond:
+                        condition_to_sample[cond].append(i)
+        trackDb = open("src/trackDb.txt", "w")
+        for cond in condition:
+            trackDb.write('track %s\\n' %cond)
+            trackDb.write('shortLabel %s\\n' %cond)
+            trackDb.write('longLabel %s\\n' %cond)
+            trackDb.write('visibility full\\n')
+            trackDb.write('compositeTrack on\\n')
+            trackDb.write('type bigWig\\n')
+            trackDb.write('\\n')
+            for samp in condition_to_sample[cond]:
+                trackDb.write(second_layer_indent+'track %s\\n' % samp)
+                trackDb.write(second_layer_indent+'shortLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'longLabel %s\\n' % samp)
+                trackDb.write(second_layer_indent+'view Signal \\n')
+                trackDb.write(second_layer_indent+'visibility full \\n')
+                trackDb.write(second_layer_indent+'viewLimits 0:20 \\n')
+                trackDb.write(second_layer_indent+'autoScale on \\n')
+                trackDb.write(second_layer_indent+'maxHeightPixels 128:20:8 \\n')
+                trackDb.write(second_layer_indent+'configurable on \\n')
+                trackDb.write(second_layer_indent+'type bigWig\\n')
+                trackDb.write(second_layer_indent+'parent %s\\n' %cond)
+                trackDb.write('\\n')
+                for file in sample[samp]:
+                    trackDb.write(third_layer_indent + 'track %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'bigDataUrl %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'shortLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'longLabel %s\\n' % file)
+                    trackDb.write(third_layer_indent + 'type bigWig\\n')
+                    trackDb.write(third_layer_indent+'parent %s\\n' %samp)
+
+                    trackDb.write('\\n')
+
+        trackDb.close()
+
+
+
+def getFileFormat(file, type):
+    format = ""
+    parts = file.rsplit('.', 1)
+    if type == "igv_json":
+        if parts[-1] == "bw":
+            format =  "bigwig"
+        elif parts[-1] == "bam":
+            format = "bam"
+        elif parts[-1] == "bed":
+            format = "bed"
+        elif parts[-1] == "bedgraph":
+            format = "bedgraph"
+        elif parts[-1] == "gff":
+            format = "gff"
+        elif parts[-1] == "gtf":
+            format = "gtf"
+    
+    return format
+
+
+def getUrlLib():
+    # Get the basename of the original path
+    gtf_source_base_name = os.path.basename("${gtf_source}")
+    gtf_source_sorted = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz")
+    print(gtf_source_sorted)
+    gtf_source_sorted_index = os.path.join(os.path.dirname("${gtf_source}"), f"{os.path.splitext(gtf_source_base_name)[0]}.sorted.gtf.gz.tbi")
+    print(gtf_source_sorted_index)
+    lib = {}
+    if check_url_existence(gtf_source_sorted):
+        lib["gtfURL"] = gtf_source_sorted
+    else:
+        lib["gtfURL"] = "${gtf_source}"
+    if check_url_existence(gtf_source_sorted_index):
+        lib["gtfIndexURL"] = gtf_source_sorted_index
+    lib["fastaURL"] = "${genome_source_url}"
+    lib["fastaIndexURL"] = "${genome_source_url}.fai"
+    
+    return lib
+
+
+
+
+def Generating_Json_files(groupfile, publishWebDir):
+    urlLib = getUrlLib()
+    
+    data = {}
+    data["reference"] = {}
+    data["reference"]["id"] = "${genome_build}"
+    data["reference"]["name"] = "${genome_build}"
+    data["reference"]["fastaURL"] = urlLib["fastaURL"]
+    data["reference"]["indexURL"] = urlLib["fastaIndexURL"]
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    if cytobandurl is not None:
+        data["reference"]["cytobandURL"] = cytobandurl
+    if locusStr is not None:
+        data["locus"] = []
+        data["locus"].append(locusStr)
+    data["tracks"] = []
+    # prepare gtf Track
+    gtfTrack = {}
+    gtfTrack["name"] = "${genome_build}"
+    gtfTrack["gtf"] = "gtf"
+    gtfTrack["url"] = urlLib["gtfURL"]
+    if "gtfIndexURL" in urlLib:
+        gtfTrack["indexURL"] = urlLib["gtfIndexURL"]
+
+    # prepare cytobands Track
+    if groupfile and os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        samplesheet = open(groupfile)
+        table = csv.reader(samplesheet, delimiter="\t", quotechar='\\"')
+        table_parsed = []
+        data_parsed = dict()
+        for rows in table:
+            table_parsed.append(rows)
+        data_column = table_parsed[0]
+        table_parsed.pop(0)
+        for rows in table_parsed:
+            data_parsed[rows[0]] = dict()
+            for i in range(len(data_column)):
+                data_parsed[rows[0]][data_column[i]] = rows[i]
+        condition = list()
+        samplesheet.close()
+        for j in data_parsed.keys():
+            if data_parsed[j]['group'] not in condition:
+                condition.append(data_parsed[j]['group'])
+        condition_color_dict = dict()
+        for cond in condition:
+            r = lambda: random.randint(0, 255)
+            condition_color_dict[cond] = '#%02X%02X%02X' % (r(), r(), r())
+
+    # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                if basename in data_parsed:
+                    newdata[file] = data_parsed[basename]
+                    newdata[file]["fullname"] = file
+
+        tracks = []
+        for j in newdata.keys():
+            parts = j.split(".")
+            format = getFileFormat(j, "igv_json")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": condition_color_dict[newdata[j]['group']],
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+    else:
+
+        # get all the files in directories
+        newdata = {}
+        for filepath in glob.iglob('./src/*.bw', recursive=True):
+            if os.path.isfile(filepath):
+                file = os.path.basename(filepath)
+                basename = file.split('.')[0]
+                newdata[file] = basename
+                newdata[file] = file
+        tracks = []
+        for j in newdata.keys():
+            format = getFileFormat(j, "igv_json")
+            parts = j.split(".")
+            sortName = parts[0]
+            sortGroup = parts[-2] + "_" + parts[-1]
+            r = lambda: random.randint(0, 255)
+            tracktoadd = {
+                "url": publishWebDir + "/" + j,
+                "color": '#%02X%02X%02X' % (r(), r(), r()),
+                "format": format,
+                "filename": j,
+                "sortName": sortName,
+                "sortGroup": sortGroup,
+                "sourceType": "file",
+                "height": 50,
+                "autoscale": True,
+                "order": 4}
+            tracks.append(tracktoadd)
+
+        tracks.sort(key=lambda x: x["sortName"])
+        tracks.sort(key=lambda x: x["sortGroup"])
+
+        data['tracks'] = tracks
+        data['tracks'].insert(0, gtfTrack)
+
+        with open('./access_IGV.json', 'w') as f:
+            json.dump(data, f, ensure_ascii=False, indent=4)
+        f.close()
+        
+def read_group_file(groupfile: Path) -> Dict[str, Dict[str, str]]:
+    if os.path.isfile(groupfile) and os.stat(groupfile).st_size != 0:
+        groupfile = Path(groupfile)
+        with groupfile.open("r") as file:
+            reader = csv.DictReader(file, delimiter="\t")
+            return {row["sample_name"]: row for row in reader}
+    else:
+        return 0
+
+def generate_color_dict(groups: List[str]) -> Dict[str, str]:
+    return {
+        group: f"#{random.randint(0, 255):02X}{random.randint(0, 255):02X}{random.randint(0, 255):02X}"
+        for group in groups
+    }
+
+def create_igv_session(
+    data: Dict[str, Dict[str, str]], publish_web_dir: Path
+) -> str:
+    urlLib = getUrlLib()
+    cytobandurl = get_lib_val("${genome_build}", "cytoband")
+    locusStr = get_lib_val("${genome_build}", "locus")
+    locusStrAll = ""
+    indexUrlText = ""
+    cytobandURLText = ""
+    gtfIndexText = ""
+    
+    if "fastaIndexURL" in urlLib:
+        indexUrlText = f'index="{urlLib["fastaIndexURL"]}"'
+    if cytobandurl is not None:
+        cytobandURLText = f'cytoband="{cytobandurl}"'
+    if locusStr is not None:
+        locusStrAll = f'locus="{locusStr}"'
+    if "gtfIndexURL" in urlLib:
+        gtfIndexText = f'index="{urlLib["gtfIndexURL"]}"'
+        
+        
+    header = '<?xml version="1.0" encoding="UTF-8" standalone="no"?>'
+    session_start = f'<Session {indexUrlText} {cytobandURLText} genome="{urlLib["fastaURL"]}"  {locusStrAll} nextAutoscaleGroup="9" version="8">'
+    resource_start = '<Resources>'
+    resource_end = '</Resources>'
+    resources = []
+    tracks = []
+    panel_start = '<Panel height="622" name="DataPanel" width="1456">'
+    if "gtfURL" in urlLib and check_url_existence(urlLib["gtfURL"]):
+        resources.append(f'<Resource {gtfIndexText} path="{urlLib["gtfURL"]}" type="gtf" name="${genome_build}"/>')
+        track = f'<Track attributeKey="{urlLib["gtfURL"]}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{urlLib["gtfURL"]}" name="${genome_build}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false" type="LOG"/></Track>'
+        tracks.append(track)
+    if data!=0:
+        groups = set(sample_data["group"] for sample_data in data.values())
+        color_dict = generate_color_dict(list(groups))
+        for filepath in Path('./src').glob('*'):
+            print("suffix:")
+            print(filepath.suffix)
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                print("2")
+                if filepath.stem in data:
+                    track_info = data[filepath.stem]
+                    track_color = color_dict[track_info["group"]]
+                    track = f'<Track altColor="{track_color}" attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" color="{track_color}" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+                else:
+                    track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                    resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}"/>'
+                    tracks.append(track)
+                    resources.append(resource)
+    else:
+        for filepath in Path('./src').glob('*'):
+            if filepath.suffix not in {'.txt', '.fa', '.fasta','.fai'}:
+                track = f'<Track attributeKey="{publish_web_dir}/{filepath.name}" autoScale="true" clazz="org.broad.igv.track.DataSourceTrack" fontSize="10" id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" renderer="BAR_CHART" visible="true" windowFunction="mean"><DataRange baseline="0.0" drawBaseline="true" flipAxis="false"  type="LOG"/></Track>'
+                tracks.append(track)
+                resource = f'<Resource id="{publish_web_dir}/{filepath.name}" name="{filepath.stem}" path="{publish_web_dir}/{filepath.name}" />'
+                resources.append(resource)
+
+    panel_end = "</Panel>"
+    hidden_attributes = '<HiddenAttributes><Attribute name="DATA FILE"/><Attribute name="DATA TYPE"/><Attribute name="NAME"/></HiddenAttributes>'
+    session_end = "</Session>"
+    if len(resources) == 1:
+        resources.insert(0, resources[0])
+    if len(tracks) == 1:
+        tracks.insert(0, '<Track></Track>')
+
+    xml_content = header + session_start + resource_start + "".join(resources) + resource_end + panel_start + "".join(tracks) + panel_end + hidden_attributes + session_end
+    write_xml_file(xml_content, Path("./access_IGV.xml"))
+
+
+def write_xml_file(xml_content: str, output_path: Path):
+    with output_path.open("w") as file:
+        file.write(xml_content)
+
+if __name__ == "__main__":
+    publish_web_dir = '{{FOUNDRY_WEB_REPORT_DIR}}/' + 'genome_browser_rsem' + "/src"
+    find_and_move_folders_with_bw_files(".")
+    if "${genome_build_short}" != "":
+        Generate_HubFile("${group_file}")
+    # Generating_Json_files("${group_file}", publish_web_dir)
+    # XML File Generation
+    group_data = read_group_file("${group_file}")
+    create_igv_session(group_data, publish_web_dir)
+    
+"""
+}
+
+//* params.bed =  ""  //* @input
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 10
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_RSEM_RSeQC {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "rseqc_rsem/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path bed
+ val mate
+
+output:
+ path "*"  ,emit:g251_134_outputFileOut07_g_177 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/viascientific/rseqc:1.0" }"
+
+when:
+(params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
+
+script:
+run_bam_stat = params.BAM_Analysis_Module_RSEM_RSeQC.run_bam_stat
+run_read_distribution = params.BAM_Analysis_Module_RSEM_RSeQC.run_read_distribution
+run_inner_distance = params.BAM_Analysis_Module_RSEM_RSeQC.run_inner_distance
+run_junction_annotation = params.BAM_Analysis_Module_RSEM_RSeQC.run_junction_annotation
+run_junction_saturation = params.BAM_Analysis_Module_RSEM_RSeQC.run_junction_saturation
+//run_geneBody_coverage and run_infer_experiment needs subsampling
+run_geneBody_coverage = params.BAM_Analysis_Module_RSEM_RSeQC.run_geneBody_coverage
+run_infer_experiment = params.BAM_Analysis_Module_RSEM_RSeQC.run_infer_experiment
+"""
+# junction_saturation is memory intensive process, so execute at first in case it hits the memory limit
+if [ "$run_junction_saturation" == "true" ]; then junction_saturation.py -i $bam  -r $bed -o ${name}; fi
+if [ "$run_bam_stat" == "true" ]; then bam_stat.py  -i ${bam} > ${name}.bam_stat.txt; fi
+if [ "$run_read_distribution" == "true" ]; then read_distribution.py  -i ${bam} -r ${bed}> ${name}.read_distribution.out; fi
+
+
+if [ "$run_infer_experiment" == "true" -o "$run_geneBody_coverage" == "true" ]; then
+	numAlignedReads=\$(samtools view -c -F 4 $bam)
+
+	if [ "\$numAlignedReads" -gt 1000000 ]; then
+    	echo "Read number is greater than 1000000. Subsampling..."
+    	finalRead=1000000
+    	fraction=\$(samtools idxstats  $bam | cut -f3 | awk -v ct=\$finalRead 'BEGIN {total=0} {total += \$1} END {print ct/total}')
+    	samtools view -b -s \${fraction} $bam > ${name}_sampled.bam
+    	samtools index ${name}_sampled.bam
+    	if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i ${name}_sampled.bam  -r $bed > ${name}; fi
+		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i ${name}_sampled.bam  -r $bed -o ${name}; fi
+	else
+		if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i $bam  -r $bed > ${name}; fi
+		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i $bam  -r $bed -o ${name}; fi
+	fi
+
+fi
+
+
+if [ "${mate}" == "pair" ]; then
+	if [ "$run_inner_distance" == "true" ]; then inner_distance.py -i $bam  -r $bed -o ${name}.inner_distance > stdout.txt; fi
+	if [ "$run_inner_distance" == "true" ]; then head -n 2 stdout.txt > ${name}.inner_distance_mean.txt; fi
+fi
+if [ "$run_junction_annotation" == "true" ]; then junction_annotation.py -i $bam  -r $bed -o ${name}.junction_annotation 2> ${name}.junction_annotation.log; fi
+if [ -e class.log ] ; then mv class.log ${name}_class.log; fi
+if [ -e log.txt ] ; then mv log.txt ${name}_log.txt; fi
+if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
+
+
+"""
+
+}
+
+igv_extention_factor = params.BAM_Analysis_Module_RSEM_IGV_BAM2TDF_converter.igv_extention_factor
+igv_window_size = params.BAM_Analysis_Module_RSEM_IGV_BAM2TDF_converter.igv_window_size
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 24
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_RSEM_IGV_BAM2TDF_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tdf$/) "igvtools_rsem/$filename"}
+input:
+ val mate
+ tuple val(name), file(bam)
+ path genomeSizes
+
+output:
+ path "*.tdf"  ,emit:g251_131_outputFileOut00 
+
+when:
+(params.run_IGV_TDF_Conversion && (params.run_IGV_TDF_Conversion == "yes")) || !params.run_IGV_TDF_Conversion
+
+script:
+pairedText = (params.nucleicAcidType == "dna" && mate == "pair") ? " --pairs " : ""
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = "samtools index ${nameAll}"
+    nameFinal = nameAll
+} else {
+    runSamtools = "samtools sort -o ${name}_sorted.bam $bam && samtools index ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+"""
+$runSamtools
+igvtools count -w ${igv_window_size} -e ${igv_extention_factor} ${pairedText} ${nameFinal} ${name}.tdf ${genomeSizes}
+"""
+}
+
+
+process Adapter_Trimmer_Quality_Module_Quality_Filtering_Summary {
+
+input:
+ path logfile
+ val mate
+
+output:
+ path "quality_filter_summary.tsv"  ,emit:g257_16_outputFileTSV07_g_198 
+
+script:
+"""
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use strict;
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage;
+use Data::Dumper;
+
+my @header;
+my %all_files;
+my %tsv;
+my %headerHash;
+my %headerText;
+
+my \$i = 0;
+chomp( my \$contents = `ls *.log` );
+my @files = split( /[\\n]+/, \$contents );
+foreach my \$file (@files) {
+    \$i++;
+    my \$mapper   = "";
+    my \$mapOrder = "1";
+    if (\$file =~ /(.*)\\.fastx_quality\\.log/){
+        \$mapper   = "fastx";
+        \$file =~ /(.*)\\.fastx_quality\\.log/;
+        my \$name = \$1;    ##sample name
+        push( @header, \$mapper );
+        my \$in;
+        my \$out;
+        chomp( \$in =`cat \$file | grep 'Input:' | awk '{sum+=\\\$2} END {print sum}'` );
+        chomp( \$out =`cat \$file | grep 'Output:' | awk '{sum+=\\\$2} END {print sum}'` );
+        \$tsv{\$name}{\$mapper} = [ \$in, \$out ];
+        \$headerHash{\$mapOrder} = \$mapper;
+        \$headerText{\$mapOrder} = [ "Total Reads", "Reads After Quality Filtering" ];
+    } elsif (\$file =~ /(.*)\\.trimmomatic_quality\\.log/){
+        \$mapper   = "trimmomatic";
+        \$file =~ /(.*)\\.trimmomatic_quality\\.log/;
+        my \$name = \$1;    ##sample name
+        push( @header, \$mapper );
+        my \$in;
+        my \$out;
+        if ( "${mate}" eq "pair"){
+            chomp( \$in =`cat \$file | grep 'Input Read Pairs:' | awk '{sum+=\\\$4} END {print sum}'` );
+            chomp( \$out =`cat \$file | grep 'Input Read Pairs:' | awk '{sum+=\\\$7} END {print sum}'` );
+        } else {
+            chomp( \$in =`cat \$file | grep 'Input Reads:' | awk '{sum+=\\\$3} END {print sum}'` );
+            chomp( \$out =`cat \$file | grep 'Input Reads:' | awk '{sum+=\\\$5} END {print sum}'` );
+        }
+        \$tsv{\$name}{\$mapper} = [ \$in, \$out ];
+        \$headerHash{\$mapOrder} = \$mapper;
+        \$headerText{\$mapOrder} = [ "Total Reads", "Reads After Quality Filtering" ];
+    }
+    
+}
+
+my @mapOrderArray = ( keys %headerHash );
+my @sortedOrderArray = sort { \$a <=> \$b } @mapOrderArray;
+
+my \$summary          = "quality_filter_summary.tsv";
+writeFile( \$summary,          \\%headerText,       \\%tsv );
+
+sub writeFile {
+    my \$summary    = \$_[0];
+    my %headerText = %{ \$_[1] };
+    my %tsv        = %{ \$_[2] };
+    open( OUT, ">\$summary" );
+    print OUT "Sample\\t";
+    my @headArr = ();
+    for my \$mapOrder (@sortedOrderArray) {
+        push( @headArr, @{ \$headerText{\$mapOrder} } );
+    }
+    my \$headArrAll = join( "\\t", @headArr );
+    print OUT "\$headArrAll\\n";
+
+    foreach my \$name ( keys %tsv ) {
+        my @rowArr = ();
+        for my \$mapOrder (@sortedOrderArray) {
+            push( @rowArr, @{ \$tsv{\$name}{ \$headerHash{\$mapOrder} } } );
+        }
+        my \$rowArrAll = join( "\\t", @rowArr );
+        print OUT "\$name\\t\$rowArrAll\\n";
+    }
+    close(OUT);
+}
+
+"""
+}
+
 
 process Adapter_Trimmer_Quality_Module_Umitools_Summary {
 
@@ -6443,8 +6482,8 @@ input:
 output:
  path "umitools_summary.tsv"  ,emit:g257_24_outputFileTSV08_g_198 
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 use List::Util qw[min max];
 use strict;
@@ -6461,33 +6500,33 @@ my %headerHash;
 my %headerText;
 my %headerTextDetail;
 
-my $i = 0;
-chomp( my $contents = `ls *.log` );
+my \$i = 0;
+chomp( my \$contents = `ls *.log` );
 
-my @files = split( /[\\n]+/, $contents );
-foreach my $file (@files) {
-    $i++;
-    my $mapOrder = "1";
-    if ($file =~ /(.*)\\.umitools\\.log/){
-        $file =~ /(.*)\\.umitools\\.log/;
-        my $mapper   = "umitools";
-        my $name = $1;    ##sample name
-        push( @header, $mapper );
-        my $in;
-        my $out;
-        my $dedupout;
-        chomp( $in =`cat $file | grep 'INFO Input Reads:' | awk '{sum=\\$6} END {print sum}'` );
-        chomp( $out =`cat $file | grep 'INFO Reads output:' | awk '{sum=\\$6} END {print sum}'` );
-        my $deduplog = $name.".dedup.log";
-        $headerHash{$mapOrder} = $mapper;
-        if (-e $deduplog) {
+my @files = split( /[\\n]+/, \$contents );
+foreach my \$file (@files) {
+    \$i++;
+    my \$mapOrder = "1";
+    if (\$file =~ /(.*)\\.umitools\\.log/){
+        \$file =~ /(.*)\\.umitools\\.log/;
+        my \$mapper   = "umitools";
+        my \$name = \$1;    ##sample name
+        push( @header, \$mapper );
+        my \$in;
+        my \$out;
+        my \$dedupout;
+        chomp( \$in =`cat \$file | grep 'INFO Input Reads:' | awk '{sum=\\\$6} END {print sum}'` );
+        chomp( \$out =`cat \$file | grep 'INFO Reads output:' | awk '{sum=\\\$6} END {print sum}'` );
+        my \$deduplog = \$name.".dedup.log";
+        \$headerHash{\$mapOrder} = \$mapper;
+        if (-e \$deduplog) {
             print "dedup log found\\n";
-            chomp( $dedupout =`cat $deduplog | grep '$name' | awk '{sum=\\$3} END {print sum}'` );
-            $tsv{$name}{$mapper} = [ $in, $out, $dedupout];
-            $headerText{$mapOrder} = [ "Total Reads", "Reads After Umiextract", "Reads After Deduplication" ]; 
+            chomp( \$dedupout =`cat \$deduplog | grep '\$name' | awk '{sum=\\\$3} END {print sum}'` );
+            \$tsv{\$name}{\$mapper} = [ \$in, \$out, \$dedupout];
+            \$headerText{\$mapOrder} = [ "Total Reads", "Reads After Umiextract", "Reads After Deduplication" ]; 
         } else {
-            $tsv{$name}{$mapper} = [ $in, $out ];
-            $headerText{$mapOrder} = [ "Total Reads", "Reads After Umiextract" ]; 
+            \$tsv{\$name}{\$mapper} = [ \$in, \$out ];
+            \$headerText{\$mapOrder} = [ "Total Reads", "Reads After Umiextract" ]; 
         }
         
         
@@ -6495,36 +6534,36 @@ foreach my $file (@files) {
 }
 
 my @mapOrderArray = ( keys %headerHash );
-my @sortedOrderArray = sort { $a <=> $b } @mapOrderArray;
+my @sortedOrderArray = sort { \$a <=> \$b } @mapOrderArray;
 
-my $summary          = "umitools_summary.tsv";
-writeFile( $summary,          \\%headerText,       \\%tsv );
+my \$summary          = "umitools_summary.tsv";
+writeFile( \$summary,          \\%headerText,       \\%tsv );
 
 sub writeFile {
-    my $summary    = $_[0];
-    my %headerText = %{ $_[1] };
-    my %tsv        = %{ $_[2] };
-    open( OUT, ">$summary" );
+    my \$summary    = \$_[0];
+    my %headerText = %{ \$_[1] };
+    my %tsv        = %{ \$_[2] };
+    open( OUT, ">\$summary" );
     print OUT "Sample\\t";
     my @headArr = ();
-    for my $mapOrder (@sortedOrderArray) {
-        push( @headArr, @{ $headerText{$mapOrder} } );
+    for my \$mapOrder (@sortedOrderArray) {
+        push( @headArr, @{ \$headerText{\$mapOrder} } );
     }
-    my $headArrAll = join( "\\t", @headArr );
-    print OUT "$headArrAll\\n";
+    my \$headArrAll = join( "\\t", @headArr );
+    print OUT "\$headArrAll\\n";
 
-    foreach my $name ( keys %tsv ) {
+    foreach my \$name ( keys %tsv ) {
         my @rowArr = ();
-        for my $mapOrder (@sortedOrderArray) {
-            push( @rowArr, @{ $tsv{$name}{ $headerHash{$mapOrder} } } );
+        for my \$mapOrder (@sortedOrderArray) {
+            push( @rowArr, @{ \$tsv{\$name}{ \$headerHash{\$mapOrder} } } );
         }
-        my $rowArrAll = join( "\\t", @rowArr );
-        print OUT "$name\\t$rowArrAll\\n";
+        my \$rowArrAll = join( "\\t", @rowArr );
+        print OUT "\$name\\t\$rowArrAll\\n";
     }
     close(OUT);
 }
 
-'''
+"""
 }
 
 
@@ -6604,7 +6643,7 @@ input:
 output:
  path "STARIndex"  ,emit:g264_21_starIndex00_g264_26 
 
-container "quay.io/viascientific/rsem:1.0"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/viascientific/rsem:1.0" }"
 
 when:
 build_STAR_index == true && ((params.run_STAR && (params.run_STAR == "yes")) || !params.run_STAR)
@@ -6646,7 +6685,7 @@ input:
 output:
  path "*/${star2}" ,optional:true  ,emit:g264_26_starIndex02_g264_31 
 
-container 'quay.io/viascientific/pipeline_base_image:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -6689,7 +6728,7 @@ output:
  tuple val(name), file("${name}Aligned.toTranscriptome.out.bam") ,optional:true  ,emit:g264_31_transcriptome_bam50_g264_15 
  path "${name}Log.final.out"  ,emit:g264_31_logFinalOut62_g_177 
 
-container "quay.io/viascientific/rsem:1.0"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/viascientific/rsem:1.0" }"
 
 when:
 (params.run_STAR && (params.run_STAR == "yes")) || !params.run_STAR
@@ -6722,102 +6761,6 @@ fi
 }
 
 
-process STAR_Module_STAR_Summary {
-
-input:
- tuple val(name), file(alignSum)
-
-output:
- path "*.tsv"  ,emit:g264_18_outputFile00_g264_11 
- val "star_alignment_sum"  ,emit:g264_18_name11_g264_11 
-
-shell:
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use strict;
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage; 
-use Data::Dumper;
-
-my %tsv;
-my @headers = ();
-my $name = '!{name}';
-
-
-alteredAligned();
-
-my @keys = keys %tsv;
-my $summary = "$name"."_star_sum.tsv";
-my $header_string = join("\\t", @headers);
-`echo "$header_string" > $summary`;
-foreach my $key (@keys){
-	my $values = join("\\t", @{ $tsv{$key} });
-	`echo "$values" >> $summary`;
-}
-
-
-sub alteredAligned
-{
-	my @files = qw(!{alignSum});
-	my $multimappedSum;
-	my $alignedSum;
-	my $inputCountSum;
-	push(@headers, "Sample");
-    push(@headers, "Total Reads");
-	push(@headers, "Multimapped Reads Aligned (STAR)");
-	push(@headers, "Unique Reads Aligned (STAR)");
-	foreach my $file (@files){
-		my $multimapped;
-		my $aligned;
-		my $inputCount;
-		chomp($inputCount = `cat $file | grep 'Number of input reads' | awk '{sum+=\\$6} END {print sum}'`);
-		chomp($aligned = `cat $file | grep 'Uniquely mapped reads number' | awk '{sum+=\\$6} END {print sum}'`);
-		chomp($multimapped = `cat $file | grep 'Number of reads mapped to multiple loci' | awk '{sum+=\\$9} END {print sum}'`);
-		$multimappedSum += int($multimapped);
-        $alignedSum += int($aligned);
-        $inputCountSum += int($inputCount);
-	}
-	$tsv{$name} = [$name, $inputCountSum];
-	push(@{$tsv{$name}}, $multimappedSum);
-	push(@{$tsv{$name}}, $alignedSum);
-}
-
-sub runCommand {
-    my ($com) = @_;
-    if ($com eq ""){
-		return "";
-    }
-    my $error = system(@_);
-    if   ($error) { die "Command failed: $error $com\\n"; }
-    else          { print "Command successful: $com\\n"; }
-}
-'''
-
-}
-
-
-process STAR_Module_merge_tsv_files_with_same_header {
-
-input:
- path tsv
- val outputFileName
-
-output:
- path "${name}.tsv"  ,emit:g264_11_outputFileTSV00_g_198 
-
-errorStrategy 'retry'
-maxRetries 3
-
-script:
-name = outputFileName[0]
-"""    
-awk 'FNR==1 && NR!=1 {  getline; } 1 {print} ' *.tsv > ${name}.tsv
-"""
-}
-
-
 //* autofill
 if ($HOSTNAME == "default"){
     $CPU  = 1
@@ -6837,23 +6780,171 @@ input:
 
 output:
  path "*_sorted.bam.bai"  ,emit:g264_30_bam_index00 
- tuple val(oldname), file("*_sorted.bam")  ,emit:g264_30_bamFile10_g276_1 
+ tuple val(oldname), file("*_sorted.bam")  ,emit:g264_30_bamFile11_g253_131 
 
-errorStrategy 'retry'
-maxRetries 2
-
-shell:
-'''
-num=$(echo "!{bamfiles.join(" ")}" | awk -F" " '{print NF-1}')
-if [ "${num}" -gt 0 ]; then
-    samtools merge !{oldname}.bam !{bamfiles.join(" ")} && samtools sort -o !{oldname}_sorted.bam !{oldname}.bam && samtools index !{oldname}_sorted.bam
+script:
+"""
+num=\$(echo "${bamfiles.join(" ")}" | awk -F" " '{print NF-1}')
+if [ "\${num}" -gt 0 ]; then
+    samtools merge ${oldname}.bam ${bamfiles.join(" ")} && samtools sort -o ${oldname}_sorted.bam ${oldname}.bam && samtools index ${oldname}_sorted.bam
 else
-    mv !{bamfiles.join(" ")} !{oldname}.bam 2>/dev/null || true
-    samtools sort  -o !{oldname}_sorted.bam !{oldname}.bam && samtools index !{oldname}_sorted.bam
+    mv ${bamfiles.join(" ")} ${oldname}.bam 2>/dev/null || true
+    samtools sort  -o ${oldname}_sorted.bam ${oldname}.bam && samtools index ${oldname}_sorted.bam
 fi
+"""
+}
+
+//* params.pdfbox_path =  ""  //* @input
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 32
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_STAR_Picard {
+
+input:
+ tuple val(name), file(bam)
+
+output:
+ path "*_metrics"  ,emit:g253_121_outputFileOut00_g253_82 
+ path "results/*.pdf"  ,emit:g253_121_outputFilePdf12_g253_82 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/viascientific/picard:1.0" }"
+
+when:
+(params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
+
+script:
+"""
+picard CollectMultipleMetrics OUTPUT=${name}_multiple.out VALIDATION_STRINGENCY=LENIENT INPUT=${bam}
+mkdir results && java -jar ${params.pdfbox_path} PDFMerger *.pdf results/${name}_multi_metrics.pdf
+"""
+}
 
 
-'''
+process BAM_Analysis_Module_STAR_Picard_Summary {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "picard_summary_star/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rseqc_summary_star/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /results\/.*.pdf$/) "picard_summary_pdf_star/$filename"}
+input:
+ path picardOut
+ val mate
+ path picardPdf
+
+output:
+ path "*.tsv"  ,emit:g253_82_outputFileTSV00 
+ path "results/*.pdf"  ,emit:g253_82_outputFilePdf11 
+
+script:
+"""
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use strict;
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage; 
+use Data::Dumper;
+
+runCommand("mkdir results && mv *.pdf results/. ");
+
+my \$indir = \$ENV{'PWD'};
+my \$outd = \$ENV{'PWD'};
+my @files = ();
+my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
+
+foreach my \$outtype (@outtypes)
+{
+my \$ext="_multiple.out";
+\$ext.=".\$outtype" if (\$outtype ne "CollectRnaSeqMetrics");
+@files = <\$indir/*\$ext>;
+
+my @rowheaders=();
+my @libs=();
+my %metricvals=();
+my %histvals=();
+
+my \$pdffile="";
+my \$libname="";
+foreach my \$d (@files){
+  my \$libname=basename(\$d, \$ext);
+  print \$libname."\\n";
+  push(@libs, \$libname); 
+  getMetricVals(\$d, \$libname, \\%metricvals, \\%histvals, \\@rowheaders);
+}
+
+my \$sizemetrics = keys %metricvals;
+write_results("\$outd/\$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if (\$sizemetrics>0);
+my \$sizehist = keys %histvals;
+write_results("\$outd/\$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if (\$sizehist>0);
+
+}
+
+sub write_results
+{
+  my (\$outfile, \$libs, \$vals, \$rowheaders, \$name )=@_;
+  open(OUT, ">\$outfile");
+  print OUT "\$name\\t".join("\\t", @{\$libs})."\\n";
+  my \$size=0;
+  \$size=scalar(@{\${\$vals}{\${\$libs}[0]}}) if(exists \${\$libs}[0] and exists \${\$vals}{\${\$libs}[0]} );
+  
+  for (my \$i=0; \$i<\$size;\$i++)
+  { 
+    my \$rowname=\$i;
+    \$rowname = \${\$rowheaders}[\$i] if (\$name=~/metric/);
+    print OUT \$rowname;
+    foreach my \$lib (@{\$libs})
+    {
+      print OUT "\\t".\${\${\$vals}{\$lib}}[\$i];
+    } 
+    print OUT "\\n";
+  }
+  close(OUT);
+}
+
+sub getMetricVals{
+  my (\$filename, \$libname, \$metricvals, \$histvals,\$rowheaders)=@_;
+  if (-e \$filename){
+     my \$nextisheader=0;
+     my \$nextisvals=0;
+     my \$nexthist=0;
+     open(IN, \$filename);
+     while(my \$line=<IN>)
+     {
+       chomp(\$line);
+       @{\$rowheaders}=split(/\\t/, \$line) if (\$nextisheader && !scalar(@{\$rowheaders})); 
+       if (\$nextisvals) {
+         @{\${\$metricvals}{\$libname}}=split(/\\t/, \$line);
+         \$nextisvals=0;
+       }
+       if(\$nexthist){
+          my @vals=split(/[\\s\\t]+/,\$line); 
+          push(@{\${\$histvals}{\$libname}}, \$vals[1]) if (exists \$vals[1]);
+       }
+       \$nextisvals=1 if (\$nextisheader); \$nextisheader=0;
+       \$nextisheader=1 if (\$line=~/METRICS CLASS/);
+       \$nexthist=1 if (\$line=~/normalized_position/);
+     } 
+  }
+  
+}
+
+
+sub runCommand {
+	my (\$com) = @_;
+	if (\$com eq ""){
+		return "";
+    }
+    my \$error = system(@_);
+	if   (\$error) { die "Command failed: \$error \$com\\n"; }
+    else          { print "Command successful: \$com\\n"; }
+}
+"""
+
 }
 
 
@@ -6863,7 +6954,7 @@ input:
  tuple val(name), file(bam)
 
 output:
- tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g253_143_bam_bai00_g253_142 
+ tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g253_143_bam_bai00_g253_134 
 
 when:
 params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
@@ -6883,81 +6974,6 @@ $runSamtools
 mkdir -p bam
 mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
 """
-}
-
-//* params.bed =  ""  //* @input
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 10
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_STAR_RSeQC {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "rseqc_star/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path bed
- val mate
-
-output:
- path "*"  ,emit:g253_134_outputFileOut08_g_177 
-
-container 'quay.io/viascientific/rseqc:1.0'
-
-when:
-(params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
-
-script:
-run_bam_stat = params.BAM_Analysis_Module_STAR_RSeQC.run_bam_stat
-run_read_distribution = params.BAM_Analysis_Module_STAR_RSeQC.run_read_distribution
-run_inner_distance = params.BAM_Analysis_Module_STAR_RSeQC.run_inner_distance
-run_junction_annotation = params.BAM_Analysis_Module_STAR_RSeQC.run_junction_annotation
-run_junction_saturation = params.BAM_Analysis_Module_STAR_RSeQC.run_junction_saturation
-//run_geneBody_coverage and run_infer_experiment needs subsampling
-run_geneBody_coverage = params.BAM_Analysis_Module_STAR_RSeQC.run_geneBody_coverage
-run_infer_experiment = params.BAM_Analysis_Module_STAR_RSeQC.run_infer_experiment
-"""
-# junction_saturation is memory intensive process, so execute at first in case it hits the memory limit
-if [ "$run_junction_saturation" == "true" ]; then junction_saturation.py -i $bam  -r $bed -o ${name}; fi
-if [ "$run_bam_stat" == "true" ]; then bam_stat.py  -i ${bam} > ${name}.bam_stat.txt; fi
-if [ "$run_read_distribution" == "true" ]; then read_distribution.py  -i ${bam} -r ${bed}> ${name}.read_distribution.out; fi
-
-
-if [ "$run_infer_experiment" == "true" -o "$run_geneBody_coverage" == "true" ]; then
-	numAlignedReads=\$(samtools view -c -F 4 $bam)
-
-	if [ "\$numAlignedReads" -gt 1000000 ]; then
-    	echo "Read number is greater than 1000000. Subsampling..."
-    	finalRead=1000000
-    	fraction=\$(samtools idxstats  $bam | cut -f3 | awk -v ct=\$finalRead 'BEGIN {total=0} {total += \$1} END {print ct/total}')
-    	samtools view -b -s \${fraction} $bam > ${name}_sampled.bam
-    	samtools index ${name}_sampled.bam
-    	if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i ${name}_sampled.bam  -r $bed > ${name}; fi
-		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i ${name}_sampled.bam  -r $bed -o ${name}; fi
-	else
-		if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i $bam  -r $bed > ${name}; fi
-		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i $bam  -r $bed -o ${name}; fi
-	fi
-
-fi
-
-
-if [ "${mate}" == "pair" ]; then
-	if [ "$run_inner_distance" == "true" ]; then inner_distance.py -i $bam  -r $bed -o ${name}.inner_distance > stdout.txt; fi
-	if [ "$run_inner_distance" == "true" ]; then head -n 2 stdout.txt > ${name}.inner_distance_mean.txt; fi
-fi
-if [ "$run_junction_annotation" == "true" ]; then junction_annotation.py -i $bam  -r $bed -o ${name}.junction_annotation 2> ${name}.junction_annotation.log; fi
-if [ -e class.log ] ; then mv class.log ${name}_class.log; fi
-if [ -e log.txt ] ; then mv log.txt ${name}_log.txt; fi
-if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
-
-
-"""
-
 }
 
 
@@ -6982,7 +6998,7 @@ output:
  path "*.bw" ,optional:true  ,emit:g253_142_outputFileBw00 
  path "publish/*.bw" ,optional:true  ,emit:g253_142_publishBw10_g253_145 
 
-container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1" }"
 
 when:
 params.run_BigWig_Conversion == "yes"
@@ -7022,7 +7038,7 @@ input:
 output:
  path "*"  ,emit:g253_145_bigWig_file00 
 
-container 'quay.io/viascientific/python-basics:3.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/viascientific/python-basics:3.0" }"
 
 when:
 (bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
@@ -7535,156 +7551,78 @@ if __name__ == "__main__":
 """
 }
 
-//* params.pdfbox_path =  ""  //* @input
+//* params.bed =  ""  //* @input
 //* autofill
 if ($HOSTNAME == "default"){
     $CPU  = 1
-    $MEMORY = 32
+    $MEMORY = 10
 }
 //* platform
 //* platform
 //* autofill
 
-process BAM_Analysis_Module_STAR_Picard {
+process BAM_Analysis_Module_STAR_RSeQC {
 
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "rseqc_star/$filename"}
 input:
- tuple val(name), file(bam)
+ tuple val(name), file(bam), file(bai)
+ path bed
+ val mate
 
 output:
- path "*_metrics"  ,emit:g253_121_outputFileOut00_g253_82 
- path "results/*.pdf"  ,emit:g253_121_outputFilePdf12_g253_82 
+ path "*"  ,emit:g253_134_outputFileOut08_g_177 
 
-container 'quay.io/viascientific/picard:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/viascientific/rseqc:1.0" }"
 
 when:
-(params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
+(params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
 
 script:
+run_bam_stat = params.BAM_Analysis_Module_STAR_RSeQC.run_bam_stat
+run_read_distribution = params.BAM_Analysis_Module_STAR_RSeQC.run_read_distribution
+run_inner_distance = params.BAM_Analysis_Module_STAR_RSeQC.run_inner_distance
+run_junction_annotation = params.BAM_Analysis_Module_STAR_RSeQC.run_junction_annotation
+run_junction_saturation = params.BAM_Analysis_Module_STAR_RSeQC.run_junction_saturation
+//run_geneBody_coverage and run_infer_experiment needs subsampling
+run_geneBody_coverage = params.BAM_Analysis_Module_STAR_RSeQC.run_geneBody_coverage
+run_infer_experiment = params.BAM_Analysis_Module_STAR_RSeQC.run_infer_experiment
 """
-picard CollectMultipleMetrics OUTPUT=${name}_multiple.out VALIDATION_STRINGENCY=LENIENT INPUT=${bam}
-mkdir results && java -jar ${params.pdfbox_path} PDFMerger *.pdf results/${name}_multi_metrics.pdf
+# junction_saturation is memory intensive process, so execute at first in case it hits the memory limit
+if [ "$run_junction_saturation" == "true" ]; then junction_saturation.py -i $bam  -r $bed -o ${name}; fi
+if [ "$run_bam_stat" == "true" ]; then bam_stat.py  -i ${bam} > ${name}.bam_stat.txt; fi
+if [ "$run_read_distribution" == "true" ]; then read_distribution.py  -i ${bam} -r ${bed}> ${name}.read_distribution.out; fi
+
+
+if [ "$run_infer_experiment" == "true" -o "$run_geneBody_coverage" == "true" ]; then
+	numAlignedReads=\$(samtools view -c -F 4 $bam)
+
+	if [ "\$numAlignedReads" -gt 1000000 ]; then
+    	echo "Read number is greater than 1000000. Subsampling..."
+    	finalRead=1000000
+    	fraction=\$(samtools idxstats  $bam | cut -f3 | awk -v ct=\$finalRead 'BEGIN {total=0} {total += \$1} END {print ct/total}')
+    	samtools view -b -s \${fraction} $bam > ${name}_sampled.bam
+    	samtools index ${name}_sampled.bam
+    	if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i ${name}_sampled.bam  -r $bed > ${name}; fi
+		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i ${name}_sampled.bam  -r $bed -o ${name}; fi
+	else
+		if [ "$run_infer_experiment" == "true" ]; then infer_experiment.py -i $bam  -r $bed > ${name}; fi
+		if [ "$run_geneBody_coverage" == "true" ]; then geneBody_coverage.py -i $bam  -r $bed -o ${name}; fi
+	fi
+
+fi
+
+
+if [ "${mate}" == "pair" ]; then
+	if [ "$run_inner_distance" == "true" ]; then inner_distance.py -i $bam  -r $bed -o ${name}.inner_distance > stdout.txt; fi
+	if [ "$run_inner_distance" == "true" ]; then head -n 2 stdout.txt > ${name}.inner_distance_mean.txt; fi
+fi
+if [ "$run_junction_annotation" == "true" ]; then junction_annotation.py -i $bam  -r $bed -o ${name}.junction_annotation 2> ${name}.junction_annotation.log; fi
+if [ -e class.log ] ; then mv class.log ${name}_class.log; fi
+if [ -e log.txt ] ; then mv log.txt ${name}_log.txt; fi
+if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
+
+
 """
-}
-
-
-process BAM_Analysis_Module_STAR_Picard_Summary {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "picard_summary_star/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rseqc_summary_star/$filename"}
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /results\/.*.pdf$/) "picard_summary_pdf_star/$filename"}
-input:
- path picardOut
- val mate
- path picardPdf
-
-output:
- path "*.tsv"  ,emit:g253_82_outputFileTSV00 
- path "results/*.pdf"  ,emit:g253_82_outputFilePdf11 
-
-shell:
-'''
-#!/usr/bin/env perl
-use List::Util qw[min max];
-use strict;
-use File::Basename;
-use Getopt::Long;
-use Pod::Usage; 
-use Data::Dumper;
-
-runCommand("mkdir results && mv *.pdf results/. ");
-
-my $indir = $ENV{'PWD'};
-my $outd = $ENV{'PWD'};
-my @files = ();
-my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
-
-foreach my $outtype (@outtypes)
-{
-my $ext="_multiple.out";
-$ext.=".$outtype" if ($outtype ne "CollectRnaSeqMetrics");
-@files = <$indir/*$ext>;
-
-my @rowheaders=();
-my @libs=();
-my %metricvals=();
-my %histvals=();
-
-my $pdffile="";
-my $libname="";
-foreach my $d (@files){
-  my $libname=basename($d, $ext);
-  print $libname."\\n";
-  push(@libs, $libname); 
-  getMetricVals($d, $libname, \\%metricvals, \\%histvals, \\@rowheaders);
-}
-
-my $sizemetrics = keys %metricvals;
-write_results("$outd/$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if ($sizemetrics>0);
-my $sizehist = keys %histvals;
-write_results("$outd/$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if ($sizehist>0);
-
-}
-
-sub write_results
-{
-  my ($outfile, $libs, $vals, $rowheaders, $name )=@_;
-  open(OUT, ">$outfile");
-  print OUT "$name\\t".join("\\t", @{$libs})."\\n";
-  my $size=0;
-  $size=scalar(@{${$vals}{${$libs}[0]}}) if(exists ${$libs}[0] and exists ${$vals}{${$libs}[0]} );
-  
-  for (my $i=0; $i<$size;$i++)
-  { 
-    my $rowname=$i;
-    $rowname = ${$rowheaders}[$i] if ($name=~/metric/);
-    print OUT $rowname;
-    foreach my $lib (@{$libs})
-    {
-      print OUT "\\t".${${$vals}{$lib}}[$i];
-    } 
-    print OUT "\\n";
-  }
-  close(OUT);
-}
-
-sub getMetricVals{
-  my ($filename, $libname, $metricvals, $histvals,$rowheaders)=@_;
-  if (-e $filename){
-     my $nextisheader=0;
-     my $nextisvals=0;
-     my $nexthist=0;
-     open(IN, $filename);
-     while(my $line=<IN>)
-     {
-       chomp($line);
-       @{$rowheaders}=split(/\\t/, $line) if ($nextisheader && !scalar(@{$rowheaders})); 
-       if ($nextisvals) {
-         @{${$metricvals}{$libname}}=split(/\\t/, $line);
-         $nextisvals=0;
-       }
-       if($nexthist){
-          my @vals=split(/[\\s\\t]+/,$line); 
-          push(@{${$histvals}{$libname}}, $vals[1]) if (exists $vals[1]);
-       }
-       $nextisvals=1 if ($nextisheader); $nextisheader=0;
-       $nextisheader=1 if ($line=~/METRICS CLASS/);
-       $nexthist=1 if ($line=~/normalized_position/);
-     } 
-  }
-  
-}
-
-
-sub runCommand {
-	my ($com) = @_;
-	if ($com eq ""){
-		return "";
-    }
-    my $error = system(@_);
-	if   ($error) { die "Command failed: $error $com\\n"; }
-    else          { print "Command successful: $com\\n"; }
-}
-'''
 
 }
 
@@ -7731,6 +7669,103 @@ igvtools count -w ${igv_window_size} -e ${igv_extention_factor} ${pairedText} ${
 }
 
 
+process STAR_Module_STAR_Summary {
+
+input:
+ tuple val(name), file(alignSum)
+
+output:
+ path "*.tsv"  ,emit:g264_18_outputFile00_g264_11 
+ val "star_alignment_sum"  ,emit:g264_18_name11_g264_11 
+
+script:
+"""
+#!/usr/bin/env perl
+use List::Util qw[min max];
+use strict;
+use File::Basename;
+use Getopt::Long;
+use Pod::Usage; 
+use Data::Dumper;
+
+my %tsv;
+my @headers = ();
+my \$name = '${name}';
+
+
+alteredAligned();
+
+my @keys = keys %tsv;
+my \$summary = "\$name"."_star_sum.tsv";
+my \$header_string = join("\\t", @headers);
+`echo "\$header_string" > \$summary`;
+foreach my \$key (@keys){
+	my \$values = join("\\t", @{ \$tsv{\$key} });
+	`echo "\$values" >> \$summary`;
+}
+
+
+sub alteredAligned
+{
+	my @files = qw(${alignSum});
+	my \$multimappedSum;
+	my \$alignedSum;
+	my \$inputCountSum;
+	push(@headers, "Sample");
+    push(@headers, "Total Reads");
+	push(@headers, "Multimapped Reads Aligned (STAR)");
+	push(@headers, "Unique Reads Aligned (STAR)");
+	foreach my \$file (@files){
+		my \$multimapped;
+		my \$aligned;
+		my \$inputCount;
+		chomp(\$inputCount = `cat \$file | grep 'Number of input reads' | awk '{sum+=\\\$6} END {print sum}'`);
+		chomp(\$aligned = `cat \$file | grep 'Uniquely mapped reads number' | awk '{sum+=\\\$6} END {print sum}'`);
+		chomp(\$multimapped = `cat \$file | grep 'Number of reads mapped to multiple loci' | awk '{sum+=\\\$9} END {print sum}'`);
+		\$multimappedSum += int(\$multimapped);
+        \$alignedSum += int(\$aligned);
+        \$inputCountSum += int(\$inputCount);
+	}
+	\$tsv{\$name} = [\$name, \$inputCountSum];
+	push(@{\$tsv{\$name}}, \$multimappedSum);
+	push(@{\$tsv{\$name}}, \$alignedSum);
+}
+
+sub runCommand {
+    my (\$com) = @_;
+    if (\$com eq ""){
+		return "";
+    }
+    my \$error = system(@_);
+    if   (\$error) { die "Command failed: \$error \$com\\n"; }
+    else          { print "Command successful: \$com\\n"; }
+}
+"""
+
+}
+
+
+process STAR_Module_merge_tsv_files_with_same_header {
+
+input:
+ path tsv
+ val outputFileName
+
+output:
+ path "${name}.tsv"  ,emit:g264_11_outputFileTSV00_g_198 
+
+errorStrategy 'retry'
+maxRetries 3
+
+script:
+name = outputFileName[0]
+"""    
+awk 'FNR==1 && NR!=1 {  getline; } 1 {print} ' *.tsv > ${name}.tsv
+"""
+}
+
+
+
 //* autofill
 //* platform
 //* platform
@@ -7747,16 +7782,18 @@ output:
  tuple val(oldname), file("*_sorted*bai")  ,emit:g264_15_bam_index11 
  tuple val(oldname), file("*_sorted*bam")  ,emit:g264_15_sorted_bam23_g276_9 
 
-shell:
-'''
-num=$(echo "!{bamfiles.join(" ")}" | awk -F" " '{print NF-1}')
-if [ "${num}" -gt 0 ]; then
-    samtools merge !{oldname}.bam !{bamfiles.join(" ")} && samtools sort -o !{oldname}_sorted.bam !{oldname}.bam && samtools index !{oldname}_sorted.bam
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/bowtie2-samtools:1.0.0" : "quay.io/viascientific/bowtie2-samtools:1.0.0" }"
+
+script:
+"""
+num=\$(echo "${bamfiles.join(" ")}" | awk -F" " '{print NF-1}')
+if [ "\${num}" -gt 0 ]; then
+    samtools merge ${oldname}.bam ${bamfiles.join(" ")} && samtools sort -T ${oldname} -O bam -o ${oldname}_sorted.bam ${oldname}.bam && samtools index ${oldname}_sorted.bam
 else
-    mv !{bamfiles.join(" ")} !{oldname}.bam 2>/dev/null || true
-    samtools sort  -o !{oldname}_sorted.bam !{oldname}.bam && samtools index !{oldname}_sorted.bam
+    mv ${bamfiles.join(" ")} ${oldname}.bam 2>/dev/null || true
+    samtools sort -T ${oldname} -O bam -o ${oldname}_sorted.bam ${oldname}.bam && samtools index ${oldname}_sorted.bam
 fi
-'''
+"""
 }
 
 build_Salmon_index = params.Salmon_module_Check_Build_Salmon_Index.build_Salmon_index
@@ -7779,7 +7816,7 @@ input:
 output:
  path "$index"  ,emit:g268_42_salmon_index00_g268_43 
 
-container 'quay.io/viascientific/salmon:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/viascientific/salmon:1.0" }"
 
 when:
 build_Salmon_index == true && ((params.run_Salmon && (params.run_Salmon == "yes")) || !params.run_Salmon)
@@ -7823,7 +7860,7 @@ input:
 output:
  path "*/${salmon2}" ,optional:true  ,emit:g268_43_salmon_index02_g268_44 
 
-container 'quay.io/viascientific/pipeline_base_image:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -7870,7 +7907,8 @@ output:
  tuple val(name), file("*.bam") ,optional:true  ,emit:g268_44_bam_file11_g274_131 
  path "*.bam.bai" ,optional:true  ,emit:g268_44_bam_bai22 
 
-container 'quay.io/viascientific/salmon:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/viascientific/salmon:1.0" }"
+disk 500.GB 
 
 when:
 (params.run_Salmon && (params.run_Salmon == "yes")) || !params.run_Salmon
@@ -7918,8 +7956,8 @@ input:
 output:
  path "salmon_alignment_sum.tsv"  ,emit:g268_45_outFileTSV011_g_198 
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 use List::Util qw[min max];
 use strict;
@@ -7927,34 +7965,34 @@ use File::Basename;
 use Getopt::Long;
 use Pod::Usage;
 use Data::Dumper;
-my $indir = $ENV{'PWD'};
+my \$indir = \$ENV{'PWD'};
 
-opendir D, $indir or die "Could not open $indir";
-my @alndirs = sort { $a cmp $b } grep /^salmon_/, readdir(D);
+opendir D, \$indir or die "Could not open \$indir";
+my @alndirs = sort { \$a cmp \$b } grep /^salmon_/, readdir(D);
 closedir D;
 
 my @a=();
 my %b=();
 my %c=();
-my $i=0;
+my \$i=0;
 my @headers = ();
 my %tsv;
-foreach my $d (@alndirs){
-    my $dir = "${indir}/$d";
-    my $libname=$d;
-    $libname=~s/salmon_//;
-    my $multimapped;
-    my $aligned;
-    my $total;
-    my $unique;
+foreach my \$d (@alndirs){
+    my \$dir = "\${indir}/\$d";
+    my \$libname=\$d;
+    \$libname=~s/salmon_//;
+    my \$multimapped;
+    my \$aligned;
+    my \$total;
+    my \$unique;
     
     # eg. [quant] processed 24,788 reads, 19,238 reads pseudoaligned
-	chomp($total   = `cat ${dir}/aux_info/meta_info.json | grep 'num_processed' | sed 's/,//g' | sed 's/"//g' | sed 's/://g' | awk '{sum+=\\$2} END {print sum}'`);
-	chomp($aligned = `cat ${dir}/aux_info/meta_info.json | grep 'num_mapped' | sed 's/,//g' | sed 's/"//g' | sed 's/://g' | awk '{sum+=\\$2} END {print sum}'`);
-	chomp($unique = `cat ${dir}/aux_info/ambig_info.tsv  | awk -F"\\t" '{ sum+=\\$1} END {print sum}'`);
-    $tsv{$libname}=[$libname, $total];
-    push(@{$tsv{$libname}}, $aligned);
-    push(@{$tsv{$libname}}, $unique);
+	chomp(\$total   = `cat \${dir}/aux_info/meta_info.json | grep 'num_processed' | sed 's/,//g' | sed 's/"//g' | sed 's/://g' | awk '{sum+=\\\$2} END {print sum}'`);
+	chomp(\$aligned = `cat \${dir}/aux_info/meta_info.json | grep 'num_mapped' | sed 's/,//g' | sed 's/"//g' | sed 's/://g' | awk '{sum+=\\\$2} END {print sum}'`);
+	chomp(\$unique = `cat \${dir}/aux_info/ambig_info.tsv  | awk -F"\\t" '{ sum+=\\\$1} END {print sum}'`);
+    \$tsv{\$libname}=[\$libname, \$total];
+    push(@{\$tsv{\$libname}}, \$aligned);
+    push(@{\$tsv{\$libname}}, \$unique);
 }
 
 push(@headers, "Sample");
@@ -7963,14 +8001,14 @@ push(@headers, "Pseudoaligned Reads (Salmon)");
 push(@headers, "Uniquely Mapped Reads (Salmon)");
 
 my @keys = keys %tsv;
-my $summary = "salmon_alignment_sum.tsv";
-my $header_string = join("\\t", @headers);
-`echo "$header_string" > $summary`;
-foreach my $key (@keys){
-    my $values = join("\\t", @{ $tsv{$key} });
-        `echo "$values" >> $summary`;
+my \$summary = "salmon_alignment_sum.tsv";
+my \$header_string = join("\\t", @headers);
+`echo "\$header_string" > \$summary`;
+foreach my \$key (@keys){
+    my \$values = join("\\t", @{ \$tsv{\$key} });
+        `echo "\$values" >> \$summary`;
 }
-'''
+"""
 }
 
 //* autofill
@@ -7996,8 +8034,8 @@ input:
 output:
  path "overall_summary.tsv" ,optional:true  ,emit:g_198_outputFileTSV00 
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 use List::Util qw[min max];
 use strict;
@@ -8009,10 +8047,10 @@ use Data::Dumper;
 my @header;
 my %all_rows;
 my @seen_cols;
-my $ID_header;
+my \$ID_header;
 
-chomp(my $contents = `ls *.tsv`);
-my @rawFiles = split(/[\\n]+/, $contents);
+chomp(my \$contents = `ls *.tsv`);
+my @rawFiles = split(/[\\n]+/, \$contents);
 if (scalar @rawFiles == 0){
     exit;
 }
@@ -8021,41 +8059,41 @@ my @files = ();
 # rsem bam pipeline: dedup->rsem, star->dedup
 # riboseq ncRNA_removal->star
 my @order = ("adapter_removal","trimmer","quality","extractUMI","extractValid","tRAX","sequential_mapping","ncRNA_removal","bowtie","star","hisat2","tophat2", "dedup","rsem","kallisto","salmon","esat","count");
-for ( my $k = 0 ; $k <= $#order ; $k++ ) {
-    for ( my $i = 0 ; $i <= $#rawFiles ; $i++ ) {
-        if ( $rawFiles[$i] =~ /$order[$k]/ ) {
-            push @files, $rawFiles[$i];
+for ( my \$k = 0 ; \$k <= \$#order ; \$k++ ) {
+    for ( my \$i = 0 ; \$i <= \$#rawFiles ; \$i++ ) {
+        if ( \$rawFiles[\$i] =~ /\$order[\$k]/ ) {
+            push @files, \$rawFiles[\$i];
         }
     }
 }
 
 print Dumper \\@files;
 ##add rest of the files
-for ( my $i = 0 ; $i <= $#rawFiles ; $i++ ) {
-    push(@files, $rawFiles[$i]) unless grep{$_ == $rawFiles[$i]} @files;
+for ( my \$i = 0 ; \$i <= \$#rawFiles ; \$i++ ) {
+    push(@files, \$rawFiles[\$i]) unless grep{\$_ == \$rawFiles[\$i]} @files;
 }
 print Dumper \\@files;
 
 ##Merge each file according to array order
 
-foreach my $file (@files){
-        open IN,"$file";
-        my $line1 = <IN>;
-        chomp($line1);
-        ( $ID_header, my @header) = ( split("\\t", $line1) );
+foreach my \$file (@files){
+        open IN,"\$file";
+        my \$line1 = <IN>;
+        chomp(\$line1);
+        ( \$ID_header, my @header) = ( split("\\t", \$line1) );
         push @seen_cols, @header;
 
-        while (my $line=<IN>) {
-        chomp($line);
-        my ( $ID, @fields ) = ( split("\\t", $line) ); 
+        while (my \$line=<IN>) {
+        chomp(\$line);
+        my ( \$ID, @fields ) = ( split("\\t", \$line) ); 
         my %this_row;
         @this_row{@header} = @fields;
 
         #print Dumper \\%this_row;
 
-        foreach my $column (@header) {
-            if (! exists $all_rows{$ID}{$column}) {
-                $all_rows{$ID}{$column} = $this_row{$column}; 
+        foreach my \$column (@header) {
+            if (! exists \$all_rows{\$ID}{\$column}) {
+                \$all_rows{\$ID}{\$column} = \$this_row{\$column}; 
             }
         }   
     }
@@ -8068,21 +8106,21 @@ foreach my $file (@files){
 
 #grab list of column headings we've seen, and order them. 
 my @cols_to_print = uniq(@seen_cols);
-my $summary = "overall_summary.tsv";
-open OUT, ">$summary";
-print OUT join ("\\t", $ID_header,@cols_to_print),"\\n";
-foreach my $key ( keys %all_rows ) { 
+my \$summary = "overall_summary.tsv";
+open OUT, ">\$summary";
+print OUT join ("\\t", \$ID_header,@cols_to_print),"\\n";
+foreach my \$key ( keys %all_rows ) { 
     #map iterates all the columns, and gives the value or an empty string. if it's undefined. (prevents errors)
-    print OUT join ("\\t", $key, (map { $all_rows{$key}{$_} // '' } @cols_to_print)),"\\n";
+    print OUT join ("\\t", \$key, (map { \$all_rows{\$key}{\$_} // '' } @cols_to_print)),"\\n";
 }
 close OUT;
 
 sub uniq {
     my %seen;
-    grep ! $seen{$_}++, @_;
+    grep ! \$seen{\$_}++, @_;
 }
 
-'''
+"""
 
 
 }
@@ -8103,44 +8141,44 @@ input:
 output:
  path newoutDir  ,emit:g268_48_outputDir00_g268_47 
 
-shell:
+script:
 newoutDir = "genes_" + outDir
-'''
+"""
 #!/usr/bin/env perl
 use strict;
 use Getopt::Long;
 use IO::File;
 use Data::Dumper;
 
-my $gtf_file = "!{gtf}";
-my $transcript_matrix_in = "!{outDir}/abundance_isoforms.tsv";
-my $transcript_matrix_out = "!{outDir}/abundance_genes.tsv";
-open(IN, "<$gtf_file") or die "Can't open $gtf_file.\\n";
+my \$gtf_file = "${gtf}";
+my \$transcript_matrix_in = "${outDir}/abundance_isoforms.tsv";
+my \$transcript_matrix_out = "${outDir}/abundance_genes.tsv";
+open(IN, "<\$gtf_file") or die "Can't open \$gtf_file.\\n";
 my %all_genes; # save gene_id of transcript_id
 while(<IN>){
   next if(/^##/); #ignore header
   chomp;
   my %attribs = ();
-  my ($chr, $source, $type, $start, $end, $score,
-    $strand, $phase, $attributes) = split("\\t");
-  my @add_attributes = split(";", $attributes);
+  my (\$chr, \$source, \$type, \$start, \$end, \$score,
+    \$strand, \$phase, \$attributes) = split("\\t");
+  my @add_attributes = split(";", \$attributes);
   # store ids and additional information in second hash
-  foreach my $attr ( @add_attributes ) {
-     next unless $attr =~ /^\\s*(.+)\\s(.+)$/;
-     my $c_type  = $1;
-     my $c_value = $2;
-     $c_value =~ s/\\"//g;
-     if($c_type  && $c_value){
-       if(!exists($attribs{$c_type})){
-         $attribs{$c_type} = [];
+  foreach my \$attr ( @add_attributes ) {
+     next unless \$attr =~ /^\\s*(.+)\\s(.+)\$/;
+     my \$c_type  = \$1;
+     my \$c_value = \$2;
+     \$c_value =~ s/\\"//g;
+     if(\$c_type  && \$c_value){
+       if(!exists(\$attribs{\$c_type})){
+         \$attribs{\$c_type} = [];
        }
-       push(@{ $attribs{$c_type} }, $c_value);
+       push(@{ \$attribs{\$c_type} }, \$c_value);
      }
   }
   #work with the information from the two hashes...
-  if(exists($attribs{'transcript_id'}->[0]) && exists($attribs{'gene_id'}->[0])){
-    if(!exists($all_genes{$attribs{'transcript_id'}->[0]})){
-        $all_genes{$attribs{'transcript_id'}->[0]} = $attribs{'gene_id'}->[0];
+  if(exists(\$attribs{'transcript_id'}->[0]) && exists(\$attribs{'gene_id'}->[0])){
+    if(!exists(\$all_genes{\$attribs{'transcript_id'}->[0]})){
+        \$all_genes{\$attribs{'transcript_id'}->[0]} = \$attribs{'gene_id'}->[0];
     }
   } 
 }
@@ -8152,77 +8190,77 @@ while(<IN>){
 my %gene_exp;
 my %gene_length;
 my %samples;
-my $ki_fh = IO::File->new($transcript_matrix_in, 'r');
-my $header = '';
-my $h = 0;
-while (my $ki_line = $ki_fh->getline) {
-  $h++;
-  chomp($ki_line);
-  my @ki_entry = split("\\t", $ki_line);
-  my $s = 0;
-  if ($h == 1){
-    $header = $ki_line;
-    my $first_col = shift @ki_entry;
-    my $second_col = shift @ki_entry;
-    foreach my $sample (@ki_entry){
-      $s++;
-      $samples{$s}{name} = $sample;
+my \$ki_fh = IO::File->new(\$transcript_matrix_in, 'r');
+my \$header = '';
+my \$h = 0;
+while (my \$ki_line = \$ki_fh->getline) {
+  \$h++;
+  chomp(\$ki_line);
+  my @ki_entry = split("\\t", \$ki_line);
+  my \$s = 0;
+  if (\$h == 1){
+    \$header = \$ki_line;
+    my \$first_col = shift @ki_entry;
+    my \$second_col = shift @ki_entry;
+    foreach my \$sample (@ki_entry){
+      \$s++;
+      \$samples{\$s}{name} = \$sample;
     }
     next;
   }
-  my $trans_id = shift @ki_entry;
-  my $length = shift @ki_entry;
-  my $gene_id;
-  if ($all_genes{$trans_id}){
-    $gene_id = $all_genes{$trans_id};
-  }elsif($trans_id =~ /ERCC/){
-    $gene_id = $trans_id;
+  my \$trans_id = shift @ki_entry;
+  my \$length = shift @ki_entry;
+  my \$gene_id;
+  if (\$all_genes{\$trans_id}){
+    \$gene_id = \$all_genes{\$trans_id};
+  }elsif(\$trans_id =~ /ERCC/){
+    \$gene_id = \$trans_id;
   }else{
-    print "\\n\\nCould not identify gene id from trans id: $trans_id\\n\\n";
+    print "\\n\\nCould not identify gene id from trans id: \$trans_id\\n\\n";
   }
 
-  $s = 0;
-  foreach my $value (@ki_entry){
-    $s++;
-    $gene_exp{$gene_id}{$s} += $value;
+  \$s = 0;
+  foreach my \$value (@ki_entry){
+    \$s++;
+    \$gene_exp{\$gene_id}{\$s} += \$value;
   }
-  if ($gene_length{$gene_id}){
-    $gene_length{$gene_id} = $length if ($length > $gene_length{$gene_id});
+  if (\$gene_length{\$gene_id}){
+    \$gene_length{\$gene_id} = \$length if (\$length > \$gene_length{\$gene_id});
   }else{
-    $gene_length{$gene_id} = $length;
+    \$gene_length{\$gene_id} = \$length;
   }
 
 }
-$ki_fh->close;
+\$ki_fh->close;
 
-my $ko_fh = IO::File->new($transcript_matrix_out, 'w');
-unless ($ko_fh) { die('Failed to open file: '. $transcript_matrix_out); }
+my \$ko_fh = IO::File->new(\$transcript_matrix_out, 'w');
+unless (\$ko_fh) { die('Failed to open file: '. \$transcript_matrix_out); }
 
-print $ko_fh "$header\\n";
-foreach my $gene_id (sort {$a cmp $b} keys %gene_exp){
-  print $ko_fh "$gene_id\\t$gene_length{$gene_id}\\t";
+print \$ko_fh "\$header\\n";
+foreach my \$gene_id (sort {\$a cmp \$b} keys %gene_exp){
+  print \$ko_fh "\$gene_id\\t\$gene_length{\$gene_id}\\t";
   my @vals;
-  foreach my $s (sort {$a <=> $b} keys %samples){
-     push(@vals, $gene_exp{$gene_id}{$s});
+  foreach my \$s (sort {\$a <=> \$b} keys %samples){
+     push(@vals, \$gene_exp{\$gene_id}{\$s});
   }
-  my $val_string = join("\\t", @vals);
-  print $ko_fh "$val_string\\n";
+  my \$val_string = join("\\t", @vals);
+  print \$ko_fh "\$val_string\\n";
 }
 
 
-$ko_fh->close;
-if (checkFile("!{outDir}")){
-	rename ("!{outDir}", "!{newoutDir}");
+\$ko_fh->close;
+if (checkFile("${outDir}")){
+	rename ("${outDir}", "${newoutDir}");
 }
 
 sub checkFile {
-    my ($file) = @_;
-    print "$file\\n";
-    return 1 if ( -e $file );
+    my (\$file) = @_;
+    print "\$file\\n";
+    return 1 if ( -e \$file );
     return 0;
 }
 
-'''
+"""
 }
 
 //* params.gtf =  ""  //* @input
@@ -8242,47 +8280,49 @@ input:
 output:
  path "*.tsv"  ,emit:g268_47_outputFile00_g304_42 
 
-shell:
-'''
+disk 1000.GB 
+
+script:
+"""
 #!/usr/bin/env perl
 use Data::Dumper;
 use strict;
 
 ### Parse gtf file
-my $gtf_file = "!{gtf}";
-open(IN, "<$gtf_file") or die "Can't open $gtf_file.\\n";
+my \$gtf_file = "${gtf}";
+open(IN, "<\$gtf_file") or die "Can't open \$gtf_file.\\n";
 my %all_genes; # save gene_id of transcript_id
 my %all_trans; # map transcript_id of genes
 while(<IN>){
   next if(/^##/); #ignore header
   chomp;
   my %attribs = ();
-  my ($chr, $source, $type, $start, $end, $score,
-    $strand, $phase, $attributes) = split("\\t");
-  my @add_attributes = split(";", $attributes);
+  my (\$chr, \$source, \$type, \$start, \$end, \$score,
+    \$strand, \$phase, \$attributes) = split("\\t");
+  my @add_attributes = split(";", \$attributes);
   # store ids and additional information in second hash
-  foreach my $attr ( @add_attributes ) {
-     next unless $attr =~ /^\\s*(.+)\\s(.+)$/;
-     my $c_type  = $1;
-     my $c_value = $2;
-     $c_value =~ s/\\"//g;
-     if($c_type  && $c_value){
-       if(!exists($attribs{$c_type})){
-         $attribs{$c_type} = [];
+  foreach my \$attr ( @add_attributes ) {
+     next unless \$attr =~ /^\\s*(.+)\\s(.+)\$/;
+     my \$c_type  = \$1;
+     my \$c_value = \$2;
+     \$c_value =~ s/\\"//g;
+     if(\$c_type  && \$c_value){
+       if(!exists(\$attribs{\$c_type})){
+         \$attribs{\$c_type} = [];
        }
-       push(@{ $attribs{$c_type} }, $c_value);
+       push(@{ \$attribs{\$c_type} }, \$c_value);
      }
   }
   #work with the information from the two hashes...
-  if(exists($attribs{'transcript_id'}->[0]) && exists($attribs{'gene_id'}->[0])){
-    if(!exists($all_genes{$attribs{'transcript_id'}->[0]})){
-        $all_genes{$attribs{'transcript_id'}->[0]} = $attribs{'gene_id'}->[0];
+  if(exists(\$attribs{'transcript_id'}->[0]) && exists(\$attribs{'gene_id'}->[0])){
+    if(!exists(\$all_genes{\$attribs{'transcript_id'}->[0]})){
+        \$all_genes{\$attribs{'transcript_id'}->[0]} = \$attribs{'gene_id'}->[0];
     }
-    if(!exists($all_trans{$attribs{'gene_id'}->[0]})){
-        $all_trans{$attribs{'gene_id'}->[0]} = $attribs{'transcript_id'}->[0];
+    if(!exists(\$all_trans{\$attribs{'gene_id'}->[0]})){
+        \$all_trans{\$attribs{'gene_id'}->[0]} = \$attribs{'transcript_id'}->[0];
     } else {
-    	if (index($all_trans{$attribs{'gene_id'}->[0]}, $attribs{'transcript_id'}->[0]) == -1) {
-			$all_trans{$attribs{'gene_id'}->[0]} = $all_trans{$attribs{'gene_id'}->[0]} . "," .$attribs{'transcript_id'}->[0];
+    	if (index(\$all_trans{\$attribs{'gene_id'}->[0]}, \$attribs{'transcript_id'}->[0]) == -1) {
+			\$all_trans{\$attribs{'gene_id'}->[0]} = \$all_trans{\$attribs{'gene_id'}->[0]} . "," .\$attribs{'transcript_id'}->[0];
 		}
     	
     }
@@ -8301,65 +8341,65 @@ my %tf = (
         tpm => 3
     );
 
-my $indir = $ENV{'PWD'};
-my $outdir = $ENV{'PWD'};
+my \$indir = \$ENV{'PWD'};
+my \$outdir = \$ENV{'PWD'};
 
 my @gene_iso_ar = ("genes","isoforms");
 my @tpm_fpkm_expectedCount_ar = ("expected_count", "tpm");
-for(my $l = 0; $l <= $#gene_iso_ar; $l++) {
-    my $gene_iso = $gene_iso_ar[$l];
-    for(my $ll = 0; $ll <= $#tpm_fpkm_expectedCount_ar; $ll++) {
-        my $tpm_fpkm_expectedCount = $tpm_fpkm_expectedCount_ar[$ll];
+for(my \$l = 0; \$l <= \$#gene_iso_ar; \$l++) {
+    my \$gene_iso = \$gene_iso_ar[\$l];
+    for(my \$ll = 0; \$ll <= \$#tpm_fpkm_expectedCount_ar; \$ll++) {
+        my \$tpm_fpkm_expectedCount = \$tpm_fpkm_expectedCount_ar[\$ll];
 
-        opendir D, $indir or die "Could not open $indir\\n";
-        my @alndirs = sort { $a cmp $b } grep /^genes_salmon_/, readdir(D);
+        opendir D, \$indir or die "Could not open \$indir\\n";
+        my @alndirs = sort { \$a cmp \$b } grep /^genes_salmon_/, readdir(D);
         closedir D;
     
         my @a=();
         my %b=();
         my %c=();
-        my $i=0;
-        foreach my $d (@alndirs){ 
-            my $dir = "${indir}/$d";
-            print $d."\\n";
-            my $libname=$d;
-            $libname=~s/genes_salmon_//;
-            $i++;
-            $a[$i]=$libname;
-            open IN,"${dir}/abundance_${gene_iso}.tsv";
-            $_=<IN>;
+        my \$i=0;
+        foreach my \$d (@alndirs){ 
+            my \$dir = "\${indir}/\$d";
+            print \$d."\\n";
+            my \$libname=\$d;
+            \$libname=~s/genes_salmon_//;
+            \$i++;
+            \$a[\$i]=\$libname;
+            open IN,"\${dir}/abundance_\${gene_iso}.tsv";
+            \$_=<IN>;
             while(<IN>)
             {
                 my @v=split; 
-                # $v[0] -> transcript_id
-                # $all_genes{$v[0]} -> $gene_id
-                if ($gene_iso eq "isoforms"){
-                	$c{$v[0]}=$all_genes{$v[0]};
-                } elsif ($gene_iso eq "genes"){
-                	$c{$v[0]}=$all_trans{$v[0]};
+                # \$v[0] -> transcript_id
+                # \$all_genes{\$v[0]} -> \$gene_id
+                if (\$gene_iso eq "isoforms"){
+                	\$c{\$v[0]}=\$all_genes{\$v[0]};
+                } elsif (\$gene_iso eq "genes"){
+                	\$c{\$v[0]}=\$all_trans{\$v[0]};
                 } 
-                $b{$v[0]}{$i}=$v[$tf{$tpm_fpkm_expectedCount}];
+                \$b{\$v[0]}{\$i}=\$v[\$tf{\$tpm_fpkm_expectedCount}];
                  
             }
             close IN;
         }
-        my $outfile="${indir}/"."$gene_iso"."_expression_"."$tpm_fpkm_expectedCount".".tsv";
-        open OUT, ">$outfile";
-        if ($gene_iso ne "isoforms") {
+        my \$outfile="\${indir}/"."\$gene_iso"."_expression_"."\$tpm_fpkm_expectedCount".".tsv";
+        open OUT, ">\$outfile";
+        if (\$gene_iso ne "isoforms") {
             print OUT "gene\\ttranscript";
         } else {
             print OUT "transcript\\tgene";
         }
     
-        for(my $j=1;$j<=$i;$j++) {
-            print OUT "\\t$a[$j]";
+        for(my \$j=1;\$j<=\$i;\$j++) {
+            print OUT "\\t\$a[\$j]";
         }
         print OUT "\\n";
     
-        foreach my $key (keys %b) {
-            print OUT "$key\\t$c{$key}";
-            for(my $j=1;$j<=$i;$j++){
-                print OUT "\\t$b{$key}{$j}";
+        foreach my \$key (keys %b) {
+            print OUT "\$key\\t\$c{\$key}";
+            for(my \$j=1;\$j<=\$i;\$j++){
+                print OUT "\\t\$b{\$key}{\$j}";
             }
             print OUT "\\n";
         }
@@ -8367,7 +8407,7 @@ for(my $l = 0; $l <= $#gene_iso_ar; $l++) {
     }
 }
 
-'''
+"""
 }
 
 //* params.pdfbox_path =  ""  //* @input
@@ -8389,7 +8429,7 @@ output:
  path "*_metrics"  ,emit:g274_121_outputFileOut00_g274_82 
  path "results/*.pdf"  ,emit:g274_121_outputFilePdf12_g274_82 
 
-container 'quay.io/viascientific/picard:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/viascientific/picard:1.0" }"
 
 when:
 (params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
@@ -8416,8 +8456,8 @@ output:
  path "*.tsv"  ,emit:g274_82_outputFileTSV00 
  path "results/*.pdf"  ,emit:g274_82_outputFilePdf11 
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 use List::Util qw[min max];
 use strict;
@@ -8428,54 +8468,54 @@ use Data::Dumper;
 
 runCommand("mkdir results && mv *.pdf results/. ");
 
-my $indir = $ENV{'PWD'};
-my $outd = $ENV{'PWD'};
+my \$indir = \$ENV{'PWD'};
+my \$outd = \$ENV{'PWD'};
 my @files = ();
 my @outtypes = ("CollectRnaSeqMetrics", "alignment_summary_metrics", "base_distribution_by_cycle_metrics", "insert_size_metrics", "quality_by_cycle_metrics", "quality_distribution_metrics" );
 
-foreach my $outtype (@outtypes)
+foreach my \$outtype (@outtypes)
 {
-my $ext="_multiple.out";
-$ext.=".$outtype" if ($outtype ne "CollectRnaSeqMetrics");
-@files = <$indir/*$ext>;
+my \$ext="_multiple.out";
+\$ext.=".\$outtype" if (\$outtype ne "CollectRnaSeqMetrics");
+@files = <\$indir/*\$ext>;
 
 my @rowheaders=();
 my @libs=();
 my %metricvals=();
 my %histvals=();
 
-my $pdffile="";
-my $libname="";
-foreach my $d (@files){
-  my $libname=basename($d, $ext);
-  print $libname."\\n";
-  push(@libs, $libname); 
-  getMetricVals($d, $libname, \\%metricvals, \\%histvals, \\@rowheaders);
+my \$pdffile="";
+my \$libname="";
+foreach my \$d (@files){
+  my \$libname=basename(\$d, \$ext);
+  print \$libname."\\n";
+  push(@libs, \$libname); 
+  getMetricVals(\$d, \$libname, \\%metricvals, \\%histvals, \\@rowheaders);
 }
 
-my $sizemetrics = keys %metricvals;
-write_results("$outd/$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if ($sizemetrics>0);
-my $sizehist = keys %histvals;
-write_results("$outd/$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if ($sizehist>0);
+my \$sizemetrics = keys %metricvals;
+write_results("\$outd/\$outtype.stats.tsv", \\@libs,\\%metricvals, \\@rowheaders, "metric") if (\$sizemetrics>0);
+my \$sizehist = keys %histvals;
+write_results("\$outd/\$outtype.hist.tsv", \\@libs,\\%histvals, "none", "nt") if (\$sizehist>0);
 
 }
 
 sub write_results
 {
-  my ($outfile, $libs, $vals, $rowheaders, $name )=@_;
-  open(OUT, ">$outfile");
-  print OUT "$name\\t".join("\\t", @{$libs})."\\n";
-  my $size=0;
-  $size=scalar(@{${$vals}{${$libs}[0]}}) if(exists ${$libs}[0] and exists ${$vals}{${$libs}[0]} );
+  my (\$outfile, \$libs, \$vals, \$rowheaders, \$name )=@_;
+  open(OUT, ">\$outfile");
+  print OUT "\$name\\t".join("\\t", @{\$libs})."\\n";
+  my \$size=0;
+  \$size=scalar(@{\${\$vals}{\${\$libs}[0]}}) if(exists \${\$libs}[0] and exists \${\$vals}{\${\$libs}[0]} );
   
-  for (my $i=0; $i<$size;$i++)
+  for (my \$i=0; \$i<\$size;\$i++)
   { 
-    my $rowname=$i;
-    $rowname = ${$rowheaders}[$i] if ($name=~/metric/);
-    print OUT $rowname;
-    foreach my $lib (@{$libs})
+    my \$rowname=\$i;
+    \$rowname = \${\$rowheaders}[\$i] if (\$name=~/metric/);
+    print OUT \$rowname;
+    foreach my \$lib (@{\$libs})
     {
-      print OUT "\\t".${${$vals}{$lib}}[$i];
+      print OUT "\\t".\${\${\$vals}{\$lib}}[\$i];
     } 
     print OUT "\\n";
   }
@@ -8483,27 +8523,27 @@ sub write_results
 }
 
 sub getMetricVals{
-  my ($filename, $libname, $metricvals, $histvals,$rowheaders)=@_;
-  if (-e $filename){
-     my $nextisheader=0;
-     my $nextisvals=0;
-     my $nexthist=0;
-     open(IN, $filename);
-     while(my $line=<IN>)
+  my (\$filename, \$libname, \$metricvals, \$histvals,\$rowheaders)=@_;
+  if (-e \$filename){
+     my \$nextisheader=0;
+     my \$nextisvals=0;
+     my \$nexthist=0;
+     open(IN, \$filename);
+     while(my \$line=<IN>)
      {
-       chomp($line);
-       @{$rowheaders}=split(/\\t/, $line) if ($nextisheader && !scalar(@{$rowheaders})); 
-       if ($nextisvals) {
-         @{${$metricvals}{$libname}}=split(/\\t/, $line);
-         $nextisvals=0;
+       chomp(\$line);
+       @{\$rowheaders}=split(/\\t/, \$line) if (\$nextisheader && !scalar(@{\$rowheaders})); 
+       if (\$nextisvals) {
+         @{\${\$metricvals}{\$libname}}=split(/\\t/, \$line);
+         \$nextisvals=0;
        }
-       if($nexthist){
-          my @vals=split(/[\\s\\t]+/,$line); 
-          push(@{${$histvals}{$libname}}, $vals[1]) if (exists $vals[1]);
+       if(\$nexthist){
+          my @vals=split(/[\\s\\t]+/,\$line); 
+          push(@{\${\$histvals}{\$libname}}, \$vals[1]) if (exists \$vals[1]);
        }
-       $nextisvals=1 if ($nextisheader); $nextisheader=0;
-       $nextisheader=1 if ($line=~/METRICS CLASS/);
-       $nexthist=1 if ($line=~/normalized_position/);
+       \$nextisvals=1 if (\$nextisheader); \$nextisheader=0;
+       \$nextisheader=1 if (\$line=~/METRICS CLASS/);
+       \$nexthist=1 if (\$line=~/normalized_position/);
      } 
   }
   
@@ -8511,15 +8551,15 @@ sub getMetricVals{
 
 
 sub runCommand {
-	my ($com) = @_;
-	if ($com eq ""){
+	my (\$com) = @_;
+	if (\$com eq ""){
 		return "";
     }
-    my $error = system(@_);
-	if   ($error) { die "Command failed: $error $com\\n"; }
-    else          { print "Command successful: $com\\n"; }
+    my \$error = system(@_);
+	if   (\$error) { die "Command failed: \$error \$com\\n"; }
+    else          { print "Command successful: \$com\\n"; }
 }
-'''
+"""
 
 }
 
@@ -8572,7 +8612,7 @@ input:
  tuple val(name), file(bam)
 
 output:
- tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g274_143_bam_bai00_g274_142 
+ tuple val(name), file("bam/*.bam"), file("bam/*.bam.bai")  ,emit:g274_143_bam_bai00_g274_134 
 
 when:
 params.run_BigWig_Conversion == "yes" || params.run_RSeQC == "yes"
@@ -8592,6 +8632,57 @@ $runSamtools
 mkdir -p bam
 mv ${name}_sorted.bam ${name}_sorted.bam.bai bam/.
 """
+}
+
+
+
+//* autofill
+if ($HOSTNAME == "default"){
+    $CPU  = 1
+    $MEMORY = 30
+}
+//* platform
+//* platform
+//* autofill
+
+process BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter {
+
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_salmon/$filename"}
+input:
+ tuple val(name), file(bam), file(bai)
+ path genomeSizes
+
+output:
+ path "*.bw" ,optional:true  ,emit:g274_142_outputFileBw00 
+ path "publish/*.bw" ,optional:true  ,emit:g274_142_publishBw10_g274_145 
+
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1" }"
+
+when:
+params.run_BigWig_Conversion == "yes"
+
+script:
+nameAll = bam.toString()
+if (nameAll.contains('_sorted.bam')) {
+    runSamtools = ""
+    nameFinal = nameAll
+} else {
+    runSamtools = "mv $bam ${name}_sorted.bam "
+    nameFinal = "${name}_sorted.bam"
+}
+deeptools_parameters = params.BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.deeptools_parameters
+visualize_bigwig_in_reports = params.BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
+
+"""
+$runSamtools
+bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
+
+if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
+	mkdir -p publish
+	mv ${name}.bw publish/.
+fi
+"""
+
 }
 
 //* params.bed =  ""  //* @input
@@ -8615,7 +8706,7 @@ input:
 output:
  path "*"  ,emit:g274_134_outputFileOut00 
 
-container 'quay.io/viascientific/rseqc:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/viascientific/rseqc:1.0" }"
 
 when:
 (params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
@@ -8670,57 +8761,6 @@ if [ -e stdout.txt ] ; then mv stdout.txt ${name}_stdout.txt; fi
 }
 
 
-
-//* autofill
-if ($HOSTNAME == "default"){
-    $CPU  = 1
-    $MEMORY = 30
-}
-//* platform
-//* platform
-//* autofill
-
-process BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter {
-
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.bw$/) "bigwig_salmon/$filename"}
-input:
- tuple val(name), file(bam), file(bai)
- path genomeSizes
-
-output:
- path "*.bw" ,optional:true  ,emit:g274_142_outputFileBw00 
- path "publish/*.bw" ,optional:true  ,emit:g274_142_publishBw10_g274_145 
-
-container 'quay.io/biocontainers/deeptools:3.5.4--pyhdfd78af_1'
-
-when:
-params.run_BigWig_Conversion == "yes"
-
-script:
-nameAll = bam.toString()
-if (nameAll.contains('_sorted.bam')) {
-    runSamtools = ""
-    nameFinal = nameAll
-} else {
-    runSamtools = "mv $bam ${name}_sorted.bam "
-    nameFinal = "${name}_sorted.bam"
-}
-deeptools_parameters = params.BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.deeptools_parameters
-visualize_bigwig_in_reports = params.BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.visualize_bigwig_in_reports
-
-"""
-$runSamtools
-bamCoverage ${deeptools_parameters}  -b ${nameFinal} -o ${name}.bw 
-
-if [ "${visualize_bigwig_in_reports}" == "yes" ]; then
-	mkdir -p publish
-	mv ${name}.bw publish/.
-fi
-"""
-
-}
-
-
 process BAM_Analysis_Module_Salmon_Genome_Browser {
 
 publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "genome_browser_salmon/$filename"}
@@ -8731,7 +8771,7 @@ input:
 output:
  path "*"  ,emit:g274_145_bigWig_file00 
 
-container 'quay.io/viascientific/python-basics:3.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/viascientific/python-basics:3.0" }"
 
 when:
 (bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
@@ -9305,11 +9345,12 @@ input:
  val paired
  each run_params
  path gtf
+ path saf
 
 output:
  path "*"  ,emit:g276_1_outputFileTSV00_g276_2 
 
-container 'quay.io/biocontainers/subread:1.6.4--h84994c4_1'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/subread:1.6.4--h84994c4_1" : "quay.io/viascientific/subread:1.6.4--h84994c4_1" }"
 
 script:
 pairText = ""
@@ -9319,9 +9360,12 @@ if (paired == "pair"){
 
 run_name = run_params["run_name"] 
 run_parameters = run_params["run_parameters"] 
+// The default annotation file is the GTF file. However, if a SAF file is provided, it will be used as the annotation file instead.
+annotationText = saf.name.startsWith('NO_FILE') ? "-a ${gtf} -F GTF" : "-a ${saf} -F SAF"
+
 
 """
-featureCounts ${pairText} ${run_parameters} -a ${gtf} -o ${name}@${run_name}@fCounts.txt ${bam}
+featureCounts ${pairText} ${run_parameters} ${annotationText} -o ${name}@${run_name}@fCounts.txt ${bam}
 ## remove first line
 sed -i '1d' ${name}@${run_name}@fCounts.txt
 
@@ -9344,65 +9388,65 @@ output:
  path "*_featureCounts.tsv"  ,emit:g276_2_outputFile00_g305_42 
  path "*_featureCounts.sum.tsv"  ,emit:g276_2_outFileTSV11 
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 
 # Step 1: Merge count files
 my %tf = ( expected_count => 6 );
 my @run_name=();
-chomp(my $contents = `ls *@fCounts.txt`);
-my @files = split(/[\\n]+/, $contents);
-foreach my $file (@files){
-    $file=~/(.*)\\@(.*)\\@fCounts\\.txt/;
-    my $runname = $2;
-    push(@run_name, $runname) unless grep{$_ eq $runname} @run_name;
+chomp(my \$contents = `ls *@fCounts.txt`);
+my @files = split(/[\\n]+/, \$contents);
+foreach my \$file (@files){
+    \$file=~/(.*)\\@(.*)\\@fCounts\\.txt/;
+    my \$runname = \$2;
+    push(@run_name, \$runname) unless grep{\$_ eq \$runname} @run_name;
 }
 
 
 my @expectedCount_ar = ("expected_count");
-for($l = 0; $l <= $#run_name; $l++) {
-    my $runName = $run_name[$l];
-    for($ll = 0; $ll <= $#expectedCount_ar; $ll++) {
-        my $expectedCount = $expectedCount_ar[$ll];
+for(\$l = 0; \$l <= \$#run_name; \$l++) {
+    my \$runName = \$run_name[\$l];
+    for(\$ll = 0; \$ll <= \$#expectedCount_ar; \$ll++) {
+        my \$expectedCount = \$expectedCount_ar[\$ll];
     
         my @a=();
         my %b=();
         my %c=();
-        my $i=0;
-        chomp(my $contents = `ls *\\@${runName}\\@fCounts.txt`);
-        my @files = split(/[\\n]+/, $contents);
-        foreach my $file (@files){
-        $i++;
-        $file=~/(.*)\\@${runName}\\@fCounts\\.txt/;
-        my $libname = $1; 
-        $a[$i]=$libname;
-        open IN, $file;
-            $_=<IN>;
+        my \$i=0;
+        chomp(my \$contents = `ls *\\@\${runName}\\@fCounts.txt`);
+        my @files = split(/[\\n]+/, \$contents);
+        foreach my \$file (@files){
+        \$i++;
+        \$file=~/(.*)\\@\${runName}\\@fCounts\\.txt/;
+        my \$libname = \$1; 
+        \$a[\$i]=\$libname;
+        open IN, \$file;
+            \$_=<IN>;
             while(<IN>){
                 my @v=split; 
-                $b{$v[0]}{$i}=$v[$tf{$expectedCount}];
-                $c{$v[0]}=$v[5]; #length column
+                \$b{\$v[0]}{\$i}=\$v[\$tf{\$expectedCount}];
+                \$c{\$v[0]}=\$v[5]; #length column
             }
             close IN;
         }
-        my $outfile="$runName"."_featureCounts.tsv";
-        open OUT, ">$outfile";
-        if ($runName eq "transcript_id") {
+        my \$outfile="\$runName"."_featureCounts.tsv";
+        open OUT, ">\$outfile";
+        if (\$runName eq "transcript_id") {
             print OUT "transcript\tlength";
         } else {
             print OUT "gene\tlength";
         }
     
-        for(my $j=1;$j<=$i;$j++) {
-            print OUT "\t$a[$j]";
+        for(my \$j=1;\$j<=\$i;\$j++) {
+            print OUT "\t\$a[\$j]";
         }
         print OUT "\n";
     
-        foreach my $key (keys %b) {
-            print OUT "$key\t$c{$key}";
-            for(my $j=1;$j<=$i;$j++){
-                print OUT "\t$b{$key}{$j}";
+        foreach my \$key (keys %b) {
+            print OUT "\$key\t\$c{\$key}";
+            for(my \$j=1;\$j<=\$i;\$j++){
+                print OUT "\t\$b{\$key}{\$j}";
             }
             print OUT "\n";
         }
@@ -9415,45 +9459,45 @@ for($l = 0; $l <= $#run_name; $l++) {
 	
 
 # Step 2: Merge summary files
-for($l = 0; $l <= $#run_name; $l++) {
-    my $runName = $run_name[$l];
+for(\$l = 0; \$l <= \$#run_name; \$l++) {
+    my \$runName = \$run_name[\$l];
     my @a=();
     my %b=();
-    my $i=0;
-    chomp(my $contents = `ls *\\@${runName}\\@fCounts.txt.summary`);
-    my @files = split(/[\\n]+/, $contents);
-    foreach my $file (@files){
-        $i++;
-        $file=~/(.*)\\@${runName}\\@fCounts\\.txt\\.summary/;
-        my $libname = $1; 
-        $a[$i]=$libname;
-        open IN, $file;
-        $_=<IN>;
+    my \$i=0;
+    chomp(my \$contents = `ls *\\@\${runName}\\@fCounts.txt.summary`);
+    my @files = split(/[\\n]+/, \$contents);
+    foreach my \$file (@files){
+        \$i++;
+        \$file=~/(.*)\\@\${runName}\\@fCounts\\.txt\\.summary/;
+        my \$libname = \$1; 
+        \$a[\$i]=\$libname;
+        open IN, \$file;
+        \$_=<IN>;
         while(<IN>){
             my @v=split; 
-            $b{$v[0]}{$i}=$v[1];
+            \$b{\$v[0]}{\$i}=\$v[1];
         }
         close IN;
     }
-    my $outfile="$runName"."_featureCounts.sum.tsv";
-    open OUT, ">$outfile";
+    my \$outfile="\$runName"."_featureCounts.sum.tsv";
+    open OUT, ">\$outfile";
     print OUT "criteria";
-    for(my $j=1;$j<=$i;$j++) {
-        print OUT "\t$a[$j]";
+    for(my \$j=1;\$j<=\$i;\$j++) {
+        print OUT "\t\$a[\$j]";
     }
     print OUT "\n";
     
-    foreach my $key (keys %b) {
-        print OUT "$key";
-        for(my $j=1;$j<=$i;$j++){
-            print OUT "\t$b{$key}{$j}";
+    foreach my \$key (keys %b) {
+        print OUT "\$key";
+        for(my \$j=1;\$j<=\$i;\$j++){
+            print OUT "\t\$b{\$key}{\$j}";
         }
         print OUT "\n";
     }
     close OUT;
 }
 
-'''
+"""
 }
 
 //* params.salmon_index =  ""  //* @input
@@ -9485,7 +9529,7 @@ input:
 output:
  path "salmon_${name}"  ,emit:g276_9_outputDir00_g276_14 
 
-container 'quay.io/viascientific/salmon:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/viascientific/salmon:1.0" }"
 
 when:
 runSalmonBamCount == "yes"
@@ -9518,7 +9562,7 @@ fi
 //* autofill
 if ($HOSTNAME == "default"){
     $CPU  = 1
-    $MEMORY = 12
+    $MEMORY = 24
 }
 //* platform
 //* platform
@@ -9527,6 +9571,7 @@ if ($HOSTNAME == "default"){
 process MultiQC {
 
 publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /multiqc_report.html$/) "multiqc/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*$/) "multiqc_data/$filename"}
 input:
  path "rsem/*"
  path "star/*"
@@ -9542,14 +9587,21 @@ input:
 
 output:
  path "multiqc_report.html" ,optional:true  ,emit:g_177_outputHTML00 
+ path "*" ,optional:true  ,emit:g_177_outputDir11 
 
-container 'quay.io/biocontainers/multiqc:1.21--pyhdfd78af_0'
+disk 1000.GB 
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/multiqc:1.25.2--pyhdfd78af_0" : "quay.io/viascientific/multiqc:1.25.2--pyhdfd78af_0" }"
+
 
 script:
 multiqc_parameters = params.MultiQC.multiqc_parameters
+plots_flat_numseries = params.MultiQC.plots_flat_numseries
+
 """
-multiqc ${multiqc_parameters}  -d -dd 2 .
+multiqc ${multiqc_parameters}  -d -dd 2 --cl-config "plots_flat_numseries: ${plots_flat_numseries}" .
+
 """
+
 
 }
 
@@ -9569,44 +9621,44 @@ input:
 output:
  path newoutDir  ,emit:g276_14_outputDir00_g276_15 
 
-shell:
+script:
 newoutDir = "genes_" + outDir
-'''
+"""
 #!/usr/bin/env perl
 use strict;
 use Getopt::Long;
 use IO::File;
 use Data::Dumper;
 
-my $gtf_file = "!{gtf}";
-my $transcript_matrix_in = "!{outDir}/abundance_isoforms.tsv";
-my $transcript_matrix_out = "!{outDir}/abundance_genes.tsv";
-open(IN, "<$gtf_file") or die "Can't open $gtf_file.\\n";
+my \$gtf_file = "${gtf}";
+my \$transcript_matrix_in = "${outDir}/abundance_isoforms.tsv";
+my \$transcript_matrix_out = "${outDir}/abundance_genes.tsv";
+open(IN, "<\$gtf_file") or die "Can't open \$gtf_file.\\n";
 my %all_genes; # save gene_id of transcript_id
 while(<IN>){
   next if(/^##/); #ignore header
   chomp;
   my %attribs = ();
-  my ($chr, $source, $type, $start, $end, $score,
-    $strand, $phase, $attributes) = split("\\t");
-  my @add_attributes = split(";", $attributes);
+  my (\$chr, \$source, \$type, \$start, \$end, \$score,
+    \$strand, \$phase, \$attributes) = split("\\t");
+  my @add_attributes = split(";", \$attributes);
   # store ids and additional information in second hash
-  foreach my $attr ( @add_attributes ) {
-     next unless $attr =~ /^\\s*(.+)\\s(.+)$/;
-     my $c_type  = $1;
-     my $c_value = $2;
-     $c_value =~ s/\\"//g;
-     if($c_type  && $c_value){
-       if(!exists($attribs{$c_type})){
-         $attribs{$c_type} = [];
+  foreach my \$attr ( @add_attributes ) {
+     next unless \$attr =~ /^\\s*(.+)\\s(.+)\$/;
+     my \$c_type  = \$1;
+     my \$c_value = \$2;
+     \$c_value =~ s/\\"//g;
+     if(\$c_type  && \$c_value){
+       if(!exists(\$attribs{\$c_type})){
+         \$attribs{\$c_type} = [];
        }
-       push(@{ $attribs{$c_type} }, $c_value);
+       push(@{ \$attribs{\$c_type} }, \$c_value);
      }
   }
   #work with the information from the two hashes...
-  if(exists($attribs{'transcript_id'}->[0]) && exists($attribs{'gene_id'}->[0])){
-    if(!exists($all_genes{$attribs{'transcript_id'}->[0]})){
-        $all_genes{$attribs{'transcript_id'}->[0]} = $attribs{'gene_id'}->[0];
+  if(exists(\$attribs{'transcript_id'}->[0]) && exists(\$attribs{'gene_id'}->[0])){
+    if(!exists(\$all_genes{\$attribs{'transcript_id'}->[0]})){
+        \$all_genes{\$attribs{'transcript_id'}->[0]} = \$attribs{'gene_id'}->[0];
     }
   } 
 }
@@ -9618,77 +9670,77 @@ while(<IN>){
 my %gene_exp;
 my %gene_length;
 my %samples;
-my $ki_fh = IO::File->new($transcript_matrix_in, 'r');
-my $header = '';
-my $h = 0;
-while (my $ki_line = $ki_fh->getline) {
-  $h++;
-  chomp($ki_line);
-  my @ki_entry = split("\\t", $ki_line);
-  my $s = 0;
-  if ($h == 1){
-    $header = $ki_line;
-    my $first_col = shift @ki_entry;
-    my $second_col = shift @ki_entry;
-    foreach my $sample (@ki_entry){
-      $s++;
-      $samples{$s}{name} = $sample;
+my \$ki_fh = IO::File->new(\$transcript_matrix_in, 'r');
+my \$header = '';
+my \$h = 0;
+while (my \$ki_line = \$ki_fh->getline) {
+  \$h++;
+  chomp(\$ki_line);
+  my @ki_entry = split("\\t", \$ki_line);
+  my \$s = 0;
+  if (\$h == 1){
+    \$header = \$ki_line;
+    my \$first_col = shift @ki_entry;
+    my \$second_col = shift @ki_entry;
+    foreach my \$sample (@ki_entry){
+      \$s++;
+      \$samples{\$s}{name} = \$sample;
     }
     next;
   }
-  my $trans_id = shift @ki_entry;
-  my $length = shift @ki_entry;
-  my $gene_id;
-  if ($all_genes{$trans_id}){
-    $gene_id = $all_genes{$trans_id};
-  }elsif($trans_id =~ /ERCC/){
-    $gene_id = $trans_id;
+  my \$trans_id = shift @ki_entry;
+  my \$length = shift @ki_entry;
+  my \$gene_id;
+  if (\$all_genes{\$trans_id}){
+    \$gene_id = \$all_genes{\$trans_id};
+  }elsif(\$trans_id =~ /ERCC/){
+    \$gene_id = \$trans_id;
   }else{
-    print "\\n\\nCould not identify gene id from trans id: $trans_id\\n\\n";
+    print "\\n\\nCould not identify gene id from trans id: \$trans_id\\n\\n";
   }
 
-  $s = 0;
-  foreach my $value (@ki_entry){
-    $s++;
-    $gene_exp{$gene_id}{$s} += $value;
+  \$s = 0;
+  foreach my \$value (@ki_entry){
+    \$s++;
+    \$gene_exp{\$gene_id}{\$s} += \$value;
   }
-  if ($gene_length{$gene_id}){
-    $gene_length{$gene_id} = $length if ($length > $gene_length{$gene_id});
+  if (\$gene_length{\$gene_id}){
+    \$gene_length{\$gene_id} = \$length if (\$length > \$gene_length{\$gene_id});
   }else{
-    $gene_length{$gene_id} = $length;
+    \$gene_length{\$gene_id} = \$length;
   }
 
 }
-$ki_fh->close;
+\$ki_fh->close;
 
-my $ko_fh = IO::File->new($transcript_matrix_out, 'w');
-unless ($ko_fh) { die('Failed to open file: '. $transcript_matrix_out); }
+my \$ko_fh = IO::File->new(\$transcript_matrix_out, 'w');
+unless (\$ko_fh) { die('Failed to open file: '. \$transcript_matrix_out); }
 
-print $ko_fh "$header\\n";
-foreach my $gene_id (sort {$a cmp $b} keys %gene_exp){
-  print $ko_fh "$gene_id\\t$gene_length{$gene_id}\\t";
+print \$ko_fh "\$header\\n";
+foreach my \$gene_id (sort {\$a cmp \$b} keys %gene_exp){
+  print \$ko_fh "\$gene_id\\t\$gene_length{\$gene_id}\\t";
   my @vals;
-  foreach my $s (sort {$a <=> $b} keys %samples){
-     push(@vals, $gene_exp{$gene_id}{$s});
+  foreach my \$s (sort {\$a <=> \$b} keys %samples){
+     push(@vals, \$gene_exp{\$gene_id}{\$s});
   }
-  my $val_string = join("\\t", @vals);
-  print $ko_fh "$val_string\\n";
+  my \$val_string = join("\\t", @vals);
+  print \$ko_fh "\$val_string\\n";
 }
 
 
-$ko_fh->close;
-if (checkFile("!{outDir}")){
-	rename ("!{outDir}", "!{newoutDir}");
+\$ko_fh->close;
+if (checkFile("${outDir}")){
+	rename ("${outDir}", "${newoutDir}");
 }
 
 sub checkFile {
-    my ($file) = @_;
-    print "$file\\n";
-    return 1 if ( -e $file );
+    my (\$file) = @_;
+    print "\$file\\n";
+    return 1 if ( -e \$file );
     return 0;
 }
 
-'''
+"""
 }
 
 //* params.gtf =  ""  //* @input
@@ -9708,47 +9760,49 @@ input:
 output:
  path "*.tsv"  ,emit:g276_15_outputFile00_g302_42 
 
-shell:
-'''
+disk 1000.GB 
+
+script:
+"""
 #!/usr/bin/env perl
 use Data::Dumper;
 use strict;
 
 ### Parse gtf file
-my $gtf_file = "!{gtf}";
-open(IN, "<$gtf_file") or die "Can't open $gtf_file.\\n";
+my \$gtf_file = "${gtf}";
+open(IN, "<\$gtf_file") or die "Can't open \$gtf_file.\\n";
 my %all_genes; # save gene_id of transcript_id
 my %all_trans; # map transcript_id of genes
 while(<IN>){
   next if(/^##/); #ignore header
   chomp;
   my %attribs = ();
-  my ($chr, $source, $type, $start, $end, $score,
-    $strand, $phase, $attributes) = split("\\t");
-  my @add_attributes = split(";", $attributes);
+  my (\$chr, \$source, \$type, \$start, \$end, \$score,
+    \$strand, \$phase, \$attributes) = split("\\t");
+  my @add_attributes = split(";", \$attributes);
   # store ids and additional information in second hash
-  foreach my $attr ( @add_attributes ) {
-     next unless $attr =~ /^\\s*(.+)\\s(.+)$/;
-     my $c_type  = $1;
-     my $c_value = $2;
-     $c_value =~ s/\\"//g;
-     if($c_type  && $c_value){
-       if(!exists($attribs{$c_type})){
-         $attribs{$c_type} = [];
+  foreach my \$attr ( @add_attributes ) {
+     next unless \$attr =~ /^\\s*(.+)\\s(.+)\$/;
+     my \$c_type  = \$1;
+     my \$c_value = \$2;
+     \$c_value =~ s/\\"//g;
+     if(\$c_type  && \$c_value){
+       if(!exists(\$attribs{\$c_type})){
+         \$attribs{\$c_type} = [];
        }
-       push(@{ $attribs{$c_type} }, $c_value);
+       push(@{ \$attribs{\$c_type} }, \$c_value);
      }
   }
   #work with the information from the two hashes...
-  if(exists($attribs{'transcript_id'}->[0]) && exists($attribs{'gene_id'}->[0])){
-    if(!exists($all_genes{$attribs{'transcript_id'}->[0]})){
-        $all_genes{$attribs{'transcript_id'}->[0]} = $attribs{'gene_id'}->[0];
+  if(exists(\$attribs{'transcript_id'}->[0]) && exists(\$attribs{'gene_id'}->[0])){
+    if(!exists(\$all_genes{\$attribs{'transcript_id'}->[0]})){
+        \$all_genes{\$attribs{'transcript_id'}->[0]} = \$attribs{'gene_id'}->[0];
     }
-    if(!exists($all_trans{$attribs{'gene_id'}->[0]})){
-        $all_trans{$attribs{'gene_id'}->[0]} = $attribs{'transcript_id'}->[0];
+    if(!exists(\$all_trans{\$attribs{'gene_id'}->[0]})){
+        \$all_trans{\$attribs{'gene_id'}->[0]} = \$attribs{'transcript_id'}->[0];
     } else {
-    	if (index($all_trans{$attribs{'gene_id'}->[0]}, $attribs{'transcript_id'}->[0]) == -1) {
-			$all_trans{$attribs{'gene_id'}->[0]} = $all_trans{$attribs{'gene_id'}->[0]} . "," .$attribs{'transcript_id'}->[0];
+    	if (index(\$all_trans{\$attribs{'gene_id'}->[0]}, \$attribs{'transcript_id'}->[0]) == -1) {
+			\$all_trans{\$attribs{'gene_id'}->[0]} = \$all_trans{\$attribs{'gene_id'}->[0]} . "," .\$attribs{'transcript_id'}->[0];
 		}
     	
     }
@@ -9767,65 +9821,65 @@ my %tf = (
         tpm => 3
     );
 
-my $indir = $ENV{'PWD'};
-my $outdir = $ENV{'PWD'};
+my \$indir = \$ENV{'PWD'};
+my \$outdir = \$ENV{'PWD'};
 
 my @gene_iso_ar = ("genes","isoforms");
 my @tpm_fpkm_expectedCount_ar = ("expected_count", "tpm");
-for(my $l = 0; $l <= $#gene_iso_ar; $l++) {
-    my $gene_iso = $gene_iso_ar[$l];
-    for(my $ll = 0; $ll <= $#tpm_fpkm_expectedCount_ar; $ll++) {
-        my $tpm_fpkm_expectedCount = $tpm_fpkm_expectedCount_ar[$ll];
+for(my \$l = 0; \$l <= \$#gene_iso_ar; \$l++) {
+    my \$gene_iso = \$gene_iso_ar[\$l];
+    for(my \$ll = 0; \$ll <= \$#tpm_fpkm_expectedCount_ar; \$ll++) {
+        my \$tpm_fpkm_expectedCount = \$tpm_fpkm_expectedCount_ar[\$ll];
 
-        opendir D, $indir or die "Could not open $indir\\n";
-        my @alndirs = sort { $a cmp $b } grep /^genes_salmon_/, readdir(D);
+        opendir D, \$indir or die "Could not open \$indir\\n";
+        my @alndirs = sort { \$a cmp \$b } grep /^genes_salmon_/, readdir(D);
         closedir D;
     
         my @a=();
         my %b=();
         my %c=();
-        my $i=0;
-        foreach my $d (@alndirs){ 
-            my $dir = "${indir}/$d";
-            print $d."\\n";
-            my $libname=$d;
-            $libname=~s/genes_salmon_//;
-            $i++;
-            $a[$i]=$libname;
-            open IN,"${dir}/abundance_${gene_iso}.tsv";
-            $_=<IN>;
+        my \$i=0;
+        foreach my \$d (@alndirs){ 
+            my \$dir = "\${indir}/\$d";
+            print \$d."\\n";
+            my \$libname=\$d;
+            \$libname=~s/genes_salmon_//;
+            \$i++;
+            \$a[\$i]=\$libname;
+            open IN,"\${dir}/abundance_\${gene_iso}.tsv";
+            \$_=<IN>;
             while(<IN>)
             {
                 my @v=split; 
-                # $v[0] -> transcript_id
-                # $all_genes{$v[0]} -> $gene_id
-                if ($gene_iso eq "isoforms"){
-                	$c{$v[0]}=$all_genes{$v[0]};
-                } elsif ($gene_iso eq "genes"){
-                	$c{$v[0]}=$all_trans{$v[0]};
+                # \$v[0] -> transcript_id
+                # \$all_genes{\$v[0]} -> \$gene_id
+                if (\$gene_iso eq "isoforms"){
+                	\$c{\$v[0]}=\$all_genes{\$v[0]};
+                } elsif (\$gene_iso eq "genes"){
+                	\$c{\$v[0]}=\$all_trans{\$v[0]};
                 } 
-                $b{$v[0]}{$i}=$v[$tf{$tpm_fpkm_expectedCount}];
+                \$b{\$v[0]}{\$i}=\$v[\$tf{\$tpm_fpkm_expectedCount}];
                  
             }
             close IN;
         }
-        my $outfile="${indir}/"."$gene_iso"."_expression_"."$tpm_fpkm_expectedCount".".tsv";
-        open OUT, ">$outfile";
-        if ($gene_iso ne "isoforms") {
+        my \$outfile="\${indir}/"."\$gene_iso"."_expression_"."\$tpm_fpkm_expectedCount".".tsv";
+        open OUT, ">\$outfile";
+        if (\$gene_iso ne "isoforms") {
             print OUT "gene\\ttranscript";
         } else {
             print OUT "transcript\\tgene";
         }
     
-        for(my $j=1;$j<=$i;$j++) {
-            print OUT "\\t$a[$j]";
+        for(my \$j=1;\$j<=\$i;\$j++) {
+            print OUT "\\t\$a[\$j]";
         }
         print OUT "\\n";
     
-        foreach my $key (keys %b) {
-            print OUT "$key\\t$c{$key}";
-            for(my $j=1;$j<=$i;$j++){
-                print OUT "\\t$b{$key}{$j}";
+        foreach my \$key (keys %b) {
+            print OUT "\$key\\t\$c{\$key}";
+            for(my \$j=1;\$j<=\$i;\$j++){
+                print OUT "\\t\$b{\$key}{\$j}";
             }
             print OUT "\\n";
         }
@@ -9833,7 +9887,7 @@ for(my $l = 0; $l <= $#gene_iso_ar; $l++) {
     }
 }
 
-'''
+"""
 }
 
 //* @style @array:{run_name,run_parameters} @multicolumn:{run_name,run_parameters}
@@ -9897,11 +9951,12 @@ input:
  val paired
  each run_params
  path gtf
+ path saf
 
 output:
  path "*"  ,emit:g280_1_outputFileTSV00_g280_2 
 
-container 'quay.io/biocontainers/subread:1.6.4--h84994c4_1'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/subread:1.6.4--h84994c4_1" : "quay.io/viascientific/subread:1.6.4--h84994c4_1" }"
 
 script:
 pairText = ""
@@ -9911,9 +9966,12 @@ if (paired == "pair"){
 
 run_name = run_params["run_name"] 
 run_parameters = run_params["run_parameters"] 
+// The default annotation file is the GTF file. However, if a SAF file is provided, it will be used as the annotation file instead.
+annotationText = saf.name.startsWith('NO_FILE') ? "-a ${gtf} -F GTF" : "-a ${saf} -F SAF"
+
 
 """
-featureCounts ${pairText} ${run_parameters} -a ${gtf} -o ${name}@${run_name}@fCounts.txt ${bam}
+featureCounts ${pairText} ${run_parameters} ${annotationText} -o ${name}@${run_name}@fCounts.txt ${bam}
 ## remove first line
 sed -i '1d' ${name}@${run_name}@fCounts.txt
 
@@ -9936,65 +9994,65 @@ output:
  path "*_featureCounts.tsv"  ,emit:g280_2_outputFile00_g306_42 
  path "*_featureCounts.sum.tsv"  ,emit:g280_2_outFileTSV11 
 
-shell:
-'''
+script:
+"""
 #!/usr/bin/env perl
 
 # Step 1: Merge count files
 my %tf = ( expected_count => 6 );
 my @run_name=();
-chomp(my $contents = `ls *@fCounts.txt`);
-my @files = split(/[\\n]+/, $contents);
-foreach my $file (@files){
-    $file=~/(.*)\\@(.*)\\@fCounts\\.txt/;
-    my $runname = $2;
-    push(@run_name, $runname) unless grep{$_ eq $runname} @run_name;
+chomp(my \$contents = `ls *@fCounts.txt`);
+my @files = split(/[\\n]+/, \$contents);
+foreach my \$file (@files){
+    \$file=~/(.*)\\@(.*)\\@fCounts\\.txt/;
+    my \$runname = \$2;
+    push(@run_name, \$runname) unless grep{\$_ eq \$runname} @run_name;
 }
 
 
 my @expectedCount_ar = ("expected_count");
-for($l = 0; $l <= $#run_name; $l++) {
-    my $runName = $run_name[$l];
-    for($ll = 0; $ll <= $#expectedCount_ar; $ll++) {
-        my $expectedCount = $expectedCount_ar[$ll];
+for(\$l = 0; \$l <= \$#run_name; \$l++) {
+    my \$runName = \$run_name[\$l];
+    for(\$ll = 0; \$ll <= \$#expectedCount_ar; \$ll++) {
+        my \$expectedCount = \$expectedCount_ar[\$ll];
     
         my @a=();
         my %b=();
         my %c=();
-        my $i=0;
-        chomp(my $contents = `ls *\\@${runName}\\@fCounts.txt`);
-        my @files = split(/[\\n]+/, $contents);
-        foreach my $file (@files){
-        $i++;
-        $file=~/(.*)\\@${runName}\\@fCounts\\.txt/;
-        my $libname = $1; 
-        $a[$i]=$libname;
-        open IN, $file;
-            $_=<IN>;
+        my \$i=0;
+        chomp(my \$contents = `ls *\\@\${runName}\\@fCounts.txt`);
+        my @files = split(/[\\n]+/, \$contents);
+        foreach my \$file (@files){
+        \$i++;
+        \$file=~/(.*)\\@\${runName}\\@fCounts\\.txt/;
+        my \$libname = \$1; 
+        \$a[\$i]=\$libname;
+        open IN, \$file;
+            \$_=<IN>;
             while(<IN>){
                 my @v=split; 
-                $b{$v[0]}{$i}=$v[$tf{$expectedCount}];
-                $c{$v[0]}=$v[5]; #length column
+                \$b{\$v[0]}{\$i}=\$v[\$tf{\$expectedCount}];
+                \$c{\$v[0]}=\$v[5]; #length column
             }
             close IN;
         }
-        my $outfile="$runName"."_featureCounts.tsv";
-        open OUT, ">$outfile";
-        if ($runName eq "transcript_id") {
+        my \$outfile="\$runName"."_featureCounts.tsv";
+        open OUT, ">\$outfile";
+        if (\$runName eq "transcript_id") {
             print OUT "transcript\tlength";
         } else {
             print OUT "gene\tlength";
         }
     
-        for(my $j=1;$j<=$i;$j++) {
-            print OUT "\t$a[$j]";
+        for(my \$j=1;\$j<=\$i;\$j++) {
+            print OUT "\t\$a[\$j]";
         }
         print OUT "\n";
     
-        foreach my $key (keys %b) {
-            print OUT "$key\t$c{$key}";
-            for(my $j=1;$j<=$i;$j++){
-                print OUT "\t$b{$key}{$j}";
+        foreach my \$key (keys %b) {
+            print OUT "\$key\t\$c{\$key}";
+            for(my \$j=1;\$j<=\$i;\$j++){
+                print OUT "\t\$b{\$key}{\$j}";
             }
             print OUT "\n";
         }
@@ -10007,45 +10065,45 @@ for($l = 0; $l <= $#run_name; $l++) {
 	
 
 # Step 2: Merge summary files
-for($l = 0; $l <= $#run_name; $l++) {
-    my $runName = $run_name[$l];
+for(\$l = 0; \$l <= \$#run_name; \$l++) {
+    my \$runName = \$run_name[\$l];
     my @a=();
     my %b=();
-    my $i=0;
-    chomp(my $contents = `ls *\\@${runName}\\@fCounts.txt.summary`);
-    my @files = split(/[\\n]+/, $contents);
-    foreach my $file (@files){
-        $i++;
-        $file=~/(.*)\\@${runName}\\@fCounts\\.txt\\.summary/;
-        my $libname = $1; 
-        $a[$i]=$libname;
-        open IN, $file;
-        $_=<IN>;
+    my \$i=0;
+    chomp(my \$contents = `ls *\\@\${runName}\\@fCounts.txt.summary`);
+    my @files = split(/[\\n]+/, \$contents);
+    foreach my \$file (@files){
+        \$i++;
+        \$file=~/(.*)\\@\${runName}\\@fCounts\\.txt\\.summary/;
+        my \$libname = \$1; 
+        \$a[\$i]=\$libname;
+        open IN, \$file;
+        \$_=<IN>;
         while(<IN>){
             my @v=split; 
-            $b{$v[0]}{$i}=$v[1];
+            \$b{\$v[0]}{\$i}=\$v[1];
         }
         close IN;
     }
-    my $outfile="$runName"."_featureCounts.sum.tsv";
-    open OUT, ">$outfile";
+    my \$outfile="\$runName"."_featureCounts.sum.tsv";
+    open OUT, ">\$outfile";
     print OUT "criteria";
-    for(my $j=1;$j<=$i;$j++) {
-        print OUT "\t$a[$j]";
+    for(my \$j=1;\$j<=\$i;\$j++) {
+        print OUT "\t\$a[\$j]";
     }
     print OUT "\n";
     
-    foreach my $key (keys %b) {
-        print OUT "$key";
-        for(my $j=1;$j<=$i;$j++){
-            print OUT "\t$b{$key}{$j}";
+    foreach my \$key (keys %b) {
+        print OUT "\$key";
+        for(my \$j=1;\$j<=\$i;\$j++){
+            print OUT "\t\$b{\$key}{\$j}";
         }
         print OUT "\n";
     }
     close OUT;
 }
 
-'''
+"""
 }
 
 //* params.salmon_index =  ""  //* @input
@@ -10075,7 +10133,7 @@ input:
 output:
  path "salmon_${name}"  ,emit:g280_9_outputDir00_g280_14 
 
-container 'quay.io/viascientific/salmon:1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/viascientific/salmon:1.0" }"
 
 when:
 runSalmonBamCount == "yes"
@@ -10121,44 +10179,44 @@ input:
 output:
  path newoutDir  ,emit:g280_14_outputDir00_g280_15 
 
-shell:
+script:
 newoutDir = "genes_" + outDir
-'''
+"""
 #!/usr/bin/env perl
 use strict;
 use Getopt::Long;
 use IO::File;
 use Data::Dumper;
 
-my $gtf_file = "!{gtf}";
-my $transcript_matrix_in = "!{outDir}/abundance_isoforms.tsv";
-my $transcript_matrix_out = "!{outDir}/abundance_genes.tsv";
-open(IN, "<$gtf_file") or die "Can't open $gtf_file.\\n";
+my \$gtf_file = "${gtf}";
+my \$transcript_matrix_in = "${outDir}/abundance_isoforms.tsv";
+my \$transcript_matrix_out = "${outDir}/abundance_genes.tsv";
+open(IN, "<\$gtf_file") or die "Can't open \$gtf_file.\\n";
 my %all_genes; # save gene_id of transcript_id
 while(<IN>){
   next if(/^##/); #ignore header
   chomp;
   my %attribs = ();
-  my ($chr, $source, $type, $start, $end, $score,
-    $strand, $phase, $attributes) = split("\\t");
-  my @add_attributes = split(";", $attributes);
+  my (\$chr, \$source, \$type, \$start, \$end, \$score,
+    \$strand, \$phase, \$attributes) = split("\\t");
+  my @add_attributes = split(";", \$attributes);
   # store ids and additional information in second hash
-  foreach my $attr ( @add_attributes ) {
-     next unless $attr =~ /^\\s*(.+)\\s(.+)$/;
-     my $c_type  = $1;
-     my $c_value = $2;
-     $c_value =~ s/\\"//g;
-     if($c_type  && $c_value){
-       if(!exists($attribs{$c_type})){
-         $attribs{$c_type} = [];
+  foreach my \$attr ( @add_attributes ) {
+     next unless \$attr =~ /^\\s*(.+)\\s(.+)\$/;
+     my \$c_type  = \$1;
+     my \$c_value = \$2;
+     \$c_value =~ s/\\"//g;
+     if(\$c_type  && \$c_value){
+       if(!exists(\$attribs{\$c_type})){
+         \$attribs{\$c_type} = [];
        }
-       push(@{ $attribs{$c_type} }, $c_value);
+       push(@{ \$attribs{\$c_type} }, \$c_value);
      }
   }
   #work with the information from the two hashes...
-  if(exists($attribs{'transcript_id'}->[0]) && exists($attribs{'gene_id'}->[0])){
-    if(!exists($all_genes{$attribs{'transcript_id'}->[0]})){
-        $all_genes{$attribs{'transcript_id'}->[0]} = $attribs{'gene_id'}->[0];
+  if(exists(\$attribs{'transcript_id'}->[0]) && exists(\$attribs{'gene_id'}->[0])){
+    if(!exists(\$all_genes{\$attribs{'transcript_id'}->[0]})){
+        \$all_genes{\$attribs{'transcript_id'}->[0]} = \$attribs{'gene_id'}->[0];
     }
   } 
 }
@@ -10170,77 +10228,77 @@ while(<IN>){
 my %gene_exp;
 my %gene_length;
 my %samples;
-my $ki_fh = IO::File->new($transcript_matrix_in, 'r');
-my $header = '';
-my $h = 0;
-while (my $ki_line = $ki_fh->getline) {
-  $h++;
-  chomp($ki_line);
-  my @ki_entry = split("\\t", $ki_line);
-  my $s = 0;
-  if ($h == 1){
-    $header = $ki_line;
-    my $first_col = shift @ki_entry;
-    my $second_col = shift @ki_entry;
-    foreach my $sample (@ki_entry){
-      $s++;
-      $samples{$s}{name} = $sample;
+my \$ki_fh = IO::File->new(\$transcript_matrix_in, 'r');
+my \$header = '';
+my \$h = 0;
+while (my \$ki_line = \$ki_fh->getline) {
+  \$h++;
+  chomp(\$ki_line);
+  my @ki_entry = split("\\t", \$ki_line);
+  my \$s = 0;
+  if (\$h == 1){
+    \$header = \$ki_line;
+    my \$first_col = shift @ki_entry;
+    my \$second_col = shift @ki_entry;
+    foreach my \$sample (@ki_entry){
+      \$s++;
+      \$samples{\$s}{name} = \$sample;
     }
     next;
   }
-  my $trans_id = shift @ki_entry;
-  my $length = shift @ki_entry;
-  my $gene_id;
-  if ($all_genes{$trans_id}){
-    $gene_id = $all_genes{$trans_id};
-  }elsif($trans_id =~ /ERCC/){
-    $gene_id = $trans_id;
+  my \$trans_id = shift @ki_entry;
+  my \$length = shift @ki_entry;
+  my \$gene_id;
+  if (\$all_genes{\$trans_id}){
+    \$gene_id = \$all_genes{\$trans_id};
+  }elsif(\$trans_id =~ /ERCC/){
+    \$gene_id = \$trans_id;
   }else{
-    print "\\n\\nCould not identify gene id from trans id: $trans_id\\n\\n";
+    print "\\n\\nCould not identify gene id from trans id: \$trans_id\\n\\n";
   }
 
-  $s = 0;
-  foreach my $value (@ki_entry){
-    $s++;
-    $gene_exp{$gene_id}{$s} += $value;
+  \$s = 0;
+  foreach my \$value (@ki_entry){
+    \$s++;
+    \$gene_exp{\$gene_id}{\$s} += \$value;
   }
-  if ($gene_length{$gene_id}){
-    $gene_length{$gene_id} = $length if ($length > $gene_length{$gene_id});
+  if (\$gene_length{\$gene_id}){
+    \$gene_length{\$gene_id} = \$length if (\$length > \$gene_length{\$gene_id});
   }else{
-    $gene_length{$gene_id} = $length;
+    \$gene_length{\$gene_id} = \$length;
   }
 
 }
-$ki_fh->close;
+\$ki_fh->close;
 
-my $ko_fh = IO::File->new($transcript_matrix_out, 'w');
-unless ($ko_fh) { die('Failed to open file: '. $transcript_matrix_out); }
+my \$ko_fh = IO::File->new(\$transcript_matrix_out, 'w');
+unless (\$ko_fh) { die('Failed to open file: '. \$transcript_matrix_out); }
 
-print $ko_fh "$header\\n";
-foreach my $gene_id (sort {$a cmp $b} keys %gene_exp){
-  print $ko_fh "$gene_id\\t$gene_length{$gene_id}\\t";
+print \$ko_fh "\$header\\n";
+foreach my \$gene_id (sort {\$a cmp \$b} keys %gene_exp){
+  print \$ko_fh "\$gene_id\\t\$gene_length{\$gene_id}\\t";
   my @vals;
-  foreach my $s (sort {$a <=> $b} keys %samples){
-     push(@vals, $gene_exp{$gene_id}{$s});
+  foreach my \$s (sort {\$a <=> \$b} keys %samples){
+     push(@vals, \$gene_exp{\$gene_id}{\$s});
   }
-  my $val_string = join("\\t", @vals);
-  print $ko_fh "$val_string\\n";
+  my \$val_string = join("\\t", @vals);
+  print \$ko_fh "\$val_string\\n";
 }
 
 
-$ko_fh->close;
-if (checkFile("!{outDir}")){
-	rename ("!{outDir}", "!{newoutDir}");
+\$ko_fh->close;
+if (checkFile("${outDir}")){
+	rename ("${outDir}", "${newoutDir}");
 }
 
 sub checkFile {
-    my ($file) = @_;
-    print "$file\\n";
-    return 1 if ( -e $file );
+    my (\$file) = @_;
+    print "\$file\\n";
+    return 1 if ( -e \$file );
     return 0;
 }
 
-'''
+"""
 }
 
 //* params.gtf =  ""  //* @input
@@ -10260,47 +10318,49 @@ input:
 output:
  path "*.tsv"  ,emit:g280_15_outputFile00 
 
-shell:
-'''
+disk 1000.GB 
+
+script:
+"""
 #!/usr/bin/env perl
 use Data::Dumper;
 use strict;
 
 ### Parse gtf file
-my $gtf_file = "!{gtf}";
-open(IN, "<$gtf_file") or die "Can't open $gtf_file.\\n";
+my \$gtf_file = "${gtf}";
+open(IN, "<\$gtf_file") or die "Can't open \$gtf_file.\\n";
 my %all_genes; # save gene_id of transcript_id
 my %all_trans; # map transcript_id of genes
 while(<IN>){
   next if(/^##/); #ignore header
   chomp;
   my %attribs = ();
-  my ($chr, $source, $type, $start, $end, $score,
-    $strand, $phase, $attributes) = split("\\t");
-  my @add_attributes = split(";", $attributes);
+  my (\$chr, \$source, \$type, \$start, \$end, \$score,
+    \$strand, \$phase, \$attributes) = split("\\t");
+  my @add_attributes = split(";", \$attributes);
   # store ids and additional information in second hash
-  foreach my $attr ( @add_attributes ) {
-     next unless $attr =~ /^\\s*(.+)\\s(.+)$/;
-     my $c_type  = $1;
-     my $c_value = $2;
-     $c_value =~ s/\\"//g;
-     if($c_type  && $c_value){
-       if(!exists($attribs{$c_type})){
-         $attribs{$c_type} = [];
+  foreach my \$attr ( @add_attributes ) {
+     next unless \$attr =~ /^\\s*(.+)\\s(.+)\$/;
+     my \$c_type  = \$1;
+     my \$c_value = \$2;
+     \$c_value =~ s/\\"//g;
+     if(\$c_type  && \$c_value){
+       if(!exists(\$attribs{\$c_type})){
+         \$attribs{\$c_type} = [];
        }
-       push(@{ $attribs{$c_type} }, $c_value);
+       push(@{ \$attribs{\$c_type} }, \$c_value);
      }
   }
   #work with the information from the two hashes...
-  if(exists($attribs{'transcript_id'}->[0]) && exists($attribs{'gene_id'}->[0])){
-    if(!exists($all_genes{$attribs{'transcript_id'}->[0]})){
-        $all_genes{$attribs{'transcript_id'}->[0]} = $attribs{'gene_id'}->[0];
+  if(exists(\$attribs{'transcript_id'}->[0]) && exists(\$attribs{'gene_id'}->[0])){
+    if(!exists(\$all_genes{\$attribs{'transcript_id'}->[0]})){
+        \$all_genes{\$attribs{'transcript_id'}->[0]} = \$attribs{'gene_id'}->[0];
     }
-    if(!exists($all_trans{$attribs{'gene_id'}->[0]})){
-        $all_trans{$attribs{'gene_id'}->[0]} = $attribs{'transcript_id'}->[0];
+    if(!exists(\$all_trans{\$attribs{'gene_id'}->[0]})){
+        \$all_trans{\$attribs{'gene_id'}->[0]} = \$attribs{'transcript_id'}->[0];
     } else {
-    	if (index($all_trans{$attribs{'gene_id'}->[0]}, $attribs{'transcript_id'}->[0]) == -1) {
-			$all_trans{$attribs{'gene_id'}->[0]} = $all_trans{$attribs{'gene_id'}->[0]} . "," .$attribs{'transcript_id'}->[0];
+    	if (index(\$all_trans{\$attribs{'gene_id'}->[0]}, \$attribs{'transcript_id'}->[0]) == -1) {
+			\$all_trans{\$attribs{'gene_id'}->[0]} = \$all_trans{\$attribs{'gene_id'}->[0]} . "," .\$attribs{'transcript_id'}->[0];
 		}
     	
     }
@@ -10319,65 +10379,65 @@ my %tf = (
         tpm => 3
     );
 
-my $indir = $ENV{'PWD'};
-my $outdir = $ENV{'PWD'};
+my \$indir = \$ENV{'PWD'};
+my \$outdir = \$ENV{'PWD'};
 
 my @gene_iso_ar = ("genes","isoforms");
 my @tpm_fpkm_expectedCount_ar = ("expected_count", "tpm");
-for(my $l = 0; $l <= $#gene_iso_ar; $l++) {
-    my $gene_iso = $gene_iso_ar[$l];
-    for(my $ll = 0; $ll <= $#tpm_fpkm_expectedCount_ar; $ll++) {
-        my $tpm_fpkm_expectedCount = $tpm_fpkm_expectedCount_ar[$ll];
+for(my \$l = 0; \$l <= \$#gene_iso_ar; \$l++) {
+    my \$gene_iso = \$gene_iso_ar[\$l];
+    for(my \$ll = 0; \$ll <= \$#tpm_fpkm_expectedCount_ar; \$ll++) {
+        my \$tpm_fpkm_expectedCount = \$tpm_fpkm_expectedCount_ar[\$ll];
 
-        opendir D, $indir or die "Could not open $indir\\n";
-        my @alndirs = sort { $a cmp $b } grep /^genes_salmon_/, readdir(D);
+        opendir D, \$indir or die "Could not open \$indir\\n";
+        my @alndirs = sort { \$a cmp \$b } grep /^genes_salmon_/, readdir(D);
         closedir D;
     
         my @a=();
         my %b=();
         my %c=();
-        my $i=0;
-        foreach my $d (@alndirs){ 
-            my $dir = "${indir}/$d";
-            print $d."\\n";
-            my $libname=$d;
-            $libname=~s/genes_salmon_//;
-            $i++;
-            $a[$i]=$libname;
-            open IN,"${dir}/abundance_${gene_iso}.tsv";
-            $_=<IN>;
+        my \$i=0;
+        foreach my \$d (@alndirs){ 
+            my \$dir = "\${indir}/\$d";
+            print \$d."\\n";
+            my \$libname=\$d;
+            \$libname=~s/genes_salmon_//;
+            \$i++;
+            \$a[\$i]=\$libname;
+            open IN,"\${dir}/abundance_\${gene_iso}.tsv";
+            \$_=<IN>;
             while(<IN>)
             {
                 my @v=split; 
-                # $v[0] -> transcript_id
-                # $all_genes{$v[0]} -> $gene_id
-                if ($gene_iso eq "isoforms"){
-                	$c{$v[0]}=$all_genes{$v[0]};
-                } elsif ($gene_iso eq "genes"){
-                	$c{$v[0]}=$all_trans{$v[0]};
+                # \$v[0] -> transcript_id
+                # \$all_genes{\$v[0]} -> \$gene_id
+                if (\$gene_iso eq "isoforms"){
+                	\$c{\$v[0]}=\$all_genes{\$v[0]};
+                } elsif (\$gene_iso eq "genes"){
+                	\$c{\$v[0]}=\$all_trans{\$v[0]};
                 } 
-                $b{$v[0]}{$i}=$v[$tf{$tpm_fpkm_expectedCount}];
+                \$b{\$v[0]}{\$i}=\$v[\$tf{\$tpm_fpkm_expectedCount}];
                  
             }
             close IN;
         }
-        my $outfile="${indir}/"."$gene_iso"."_expression_"."$tpm_fpkm_expectedCount".".tsv";
-        open OUT, ">$outfile";
-        if ($gene_iso ne "isoforms") {
+        my \$outfile="\${indir}/"."\$gene_iso"."_expression_"."\$tpm_fpkm_expectedCount".".tsv";
+        open OUT, ">\$outfile";
+        if (\$gene_iso ne "isoforms") {
             print OUT "gene\\ttranscript";
         } else {
             print OUT "transcript\\tgene";
         }
     
-        for(my $j=1;$j<=$i;$j++) {
-            print OUT "\\t$a[$j]";
+        for(my \$j=1;\$j<=\$i;\$j++) {
+            print OUT "\\t\$a[\$j]";
         }
         print OUT "\\n";
     
-        foreach my $key (keys %b) {
-            print OUT "$key\\t$c{$key}";
-            for(my $j=1;$j<=$i;$j++){
-                print OUT "\\t$b{$key}{$j}";
+        foreach my \$key (keys %b) {
+            print OUT "\$key\\t\$c{\$key}";
+            for(my \$j=1;\$j<=\$i;\$j++){
+                print OUT "\\t\$b{\$key}{\$j}";
             }
             print OUT "\\n";
         }
@@ -10385,7 +10445,7 @@ for(my $l = 0; $l <= $#gene_iso_ar; $l++) {
     }
 }
 
-'''
+"""
 }
 
 //* autofill
@@ -10410,7 +10470,7 @@ output:
  val "_des"  ,emit:g292_24_postfix10_g292_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g292_24_outputFile21_g292_33 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -10595,7 +10655,8 @@ output:
  path "GSEA_reports"  ,emit:g292_33_outputFile01_g292_37 
  path "GSEA"  ,emit:g292_33_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -10738,10 +10799,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g292_37_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -10773,7 +10833,7 @@ output:
  val "_lv"  ,emit:g292_42_postfix10_g292_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g292_42_outputFile21_g292_41 
 
-container 'quay.io/viascientific/de_module:4.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -10961,7 +11021,8 @@ output:
  path "GSEA_reports"  ,emit:g292_41_outputFile01_g292_39 
  path "GSEA"  ,emit:g292_41_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -11104,10 +11165,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g292_39_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -11139,7 +11199,7 @@ output:
  val "_des"  ,emit:g302_24_postfix10_g302_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g302_24_outputFile21_g302_33 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -11324,7 +11384,8 @@ output:
  path "GSEA_reports"  ,emit:g302_33_outputFile01_g302_37 
  path "GSEA"  ,emit:g302_33_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -11467,10 +11528,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g302_37_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -11502,7 +11562,7 @@ output:
  val "_lv"  ,emit:g302_42_postfix10_g302_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g302_42_outputFile21_g302_41 
 
-container 'quay.io/viascientific/de_module:4.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -11690,7 +11750,8 @@ output:
  path "GSEA_reports"  ,emit:g302_41_outputFile01_g302_39 
  path "GSEA"  ,emit:g302_41_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -11833,10 +11894,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g302_39_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -11868,7 +11928,7 @@ output:
  val "_des"  ,emit:g303_24_postfix10_g303_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g303_24_outputFile21_g303_33 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -12053,7 +12113,8 @@ output:
  path "GSEA_reports"  ,emit:g303_33_outputFile01_g303_37 
  path "GSEA"  ,emit:g303_33_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -12196,10 +12257,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g303_37_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -12231,7 +12291,7 @@ output:
  val "_lv"  ,emit:g303_42_postfix10_g303_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g303_42_outputFile21_g303_41 
 
-container 'quay.io/viascientific/de_module:4.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -12419,7 +12479,8 @@ output:
  path "GSEA_reports"  ,emit:g303_41_outputFile01_g303_39 
  path "GSEA"  ,emit:g303_41_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -12562,10 +12623,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g303_39_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -12597,7 +12657,7 @@ output:
  val "_des"  ,emit:g304_24_postfix10_g304_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g304_24_outputFile21_g304_33 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -12782,7 +12842,8 @@ output:
  path "GSEA_reports"  ,emit:g304_33_outputFile01_g304_37 
  path "GSEA"  ,emit:g304_33_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -12925,10 +12986,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g304_37_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -12960,7 +13020,7 @@ output:
  val "_lv"  ,emit:g304_42_postfix10_g304_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g304_42_outputFile21_g304_41 
 
-container 'quay.io/viascientific/de_module:4.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -13148,7 +13208,8 @@ output:
  path "GSEA_reports"  ,emit:g304_41_outputFile01_g304_39 
  path "GSEA"  ,emit:g304_41_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -13291,10 +13352,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g304_39_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -13326,7 +13386,7 @@ output:
  val "_des"  ,emit:g305_24_postfix10_g305_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g305_24_outputFile21_g305_33 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -13511,7 +13571,8 @@ output:
  path "GSEA_reports"  ,emit:g305_33_outputFile01_g305_37 
  path "GSEA"  ,emit:g305_33_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -13654,10 +13715,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g305_37_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -13689,7 +13749,7 @@ output:
  val "_lv"  ,emit:g305_42_postfix10_g305_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g305_42_outputFile21_g305_41 
 
-container 'quay.io/viascientific/de_module:4.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -13877,7 +13937,8 @@ output:
  path "GSEA_reports"  ,emit:g305_41_outputFile01_g305_39 
  path "GSEA"  ,emit:g305_41_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -14020,10 +14081,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g305_39_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -14055,7 +14115,7 @@ output:
  val "_des"  ,emit:g306_24_postfix10_g306_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g306_24_outputFile21_g306_33 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -14240,7 +14300,8 @@ output:
  path "GSEA_reports"  ,emit:g306_33_outputFile01_g306_37 
  path "GSEA"  ,emit:g306_33_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -14383,10 +14444,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g306_37_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -14418,7 +14478,7 @@ output:
  val "_lv"  ,emit:g306_42_postfix10_g306_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g306_42_outputFile21_g306_41 
 
-container 'quay.io/viascientific/de_module:4.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -14606,7 +14666,8 @@ output:
  path "GSEA_reports"  ,emit:g306_41_outputFile01_g306_39 
  path "GSEA"  ,emit:g306_41_outputFile11 
 
-container 'quay.io/viascientific/gsea_module:2.0.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
 
@@ -14749,10 +14810,9 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g306_39_outputDir00 
 
-container 'quay.io/viascientific/de_module:2.1.0'
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
 
 script:
-
 """
 mv DE_reports/* .
 
@@ -14772,15 +14832,15 @@ g_348_1_g_347= g_348_1_g_347.ifEmpty(ch_empty_file_2)
 if (!(params.bam_files)){
 g_230_0_g_347.set{g_347_reads01_g257_28}
 (g_347_reads00_g257_18) = [g_347_reads01_g257_28]
-g_349_2_g_347.set{g_347_mate11_g257_11}
-(g_347_mate11_g257_16,g_347_mate11_g257_21,g_347_mate11_g257_24,g_347_mate10_g257_28,g_347_mate10_g257_31,g_347_mate11_g257_18,g_347_mate11_g257_23,g_347_mate11_g257_19,g_347_mate11_g257_20,g_347_mate10_g248_36,g_347_mate10_g268_44,g_347_mate10_g280_9,g_347_mate11_g280_1,g_347_mate10_g276_9,g_347_mate11_g276_1,g_347_mate11_g264_30,g_347_mate10_g264_31,g_347_mate10_g250_26,g_347_mate11_g256_26,g_347_mate11_g256_30,g_347_mate11_g256_46,g_347_mate10_g249_14,g_347_mate11_g251_82,g_347_mate10_g251_131,g_347_mate12_g251_134,g_347_mate11_g252_82,g_347_mate10_g252_131,g_347_mate12_g252_134,g_347_mate11_g253_82,g_347_mate10_g253_131,g_347_mate12_g253_134,g_347_mate11_g255_82,g_347_mate10_g255_131,g_347_mate12_g255_134,g_347_mate11_g274_82,g_347_mate10_g274_131,g_347_mate12_g274_134) = [g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11]
+g_349_2_g_347.set{g_347_mate10_g257_28}
+(g_347_mate10_g257_31,g_347_mate11_g257_23,g_347_mate11_g257_18,g_347_mate11_g257_19,g_347_mate11_g257_20,g_347_mate11_g257_11,g_347_mate11_g257_24,g_347_mate11_g257_21,g_347_mate11_g257_16,g_347_mate11_g256_46,g_347_mate11_g256_26,g_347_mate11_g256_30,g_347_mate10_g250_26,g_347_mate10_g249_14,g_347_mate10_g264_31,g_347_mate11_g264_30,g_347_mate10_g248_36,g_347_mate10_g268_44,g_347_mate10_g274_131,g_347_mate12_g274_134,g_347_mate11_g274_82,g_347_mate10_g255_131,g_347_mate12_g255_134,g_347_mate11_g255_82,g_347_mate10_g253_131,g_347_mate12_g253_134,g_347_mate11_g253_82,g_347_mate10_g252_131,g_347_mate12_g252_134,g_347_mate11_g252_82,g_347_mate10_g251_131,g_347_mate12_g251_134,g_347_mate11_g251_82,g_347_mate11_g280_1,g_347_mate10_g280_9,g_347_mate11_g276_1,g_347_mate10_g276_9) = [g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28]
 } else {
 
 bamtofastq_samtools_fastq( ( params.reads ? g_230_0_g_347 : g_230_0_g_347.first() ) , ( params.bam_files ? g_348_1_g_347 : g_348_1_g_347.first() ) ,g_349_2_g_347)
 g_347_reads01_g257_28 = bamtofastq_samtools_fastq.out.g_347_reads01_g257_28
 (g_347_reads00_g257_18) = [g_347_reads01_g257_28]
-g_347_mate11_g257_11 = bamtofastq_samtools_fastq.out.g_347_mate11_g257_11.first()
-(g_347_mate11_g257_16,g_347_mate11_g257_21,g_347_mate11_g257_24,g_347_mate10_g257_28,g_347_mate10_g257_31,g_347_mate11_g257_18,g_347_mate11_g257_23,g_347_mate11_g257_19,g_347_mate11_g257_20,g_347_mate10_g248_36,g_347_mate10_g268_44,g_347_mate10_g280_9,g_347_mate11_g280_1,g_347_mate10_g276_9,g_347_mate11_g276_1,g_347_mate11_g264_30,g_347_mate10_g264_31,g_347_mate10_g250_26,g_347_mate11_g256_26,g_347_mate11_g256_30,g_347_mate11_g256_46,g_347_mate10_g249_14,g_347_mate11_g251_82,g_347_mate10_g251_131,g_347_mate12_g251_134,g_347_mate11_g252_82,g_347_mate10_g252_131,g_347_mate12_g252_134,g_347_mate11_g253_82,g_347_mate10_g253_131,g_347_mate12_g253_134,g_347_mate11_g255_82,g_347_mate10_g255_131,g_347_mate12_g255_134,g_347_mate11_g274_82,g_347_mate10_g274_131,g_347_mate12_g274_134) = [g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11,g_347_mate11_g257_11]
+g_347_mate10_g257_28 = bamtofastq_samtools_fastq.out.g_347_mate10_g257_28.first()
+(g_347_mate10_g257_31,g_347_mate11_g257_23,g_347_mate11_g257_18,g_347_mate11_g257_19,g_347_mate11_g257_20,g_347_mate11_g257_11,g_347_mate11_g257_24,g_347_mate11_g257_21,g_347_mate11_g257_16,g_347_mate11_g256_46,g_347_mate11_g256_26,g_347_mate11_g256_30,g_347_mate10_g250_26,g_347_mate10_g249_14,g_347_mate10_g264_31,g_347_mate11_g264_30,g_347_mate10_g248_36,g_347_mate10_g268_44,g_347_mate10_g274_131,g_347_mate12_g274_134,g_347_mate11_g274_82,g_347_mate10_g255_131,g_347_mate12_g255_134,g_347_mate11_g255_82,g_347_mate10_g253_131,g_347_mate12_g253_134,g_347_mate11_g253_82,g_347_mate10_g252_131,g_347_mate12_g252_134,g_347_mate11_g252_82,g_347_mate10_g251_131,g_347_mate12_g251_134,g_347_mate11_g251_82,g_347_mate11_g280_1,g_347_mate10_g280_9,g_347_mate11_g276_1,g_347_mate10_g276_9) = [g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28,g_347_mate10_g257_28]
 }
 
 
@@ -14828,14 +14888,14 @@ g245_53_bed03_g245_54= g245_53_bed03_g245_54.ifEmpty(ch_empty_file_4)
 
 
 Check_and_Build_Module_check_files(g245_58_gtfFile10_g245_54,g245_58_genome01_g245_54,g245_52_genomeSizes02_g245_54,g245_53_bed03_g245_54)
-g245_54_gtfFile01_g248_38 = Check_and_Build_Module_check_files.out.g245_54_gtfFile01_g248_38
-(g245_54_gtfFile01_g248_39,g245_54_gtfFile01_g248_32,g245_54_gtfFile03_g248_36,g245_54_gtfFile01_g268_42,g245_54_gtfFile03_g268_44,g245_54_gtfFile01_g268_47,g245_54_gtfFile01_g268_48,g245_54_gtfFile01_g276_9,g245_54_gtfFile01_g276_14,g245_54_gtfFile01_g276_15,g245_54_gtfFile03_g276_1,g245_54_gtfFile01_g280_9,g245_54_gtfFile01_g280_14,g245_54_gtfFile01_g280_15,g245_54_gtfFile03_g280_1,g245_54_gtfFile01_g264_21,g245_54_gtfFile01_g250_31,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g249_16) = [g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_38]
-g245_54_genome10_g248_32 = Check_and_Build_Module_check_files.out.g245_54_genome10_g248_32
-(g245_54_genome15_g248_36,g245_54_genome10_g268_42,g245_54_genome15_g268_44,g245_54_genome12_g276_9,g245_54_genome12_g280_9,g245_54_genome10_g264_21,g245_54_genome10_g250_31,g245_54_genome10_g256_47,g245_54_genome10_g249_16) = [g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32,g245_54_genome10_g248_32]
+g245_54_gtfFile01_g256_47 = Check_and_Build_Module_check_files.out.g245_54_gtfFile01_g256_47
+(g245_54_gtfFile01_g250_31,g245_54_gtfFile01_g249_16,g245_54_gtfFile01_g264_21,g245_54_gtfFile01_g248_32,g245_54_gtfFile03_g248_36,g245_54_gtfFile01_g248_38,g245_54_gtfFile01_g248_39,g245_54_gtfFile01_g268_42,g245_54_gtfFile03_g268_44,g245_54_gtfFile01_g268_48,g245_54_gtfFile01_g268_47,g245_54_gtfFile03_g280_1,g245_54_gtfFile01_g280_9,g245_54_gtfFile01_g280_14,g245_54_gtfFile01_g280_15,g245_54_gtfFile03_g276_1,g245_54_gtfFile01_g276_9,g245_54_gtfFile01_g276_14,g245_54_gtfFile01_g276_15) = [g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47,g245_54_gtfFile01_g256_47]
+g245_54_genome10_g256_47 = Check_and_Build_Module_check_files.out.g245_54_genome10_g256_47
+(g245_54_genome10_g250_31,g245_54_genome10_g249_16,g245_54_genome10_g264_21,g245_54_genome10_g248_32,g245_54_genome15_g248_36,g245_54_genome10_g268_42,g245_54_genome15_g268_44,g245_54_genome12_g280_9,g245_54_genome12_g276_9) = [g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47,g245_54_genome10_g256_47]
 g245_54_genomeSizes24_g248_36 = Check_and_Build_Module_check_files.out.g245_54_genomeSizes24_g248_36
-(g245_54_genomeSizes24_g268_44,g245_54_genomeSizes22_g251_131,g245_54_genomeSizes21_g251_142,g245_54_genomeSizes22_g252_131,g245_54_genomeSizes21_g252_142,g245_54_genomeSizes22_g253_131,g245_54_genomeSizes21_g253_142,g245_54_genomeSizes22_g255_131,g245_54_genomeSizes21_g255_142,g245_54_genomeSizes22_g274_131,g245_54_genomeSizes21_g274_142) = [g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36]
-g245_54_bed31_g251_134 = Check_and_Build_Module_check_files.out.g245_54_bed31_g251_134
-(g245_54_bed31_g252_134,g245_54_bed31_g253_134,g245_54_bed31_g255_134,g245_54_bed31_g274_134) = [g245_54_bed31_g251_134,g245_54_bed31_g251_134,g245_54_bed31_g251_134,g245_54_bed31_g251_134]
+(g245_54_genomeSizes24_g268_44,g245_54_genomeSizes22_g274_131,g245_54_genomeSizes21_g274_142,g245_54_genomeSizes22_g255_131,g245_54_genomeSizes21_g255_142,g245_54_genomeSizes22_g253_131,g245_54_genomeSizes21_g253_142,g245_54_genomeSizes22_g252_131,g245_54_genomeSizes21_g252_142,g245_54_genomeSizes22_g251_131,g245_54_genomeSizes21_g251_142) = [g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genomeSizes24_g248_36]
+g245_54_bed31_g274_134 = Check_and_Build_Module_check_files.out.g245_54_bed31_g274_134
+(g245_54_bed31_g255_134,g245_54_bed31_g253_134,g245_54_bed31_g252_134,g245_54_bed31_g251_134) = [g245_54_bed31_g274_134,g245_54_bed31_g274_134,g245_54_bed31_g274_134,g245_54_bed31_g274_134]
 
 
 Kallisto_module_Check_Build_Kallisto_Index(g245_54_genome10_g248_32,g245_54_gtfFile01_g248_32)
@@ -14896,25 +14956,25 @@ g256_47_starIndex33_g256_43= g256_47_starIndex33_g256_43.ifEmpty(ch_empty_file_4
 
 
 if (!(params.run_Sequential_Mapping  == "yes")){
-g256_47_commondb00_g256_43.set{g256_43_commondb05_g256_44}
-(g256_43_commondb05_g256_45,g256_43_commondb02_g256_46) = [g256_43_commondb05_g256_44,g256_43_commondb05_g256_44]
-g256_47_bowtieIndex11_g256_43.set{g256_43_bowtieIndex12_g256_44}
-(g256_43_bowtieIndex12_g256_45,g256_43_bowtieIndex13_g256_46) = [g256_43_bowtieIndex12_g256_44,g256_43_bowtieIndex12_g256_44]
-g256_47_bowtie2index22_g256_43.set{g256_43_bowtie2index23_g256_44}
-(g256_43_bowtie2index23_g256_45,g256_43_bowtie2index24_g256_46) = [g256_43_bowtie2index23_g256_44,g256_43_bowtie2index23_g256_44]
-g256_47_starIndex33_g256_43.set{g256_43_starIndex34_g256_44}
-(g256_43_starIndex34_g256_45,g256_43_starIndex35_g256_46) = [g256_43_starIndex34_g256_44,g256_43_starIndex34_g256_44]
+g256_47_commondb00_g256_43.set{g256_43_commondb02_g256_46}
+(g256_43_commondb05_g256_44,g256_43_commondb05_g256_45) = [g256_43_commondb02_g256_46,g256_43_commondb02_g256_46]
+g256_47_bowtieIndex11_g256_43.set{g256_43_bowtieIndex13_g256_46}
+(g256_43_bowtieIndex12_g256_44,g256_43_bowtieIndex12_g256_45) = [g256_43_bowtieIndex13_g256_46,g256_43_bowtieIndex13_g256_46]
+g256_47_bowtie2index22_g256_43.set{g256_43_bowtie2index24_g256_46}
+(g256_43_bowtie2index23_g256_44,g256_43_bowtie2index23_g256_45) = [g256_43_bowtie2index24_g256_46,g256_43_bowtie2index24_g256_46]
+g256_47_starIndex33_g256_43.set{g256_43_starIndex35_g256_46}
+(g256_43_starIndex34_g256_44,g256_43_starIndex34_g256_45) = [g256_43_starIndex35_g256_46,g256_43_starIndex35_g256_46]
 } else {
 
 Sequential_Mapping_Module_Check_Sequential_Mapping_Indexes(g256_47_commondb00_g256_43,g256_47_bowtieIndex11_g256_43,g256_47_bowtie2index22_g256_43,g256_47_starIndex33_g256_43)
-g256_43_commondb05_g256_44 = Sequential_Mapping_Module_Check_Sequential_Mapping_Indexes.out.g256_43_commondb05_g256_44
-(g256_43_commondb05_g256_45,g256_43_commondb02_g256_46) = [g256_43_commondb05_g256_44,g256_43_commondb05_g256_44]
-g256_43_bowtieIndex12_g256_44 = Sequential_Mapping_Module_Check_Sequential_Mapping_Indexes.out.g256_43_bowtieIndex12_g256_44
-(g256_43_bowtieIndex12_g256_45,g256_43_bowtieIndex13_g256_46) = [g256_43_bowtieIndex12_g256_44,g256_43_bowtieIndex12_g256_44]
-g256_43_bowtie2index23_g256_44 = Sequential_Mapping_Module_Check_Sequential_Mapping_Indexes.out.g256_43_bowtie2index23_g256_44
-(g256_43_bowtie2index23_g256_45,g256_43_bowtie2index24_g256_46) = [g256_43_bowtie2index23_g256_44,g256_43_bowtie2index23_g256_44]
-g256_43_starIndex34_g256_44 = Sequential_Mapping_Module_Check_Sequential_Mapping_Indexes.out.g256_43_starIndex34_g256_44
-(g256_43_starIndex34_g256_45,g256_43_starIndex35_g256_46) = [g256_43_starIndex34_g256_44,g256_43_starIndex34_g256_44]
+g256_43_commondb02_g256_46 = Sequential_Mapping_Module_Check_Sequential_Mapping_Indexes.out.g256_43_commondb02_g256_46
+(g256_43_commondb05_g256_44,g256_43_commondb05_g256_45) = [g256_43_commondb02_g256_46,g256_43_commondb02_g256_46]
+g256_43_bowtieIndex13_g256_46 = Sequential_Mapping_Module_Check_Sequential_Mapping_Indexes.out.g256_43_bowtieIndex13_g256_46
+(g256_43_bowtieIndex12_g256_44,g256_43_bowtieIndex12_g256_45) = [g256_43_bowtieIndex13_g256_46,g256_43_bowtieIndex13_g256_46]
+g256_43_bowtie2index24_g256_46 = Sequential_Mapping_Module_Check_Sequential_Mapping_Indexes.out.g256_43_bowtie2index24_g256_46
+(g256_43_bowtie2index23_g256_44,g256_43_bowtie2index23_g256_45) = [g256_43_bowtie2index24_g256_46,g256_43_bowtie2index24_g256_46]
+g256_43_starIndex35_g256_46 = Sequential_Mapping_Module_Check_Sequential_Mapping_Indexes.out.g256_43_starIndex35_g256_46
+(g256_43_starIndex34_g256_44,g256_43_starIndex34_g256_45) = [g256_43_starIndex35_g256_46,g256_43_starIndex35_g256_46]
 }
 
 
@@ -14972,10 +15032,6 @@ g257_20_reads00_g256_46 = Adapter_Trimmer_Quality_Module_Quality_Filtering.out.g
 g257_20_log_file10_g257_16 = Adapter_Trimmer_Quality_Module_Quality_Filtering.out.g257_20_log_file10_g257_16
 }
 
-
-Adapter_Trimmer_Quality_Module_Quality_Filtering_Summary(g257_20_log_file10_g257_16.collect(),g_347_mate11_g257_16)
-g257_16_outputFileTSV07_g_198 = Adapter_Trimmer_Quality_Module_Quality_Filtering_Summary.out.g257_16_outputFileTSV07_g_198
-
 g256_43_commondb02_g256_46= g256_43_commondb02_g256_46.ifEmpty(ch_empty_file_1) 
 g256_43_bowtieIndex13_g256_46= g256_43_bowtieIndex13_g256_46.ifEmpty(ch_empty_file_2) 
 g256_43_bowtie2index24_g256_46= g256_43_bowtie2index24_g256_46.ifEmpty(ch_empty_file_3) 
@@ -14983,8 +15039,8 @@ g256_43_starIndex35_g256_46= g256_43_starIndex35_g256_46.ifEmpty(ch_empty_file_4
 
 
 if (!(params.run_Sequential_Mapping == "yes")){
-g257_20_reads00_g256_46.set{g256_46_reads01_g248_36}
-(g256_46_reads01_g268_44,g256_46_reads01_g264_31,g256_46_reads01_g250_26,g256_46_reads01_g249_14) = [g256_46_reads01_g248_36,g256_46_reads01_g248_36,g256_46_reads01_g248_36,g256_46_reads01_g248_36]
+g257_20_reads00_g256_46.set{g256_46_reads01_g250_26}
+(g256_46_reads01_g249_14,g256_46_reads01_g264_31,g256_46_reads01_g248_36,g256_46_reads01_g268_44) = [g256_46_reads01_g250_26,g256_46_reads01_g250_26,g256_46_reads01_g250_26,g256_46_reads01_g250_26]
 g256_46_bowfiles10_g256_26 = Channel.empty()
 g256_46_bam_file20_g256_44 = Channel.empty()
 g256_46_bam_file50_g256_45 = Channel.empty()
@@ -14997,8 +15053,8 @@ g256_46_outputFile99 = Channel.empty()
 } else {
 
 Sequential_Mapping_Module_Sequential_Mapping(g257_20_reads00_g256_46,g_347_mate11_g256_46,g256_43_commondb02_g256_46,g256_43_bowtieIndex13_g256_46,g256_43_bowtie2index24_g256_46,g256_43_starIndex35_g256_46)
-g256_46_reads01_g248_36 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_reads01_g248_36
-(g256_46_reads01_g268_44,g256_46_reads01_g264_31,g256_46_reads01_g250_26,g256_46_reads01_g249_14) = [g256_46_reads01_g248_36,g256_46_reads01_g248_36,g256_46_reads01_g248_36,g256_46_reads01_g248_36]
+g256_46_reads01_g250_26 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_reads01_g250_26
+(g256_46_reads01_g249_14,g256_46_reads01_g264_31,g256_46_reads01_g248_36,g256_46_reads01_g268_44) = [g256_46_reads01_g250_26,g256_46_reads01_g250_26,g256_46_reads01_g250_26,g256_46_reads01_g250_26]
 g256_46_bowfiles10_g256_26 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_bowfiles10_g256_26
 g256_46_bam_file20_g256_44 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_bam_file20_g256_44
 g256_46_bam_index31_g256_44 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_bam_index31_g256_44
@@ -15011,16 +15067,16 @@ g256_46_outputFile99 = Sequential_Mapping_Module_Sequential_Mapping.out.g256_46_
 }
 
 
+Sequential_Mapping_Module_Deduplication_Summary(g256_46_log_file70_g256_30.collect(),g_347_mate11_g256_30)
+g256_30_outputFileTSV00 = Sequential_Mapping_Module_Deduplication_Summary.out.g256_30_outputFileTSV00
+
+
 Sequential_Mapping_Module_Sequential_Mapping_Bam_Dedup_count(g256_46_bam_file50_g256_45.collect(),g256_46_bam_index61_g256_45.collect(),g256_43_bowtieIndex12_g256_45,g256_43_bowtie2index23_g256_45,g256_43_starIndex34_g256_45,g256_43_commondb05_g256_45)
 g256_45_outputFileTSV00 = Sequential_Mapping_Module_Sequential_Mapping_Bam_Dedup_count.out.g256_45_outputFileTSV00
 
 
 Sequential_Mapping_Module_Sequential_Mapping_Bam_count(g256_46_bam_file20_g256_44.collect(),g256_46_bam_index31_g256_44.collect(),g256_43_bowtieIndex12_g256_44,g256_43_bowtie2index23_g256_44,g256_43_starIndex34_g256_44,g256_43_commondb05_g256_44)
 g256_44_outputFileTSV00 = Sequential_Mapping_Module_Sequential_Mapping_Bam_count.out.g256_44_outputFileTSV00
-
-
-Sequential_Mapping_Module_Deduplication_Summary(g256_46_log_file70_g256_30.collect(),g_347_mate11_g256_30)
-g256_30_outputFileTSV00 = Sequential_Mapping_Module_Deduplication_Summary.out.g256_30_outputFileTSV00
 
 
 Sequential_Mapping_Module_Sequential_Mapping_Summary(g256_46_bowfiles10_g256_26,g_347_mate11_g256_26,g256_46_filter42_g256_26)
@@ -15037,117 +15093,11 @@ g256_14_outputFileTSV01_g_198 = Sequential_Mapping_Module_Sequential_Mapping_Sho
 g256_14_outputFile11 = Sequential_Mapping_Module_Sequential_Mapping_Short_Summary.out.g256_14_outputFile11
 
 
-HISAT2_Module_Map_HISAT2(g_347_mate10_g249_14,g256_46_reads01_g249_14,g249_15_hisat2Index02_g249_14)
-g249_14_mapped_reads00_g249_13 = HISAT2_Module_Map_HISAT2.out.g249_14_mapped_reads00_g249_13
-g249_14_outputFileTxt10_g249_2 = HISAT2_Module_Map_HISAT2.out.g249_14_outputFileTxt10_g249_2
-g249_14_outputFileOut22 = HISAT2_Module_Map_HISAT2.out.g249_14_outputFileOut22
-
-
-HISAT2_Module_Merge_Bam(g249_14_mapped_reads00_g249_13.groupTuple())
-g249_13_merged_bams00 = HISAT2_Module_Merge_Bam.out.g249_13_merged_bams00
-g249_13_bam_index11 = HISAT2_Module_Merge_Bam.out.g249_13_bam_index11
-g249_13_sorted_bam20_g280_1 = HISAT2_Module_Merge_Bam.out.g249_13_sorted_bam20_g280_1
-(g249_13_sorted_bam21_g252_131,g249_13_sorted_bam20_g252_121,g249_13_sorted_bam20_g252_143) = [g249_13_sorted_bam20_g280_1,g249_13_sorted_bam20_g280_1,g249_13_sorted_bam20_g280_1]
-
-
-BAM_Analysis_Module_HISAT2_bam_sort_index(g249_13_sorted_bam20_g252_143)
-g252_143_bam_bai00_g252_142 = BAM_Analysis_Module_HISAT2_bam_sort_index.out.g252_143_bam_bai00_g252_142
-(g252_143_bam_bai00_g252_134) = [g252_143_bam_bai00_g252_142]
-
-
-BAM_Analysis_Module_HISAT2_RSeQC(g252_143_bam_bai00_g252_134,g245_54_bed31_g252_134,g_347_mate12_g252_134)
-g252_134_outputFileOut09_g_177 = BAM_Analysis_Module_HISAT2_RSeQC.out.g252_134_outputFileOut09_g_177
-
-
-BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter(g252_143_bam_bai00_g252_142,g245_54_genomeSizes21_g252_142)
-g252_142_outputFileBw00 = BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.out.g252_142_outputFileBw00
-g252_142_publishBw10_g252_145 = BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.out.g252_142_publishBw10_g252_145
-
-g252_142_publishBw10_g252_145= g252_142_publishBw10_g252_145.ifEmpty(ch_empty_file_1) 
-
-
-BAM_Analysis_Module_HISAT2_Genome_Browser(g252_142_publishBw10_g252_145.collect(),g_295_1_g252_145)
-g252_145_bigWig_file00 = BAM_Analysis_Module_HISAT2_Genome_Browser.out.g252_145_bigWig_file00
-
-
-BAM_Analysis_Module_HISAT2_Picard(g249_13_sorted_bam20_g252_121)
-g252_121_outputFileOut00_g252_82 = BAM_Analysis_Module_HISAT2_Picard.out.g252_121_outputFileOut00_g252_82
-g252_121_outputFilePdf12_g252_82 = BAM_Analysis_Module_HISAT2_Picard.out.g252_121_outputFilePdf12_g252_82
-
-
-BAM_Analysis_Module_HISAT2_Picard_Summary(g252_121_outputFileOut00_g252_82.collect(),g_347_mate11_g252_82,g252_121_outputFilePdf12_g252_82.collect())
-g252_82_outputFileTSV00 = BAM_Analysis_Module_HISAT2_Picard_Summary.out.g252_82_outputFileTSV00
-g252_82_outputFilePdf11 = BAM_Analysis_Module_HISAT2_Picard_Summary.out.g252_82_outputFilePdf11
-
-
-BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter(g_347_mate10_g252_131,g249_13_sorted_bam21_g252_131,g245_54_genomeSizes22_g252_131)
-g252_131_outputFileOut00 = BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.out.g252_131_outputFileOut00
-
-
-HISAT2_Module_HISAT2_Summary(g249_14_outputFileTxt10_g249_2.groupTuple())
-g249_2_outputFile00_g249_10 = HISAT2_Module_HISAT2_Summary.out.g249_2_outputFile00_g249_10
-g249_2_name11_g249_10 = HISAT2_Module_HISAT2_Summary.out.g249_2_name11_g249_10
-
-
-HISAT2_Module_Merge_TSV_Files(g249_2_outputFile00_g249_10.collect(),g249_2_name11_g249_10.collect())
-g249_10_outputFileTSV02_g_198 = HISAT2_Module_Merge_TSV_Files.out.g249_10_outputFileTSV02_g_198
-
-
-RSEM_module_RSEM(g_347_mate10_g250_26,g256_46_reads01_g250_26,g250_32_rsemIndex02_g250_26)
-g250_26_rsemOut00_g250_17 = RSEM_module_RSEM.out.g250_26_rsemOut00_g250_17
-(g250_26_rsemOut00_g250_21,g250_26_rsemOut01_g_177) = [g250_26_rsemOut00_g250_17,g250_26_rsemOut00_g250_17]
-g250_26_bam_file11_g251_131 = RSEM_module_RSEM.out.g250_26_bam_file11_g251_131
-(g250_26_bam_file10_g251_121,g250_26_bam_file10_g251_143) = [g250_26_bam_file11_g251_131,g250_26_bam_file11_g251_131]
-
-
-RSEM_module_RSEM_Count(g250_26_rsemOut00_g250_21.collect())
-g250_21_outputFile00_g292_42 = RSEM_module_RSEM_Count.out.g250_21_outputFile00_g292_42
-(g250_21_outputFile00_g292_24) = [g250_21_outputFile00_g292_42]
-
-
-RSEM_module_RSEM_Alignment_Summary(g250_26_rsemOut00_g250_17.collect())
-g250_17_outputFileTSV03_g_198 = RSEM_module_RSEM_Alignment_Summary.out.g250_17_outputFileTSV03_g_198
-
-
-BAM_Analysis_Module_RSEM_bam_sort_index(g250_26_bam_file10_g251_143)
-g251_143_bam_bai00_g251_142 = BAM_Analysis_Module_RSEM_bam_sort_index.out.g251_143_bam_bai00_g251_142
-(g251_143_bam_bai00_g251_134) = [g251_143_bam_bai00_g251_142]
-
-
-BAM_Analysis_Module_RSEM_RSeQC(g251_143_bam_bai00_g251_134,g245_54_bed31_g251_134,g_347_mate12_g251_134)
-g251_134_outputFileOut07_g_177 = BAM_Analysis_Module_RSEM_RSeQC.out.g251_134_outputFileOut07_g_177
-
-
-BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter(g251_143_bam_bai00_g251_142,g245_54_genomeSizes21_g251_142)
-g251_142_outputFileBw00 = BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.out.g251_142_outputFileBw00
-g251_142_publishBw10_g251_145 = BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.out.g251_142_publishBw10_g251_145
-
-g251_142_publishBw10_g251_145= g251_142_publishBw10_g251_145.ifEmpty(ch_empty_file_1) 
-
-
-BAM_Analysis_Module_RSEM_Genome_Browser(g251_142_publishBw10_g251_145.collect(),g_295_1_g251_145)
-g251_145_bigWig_file00 = BAM_Analysis_Module_RSEM_Genome_Browser.out.g251_145_bigWig_file00
-
-
-BAM_Analysis_Module_RSEM_Picard(g250_26_bam_file10_g251_121)
-g251_121_outputFileOut00_g251_82 = BAM_Analysis_Module_RSEM_Picard.out.g251_121_outputFileOut00_g251_82
-g251_121_outputFilePdf12_g251_82 = BAM_Analysis_Module_RSEM_Picard.out.g251_121_outputFilePdf12_g251_82
-
-
-BAM_Analysis_Module_RSEM_Picard_Summary(g251_121_outputFileOut00_g251_82.collect(),g_347_mate11_g251_82,g251_121_outputFilePdf12_g251_82.collect())
-g251_82_outputFileTSV00 = BAM_Analysis_Module_RSEM_Picard_Summary.out.g251_82_outputFileTSV00
-g251_82_outputFilePdf11 = BAM_Analysis_Module_RSEM_Picard_Summary.out.g251_82_outputFilePdf11
-
-
-BAM_Analysis_Module_RSEM_IGV_BAM2TDF_converter(g_347_mate10_g251_131,g250_26_bam_file11_g251_131,g245_54_genomeSizes22_g251_131)
-g251_131_outputFileOut00 = BAM_Analysis_Module_RSEM_IGV_BAM2TDF_converter.out.g251_131_outputFileOut00
-
-
 Kallisto_module_kallisto_quant(g_347_mate10_g248_36,g256_46_reads01_g248_36,g248_31_kallisto_index02_g248_36,g245_54_gtfFile03_g248_36,g245_54_genomeSizes24_g248_36,g245_54_genome15_g248_36)
 g248_36_outputDir00_g248_22 = Kallisto_module_kallisto_quant.out.g248_36_outputDir00_g248_22
 (g248_36_outputDir00_g248_38,g248_36_outputDir013_g_177) = [g248_36_outputDir00_g248_22,g248_36_outputDir00_g248_22]
 g248_36_bam_file11_g255_131 = Kallisto_module_kallisto_quant.out.g248_36_bam_file11_g255_131
-(g248_36_bam_file10_g255_121,g248_36_bam_file10_g255_143) = [g248_36_bam_file11_g255_131,g248_36_bam_file11_g255_131]
+(g248_36_bam_file10_g255_143,g248_36_bam_file10_g255_121) = [g248_36_bam_file11_g255_131,g248_36_bam_file11_g255_131]
 g248_36_bam_bai22 = Kallisto_module_kallisto_quant.out.g248_36_bam_bai22
 
 
@@ -15164,13 +15114,19 @@ Kallisto_module_Kallisto_Alignment_Summary(g248_36_outputDir00_g248_22.collect()
 g248_22_outFileTSV09_g_198 = Kallisto_module_Kallisto_Alignment_Summary.out.g248_22_outFileTSV09_g_198
 
 
+BAM_Analysis_Module_Kallisto_Picard(g248_36_bam_file10_g255_121)
+g255_121_outputFileOut00_g255_82 = BAM_Analysis_Module_Kallisto_Picard.out.g255_121_outputFileOut00_g255_82
+g255_121_outputFilePdf12_g255_82 = BAM_Analysis_Module_Kallisto_Picard.out.g255_121_outputFilePdf12_g255_82
+
+
+BAM_Analysis_Module_Kallisto_Picard_Summary(g255_121_outputFileOut00_g255_82.collect(),g_347_mate11_g255_82,g255_121_outputFilePdf12_g255_82.collect())
+g255_82_outputFileTSV00 = BAM_Analysis_Module_Kallisto_Picard_Summary.out.g255_82_outputFileTSV00
+g255_82_outputFilePdf11 = BAM_Analysis_Module_Kallisto_Picard_Summary.out.g255_82_outputFilePdf11
+
+
 BAM_Analysis_Module_Kallisto_bam_sort_index(g248_36_bam_file10_g255_143)
-g255_143_bam_bai00_g255_142 = BAM_Analysis_Module_Kallisto_bam_sort_index.out.g255_143_bam_bai00_g255_142
-(g255_143_bam_bai00_g255_134) = [g255_143_bam_bai00_g255_142]
-
-
-BAM_Analysis_Module_Kallisto_RSeQC(g255_143_bam_bai00_g255_134,g245_54_bed31_g255_134,g_347_mate12_g255_134)
-g255_134_outputFileOut014_g_177 = BAM_Analysis_Module_Kallisto_RSeQC.out.g255_134_outputFileOut014_g_177
+g255_143_bam_bai00_g255_134 = BAM_Analysis_Module_Kallisto_bam_sort_index.out.g255_143_bam_bai00_g255_134
+(g255_143_bam_bai00_g255_142) = [g255_143_bam_bai00_g255_134]
 
 
 BAM_Analysis_Module_Kallisto_UCSC_BAM2BigWig_converter(g255_143_bam_bai00_g255_142,g245_54_genomeSizes21_g255_142)
@@ -15184,18 +15140,122 @@ BAM_Analysis_Module_Kallisto_Genome_Browser(g255_142_publishBw10_g255_145.collec
 g255_145_bigWig_file00 = BAM_Analysis_Module_Kallisto_Genome_Browser.out.g255_145_bigWig_file00
 
 
-BAM_Analysis_Module_Kallisto_Picard(g248_36_bam_file10_g255_121)
-g255_121_outputFileOut00_g255_82 = BAM_Analysis_Module_Kallisto_Picard.out.g255_121_outputFileOut00_g255_82
-g255_121_outputFilePdf12_g255_82 = BAM_Analysis_Module_Kallisto_Picard.out.g255_121_outputFilePdf12_g255_82
-
-
-BAM_Analysis_Module_Kallisto_Picard_Summary(g255_121_outputFileOut00_g255_82.collect(),g_347_mate11_g255_82,g255_121_outputFilePdf12_g255_82.collect())
-g255_82_outputFileTSV00 = BAM_Analysis_Module_Kallisto_Picard_Summary.out.g255_82_outputFileTSV00
-g255_82_outputFilePdf11 = BAM_Analysis_Module_Kallisto_Picard_Summary.out.g255_82_outputFilePdf11
+BAM_Analysis_Module_Kallisto_RSeQC(g255_143_bam_bai00_g255_134,g245_54_bed31_g255_134,g_347_mate12_g255_134)
+g255_134_outputFileOut014_g_177 = BAM_Analysis_Module_Kallisto_RSeQC.out.g255_134_outputFileOut014_g_177
 
 
 BAM_Analysis_Module_Kallisto_IGV_BAM2TDF_converter(g_347_mate10_g255_131,g248_36_bam_file11_g255_131,g245_54_genomeSizes22_g255_131)
 g255_131_outputFileOut00 = BAM_Analysis_Module_Kallisto_IGV_BAM2TDF_converter.out.g255_131_outputFileOut00
+
+
+HISAT2_Module_Map_HISAT2(g_347_mate10_g249_14,g256_46_reads01_g249_14,g249_15_hisat2Index02_g249_14)
+g249_14_mapped_reads00_g249_13 = HISAT2_Module_Map_HISAT2.out.g249_14_mapped_reads00_g249_13
+g249_14_outputFileTxt10_g249_2 = HISAT2_Module_Map_HISAT2.out.g249_14_outputFileTxt10_g249_2
+g249_14_outputFileOut22 = HISAT2_Module_Map_HISAT2.out.g249_14_outputFileOut22
+
+
+HISAT2_Module_Merge_Bam(g249_14_mapped_reads00_g249_13.groupTuple())
+g249_13_merged_bams00 = HISAT2_Module_Merge_Bam.out.g249_13_merged_bams00
+g249_13_bam_index11 = HISAT2_Module_Merge_Bam.out.g249_13_bam_index11
+g249_13_sorted_bam21_g252_131 = HISAT2_Module_Merge_Bam.out.g249_13_sorted_bam21_g252_131
+(g249_13_sorted_bam20_g252_143,g249_13_sorted_bam20_g252_121,g249_13_sorted_bam20_g280_1) = [g249_13_sorted_bam21_g252_131,g249_13_sorted_bam21_g252_131,g249_13_sorted_bam21_g252_131]
+
+
+BAM_Analysis_Module_HISAT2_Picard(g249_13_sorted_bam20_g252_121)
+g252_121_outputFileOut00_g252_82 = BAM_Analysis_Module_HISAT2_Picard.out.g252_121_outputFileOut00_g252_82
+g252_121_outputFilePdf12_g252_82 = BAM_Analysis_Module_HISAT2_Picard.out.g252_121_outputFilePdf12_g252_82
+
+
+BAM_Analysis_Module_HISAT2_Picard_Summary(g252_121_outputFileOut00_g252_82.collect(),g_347_mate11_g252_82,g252_121_outputFilePdf12_g252_82.collect())
+g252_82_outputFileTSV00 = BAM_Analysis_Module_HISAT2_Picard_Summary.out.g252_82_outputFileTSV00
+g252_82_outputFilePdf11 = BAM_Analysis_Module_HISAT2_Picard_Summary.out.g252_82_outputFilePdf11
+
+
+BAM_Analysis_Module_HISAT2_bam_sort_index(g249_13_sorted_bam20_g252_143)
+g252_143_bam_bai00_g252_134 = BAM_Analysis_Module_HISAT2_bam_sort_index.out.g252_143_bam_bai00_g252_134
+(g252_143_bam_bai00_g252_142) = [g252_143_bam_bai00_g252_134]
+
+
+BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter(g252_143_bam_bai00_g252_142,g245_54_genomeSizes21_g252_142)
+g252_142_outputFileBw00 = BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.out.g252_142_outputFileBw00
+g252_142_publishBw10_g252_145 = BAM_Analysis_Module_HISAT2_UCSC_BAM2BigWig_converter.out.g252_142_publishBw10_g252_145
+
+g252_142_publishBw10_g252_145= g252_142_publishBw10_g252_145.ifEmpty(ch_empty_file_1) 
+
+
+BAM_Analysis_Module_HISAT2_Genome_Browser(g252_142_publishBw10_g252_145.collect(),g_295_1_g252_145)
+g252_145_bigWig_file00 = BAM_Analysis_Module_HISAT2_Genome_Browser.out.g252_145_bigWig_file00
+
+
+BAM_Analysis_Module_HISAT2_RSeQC(g252_143_bam_bai00_g252_134,g245_54_bed31_g252_134,g_347_mate12_g252_134)
+g252_134_outputFileOut09_g_177 = BAM_Analysis_Module_HISAT2_RSeQC.out.g252_134_outputFileOut09_g_177
+
+
+BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter(g_347_mate10_g252_131,g249_13_sorted_bam21_g252_131,g245_54_genomeSizes22_g252_131)
+g252_131_outputFileOut00 = BAM_Analysis_Module_HISAT2_IGV_BAM2TDF_converter.out.g252_131_outputFileOut00
+
+
+HISAT2_Module_HISAT2_Summary(g249_14_outputFileTxt10_g249_2.groupTuple())
+g249_2_outputFile00_g249_10 = HISAT2_Module_HISAT2_Summary.out.g249_2_outputFile00_g249_10
+g249_2_name11_g249_10 = HISAT2_Module_HISAT2_Summary.out.g249_2_name11_g249_10
+
+
+HISAT2_Module_Merge_TSV_Files(g249_2_outputFile00_g249_10.collect(),g249_2_name11_g249_10.collect())
+g249_10_outputFileTSV02_g_198 = HISAT2_Module_Merge_TSV_Files.out.g249_10_outputFileTSV02_g_198
+
+
+RSEM_module_RSEM(g_347_mate10_g250_26,g256_46_reads01_g250_26,g250_32_rsemIndex02_g250_26)
+g250_26_rsemOut00_g250_21 = RSEM_module_RSEM.out.g250_26_rsemOut00_g250_21
+(g250_26_rsemOut00_g250_17,g250_26_rsemOut01_g_177) = [g250_26_rsemOut00_g250_21,g250_26_rsemOut00_g250_21]
+g250_26_bam_file11_g251_131 = RSEM_module_RSEM.out.g250_26_bam_file11_g251_131
+(g250_26_bam_file10_g251_143,g250_26_bam_file10_g251_121) = [g250_26_bam_file11_g251_131,g250_26_bam_file11_g251_131]
+
+
+RSEM_module_RSEM_Alignment_Summary(g250_26_rsemOut00_g250_17.collect())
+g250_17_outputFileTSV03_g_198 = RSEM_module_RSEM_Alignment_Summary.out.g250_17_outputFileTSV03_g_198
+
+
+RSEM_module_RSEM_Count(g250_26_rsemOut00_g250_21.collect())
+g250_21_outputFile00_g292_42 = RSEM_module_RSEM_Count.out.g250_21_outputFile00_g292_42
+(g250_21_outputFile00_g292_24) = [g250_21_outputFile00_g292_42]
+
+
+BAM_Analysis_Module_RSEM_Picard(g250_26_bam_file10_g251_121)
+g251_121_outputFileOut00_g251_82 = BAM_Analysis_Module_RSEM_Picard.out.g251_121_outputFileOut00_g251_82
+g251_121_outputFilePdf12_g251_82 = BAM_Analysis_Module_RSEM_Picard.out.g251_121_outputFilePdf12_g251_82
+
+
+BAM_Analysis_Module_RSEM_Picard_Summary(g251_121_outputFileOut00_g251_82.collect(),g_347_mate11_g251_82,g251_121_outputFilePdf12_g251_82.collect())
+g251_82_outputFileTSV00 = BAM_Analysis_Module_RSEM_Picard_Summary.out.g251_82_outputFileTSV00
+g251_82_outputFilePdf11 = BAM_Analysis_Module_RSEM_Picard_Summary.out.g251_82_outputFilePdf11
+
+
+BAM_Analysis_Module_RSEM_bam_sort_index(g250_26_bam_file10_g251_143)
+g251_143_bam_bai00_g251_134 = BAM_Analysis_Module_RSEM_bam_sort_index.out.g251_143_bam_bai00_g251_134
+(g251_143_bam_bai00_g251_142) = [g251_143_bam_bai00_g251_134]
+
+
+BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter(g251_143_bam_bai00_g251_142,g245_54_genomeSizes21_g251_142)
+g251_142_outputFileBw00 = BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.out.g251_142_outputFileBw00
+g251_142_publishBw10_g251_145 = BAM_Analysis_Module_RSEM_UCSC_BAM2BigWig_converter.out.g251_142_publishBw10_g251_145
+
+g251_142_publishBw10_g251_145= g251_142_publishBw10_g251_145.ifEmpty(ch_empty_file_1) 
+
+
+BAM_Analysis_Module_RSEM_Genome_Browser(g251_142_publishBw10_g251_145.collect(),g_295_1_g251_145)
+g251_145_bigWig_file00 = BAM_Analysis_Module_RSEM_Genome_Browser.out.g251_145_bigWig_file00
+
+
+BAM_Analysis_Module_RSEM_RSeQC(g251_143_bam_bai00_g251_134,g245_54_bed31_g251_134,g_347_mate12_g251_134)
+g251_134_outputFileOut07_g_177 = BAM_Analysis_Module_RSEM_RSeQC.out.g251_134_outputFileOut07_g_177
+
+
+BAM_Analysis_Module_RSEM_IGV_BAM2TDF_converter(g_347_mate10_g251_131,g250_26_bam_file11_g251_131,g245_54_genomeSizes22_g251_131)
+g251_131_outputFileOut00 = BAM_Analysis_Module_RSEM_IGV_BAM2TDF_converter.out.g251_131_outputFileOut00
+
+
+Adapter_Trimmer_Quality_Module_Quality_Filtering_Summary(g257_20_log_file10_g257_16.collect(),g_347_mate11_g257_16)
+g257_16_outputFileTSV07_g_198 = Adapter_Trimmer_Quality_Module_Quality_Filtering_Summary.out.g257_16_outputFileTSV07_g_198
 
 
 Adapter_Trimmer_Quality_Module_Umitools_Summary(g257_23_log_file10_g257_24.collect(),g_347_mate11_g257_24)
@@ -15235,28 +15295,25 @@ g264_31_transcriptome_bam50_g264_15 = STAR_Module_Map_STAR.out.g264_31_transcrip
 g264_31_logFinalOut62_g_177 = STAR_Module_Map_STAR.out.g264_31_logFinalOut62_g_177
 
 
-STAR_Module_STAR_Summary(g264_31_outputFileOut00_g264_18.groupTuple())
-g264_18_outputFile00_g264_11 = STAR_Module_STAR_Summary.out.g264_18_outputFile00_g264_11
-g264_18_name11_g264_11 = STAR_Module_STAR_Summary.out.g264_18_name11_g264_11
-
-
-STAR_Module_merge_tsv_files_with_same_header(g264_18_outputFile00_g264_11.collect(),g264_18_name11_g264_11.collect())
-g264_11_outputFileTSV00_g_198 = STAR_Module_merge_tsv_files_with_same_header.out.g264_11_outputFileTSV00_g_198
-
-
 STAR_Module_Merge_Bam_and_create_sense_antisense(g264_31_mapped_reads20_g264_30.groupTuple(),g_347_mate11_g264_30)
 g264_30_bam_index00 = STAR_Module_Merge_Bam_and_create_sense_antisense.out.g264_30_bam_index00
-g264_30_bamFile10_g276_1 = STAR_Module_Merge_Bam_and_create_sense_antisense.out.g264_30_bamFile10_g276_1
-(g264_30_bamFile11_g253_131,g264_30_bamFile10_g253_121,g264_30_bamFile10_g253_143) = [g264_30_bamFile10_g276_1,g264_30_bamFile10_g276_1,g264_30_bamFile10_g276_1]
+g264_30_bamFile11_g253_131 = STAR_Module_Merge_Bam_and_create_sense_antisense.out.g264_30_bamFile11_g253_131
+(g264_30_bamFile10_g253_143,g264_30_bamFile10_g253_121,g264_30_bamFile10_g276_1) = [g264_30_bamFile11_g253_131,g264_30_bamFile11_g253_131,g264_30_bamFile11_g253_131]
+
+
+BAM_Analysis_Module_STAR_Picard(g264_30_bamFile10_g253_121)
+g253_121_outputFileOut00_g253_82 = BAM_Analysis_Module_STAR_Picard.out.g253_121_outputFileOut00_g253_82
+g253_121_outputFilePdf12_g253_82 = BAM_Analysis_Module_STAR_Picard.out.g253_121_outputFilePdf12_g253_82
+
+
+BAM_Analysis_Module_STAR_Picard_Summary(g253_121_outputFileOut00_g253_82.collect(),g_347_mate11_g253_82,g253_121_outputFilePdf12_g253_82.collect())
+g253_82_outputFileTSV00 = BAM_Analysis_Module_STAR_Picard_Summary.out.g253_82_outputFileTSV00
+g253_82_outputFilePdf11 = BAM_Analysis_Module_STAR_Picard_Summary.out.g253_82_outputFilePdf11
 
 
 BAM_Analysis_Module_STAR_bam_sort_index(g264_30_bamFile10_g253_143)
-g253_143_bam_bai00_g253_142 = BAM_Analysis_Module_STAR_bam_sort_index.out.g253_143_bam_bai00_g253_142
-(g253_143_bam_bai00_g253_134) = [g253_143_bam_bai00_g253_142]
-
-
-BAM_Analysis_Module_STAR_RSeQC(g253_143_bam_bai00_g253_134,g245_54_bed31_g253_134,g_347_mate12_g253_134)
-g253_134_outputFileOut08_g_177 = BAM_Analysis_Module_STAR_RSeQC.out.g253_134_outputFileOut08_g_177
+g253_143_bam_bai00_g253_134 = BAM_Analysis_Module_STAR_bam_sort_index.out.g253_143_bam_bai00_g253_134
+(g253_143_bam_bai00_g253_142) = [g253_143_bam_bai00_g253_134]
 
 
 BAM_Analysis_Module_STAR_UCSC_BAM2BigWig_converter(g253_143_bam_bai00_g253_142,g245_54_genomeSizes21_g253_142)
@@ -15270,18 +15327,21 @@ BAM_Analysis_Module_STAR_Genome_Browser(g253_142_publishBw10_g253_145.collect(),
 g253_145_bigWig_file00 = BAM_Analysis_Module_STAR_Genome_Browser.out.g253_145_bigWig_file00
 
 
-BAM_Analysis_Module_STAR_Picard(g264_30_bamFile10_g253_121)
-g253_121_outputFileOut00_g253_82 = BAM_Analysis_Module_STAR_Picard.out.g253_121_outputFileOut00_g253_82
-g253_121_outputFilePdf12_g253_82 = BAM_Analysis_Module_STAR_Picard.out.g253_121_outputFilePdf12_g253_82
-
-
-BAM_Analysis_Module_STAR_Picard_Summary(g253_121_outputFileOut00_g253_82.collect(),g_347_mate11_g253_82,g253_121_outputFilePdf12_g253_82.collect())
-g253_82_outputFileTSV00 = BAM_Analysis_Module_STAR_Picard_Summary.out.g253_82_outputFileTSV00
-g253_82_outputFilePdf11 = BAM_Analysis_Module_STAR_Picard_Summary.out.g253_82_outputFilePdf11
+BAM_Analysis_Module_STAR_RSeQC(g253_143_bam_bai00_g253_134,g245_54_bed31_g253_134,g_347_mate12_g253_134)
+g253_134_outputFileOut08_g_177 = BAM_Analysis_Module_STAR_RSeQC.out.g253_134_outputFileOut08_g_177
 
 
 BAM_Analysis_Module_STAR_IGV_BAM2TDF_converter(g_347_mate10_g253_131,g264_30_bamFile11_g253_131,g245_54_genomeSizes22_g253_131)
 g253_131_outputFileOut00 = BAM_Analysis_Module_STAR_IGV_BAM2TDF_converter.out.g253_131_outputFileOut00
+
+
+STAR_Module_STAR_Summary(g264_31_outputFileOut00_g264_18.groupTuple())
+g264_18_outputFile00_g264_11 = STAR_Module_STAR_Summary.out.g264_18_outputFile00_g264_11
+g264_18_name11_g264_11 = STAR_Module_STAR_Summary.out.g264_18_name11_g264_11
+
+
+STAR_Module_merge_tsv_files_with_same_header(g264_18_outputFile00_g264_11.collect(),g264_18_name11_g264_11.collect())
+g264_11_outputFileTSV00_g_198 = STAR_Module_merge_tsv_files_with_same_header.out.g264_11_outputFileTSV00_g_198
 
 
 STAR_Module_merge_transcriptome_bam(g264_31_transcriptome_bam50_g264_15.groupTuple())
@@ -15309,7 +15369,7 @@ Salmon_module_salmon_quant(g_347_mate10_g268_44,g256_46_reads01_g268_44,g268_43_
 g268_44_outputDir00_g268_45 = Salmon_module_salmon_quant.out.g268_44_outputDir00_g268_45
 (g268_44_outputDir00_g268_48,g268_44_outputDir016_g_177) = [g268_44_outputDir00_g268_45,g268_44_outputDir00_g268_45]
 g268_44_bam_file11_g274_131 = Salmon_module_salmon_quant.out.g268_44_bam_file11_g274_131
-(g268_44_bam_file10_g274_121,g268_44_bam_file10_g274_143) = [g268_44_bam_file11_g274_131,g268_44_bam_file11_g274_131]
+(g268_44_bam_file10_g274_143,g268_44_bam_file10_g274_121) = [g268_44_bam_file11_g274_131,g268_44_bam_file11_g274_131]
 g268_44_bam_bai22 = Salmon_module_salmon_quant.out.g268_44_bam_bai22
 
 
@@ -15356,17 +15416,17 @@ g274_131_outputFileOut00 = BAM_Analysis_Module_Salmon_IGV_BAM2TDF_converter.out.
 
 
 BAM_Analysis_Module_Salmon_bam_sort_index(g268_44_bam_file10_g274_143)
-g274_143_bam_bai00_g274_142 = BAM_Analysis_Module_Salmon_bam_sort_index.out.g274_143_bam_bai00_g274_142
-(g274_143_bam_bai00_g274_134) = [g274_143_bam_bai00_g274_142]
-
-
-BAM_Analysis_Module_Salmon_RSeQC(g274_143_bam_bai00_g274_134,g245_54_bed31_g274_134,g_347_mate12_g274_134)
-g274_134_outputFileOut00 = BAM_Analysis_Module_Salmon_RSeQC.out.g274_134_outputFileOut00
+g274_143_bam_bai00_g274_134 = BAM_Analysis_Module_Salmon_bam_sort_index.out.g274_143_bam_bai00_g274_134
+(g274_143_bam_bai00_g274_142) = [g274_143_bam_bai00_g274_134]
 
 
 BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter(g274_143_bam_bai00_g274_142,g245_54_genomeSizes21_g274_142)
 g274_142_outputFileBw00 = BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.out.g274_142_outputFileBw00
 g274_142_publishBw10_g274_145 = BAM_Analysis_Module_Salmon_UCSC_BAM2BigWig_converter.out.g274_142_publishBw10_g274_145
+
+
+BAM_Analysis_Module_Salmon_RSeQC(g274_143_bam_bai00_g274_134,g245_54_bed31_g274_134,g_347_mate12_g274_134)
+g274_134_outputFileOut00 = BAM_Analysis_Module_Salmon_RSeQC.out.g274_134_outputFileOut00
 
 g274_142_publishBw10_g274_145= g274_142_publishBw10_g274_145.ifEmpty(ch_empty_file_1) 
 
@@ -15379,7 +15439,8 @@ Bam_Quantify_Module_STAR_featureCounts_Prep(g_179_0_g276_0)
 g276_0_run_parameters02_g276_1 = Bam_Quantify_Module_STAR_featureCounts_Prep.out.g276_0_run_parameters02_g276_1
 
 
-Bam_Quantify_Module_STAR_featureCounts(g264_30_bamFile10_g276_1,g_347_mate11_g276_1,g276_0_run_parameters02_g276_1,g245_54_gtfFile03_g276_1)
+
+Bam_Quantify_Module_STAR_featureCounts(g264_30_bamFile10_g276_1,g_347_mate11_g276_1,g276_0_run_parameters02_g276_1,g245_54_gtfFile03_g276_1,g_402_4_g276_1)
 g276_1_outputFileTSV00_g276_2 = Bam_Quantify_Module_STAR_featureCounts.out.g276_1_outputFileTSV00_g276_2
 
 
@@ -15396,6 +15457,7 @@ g276_9_outputDir00_g276_14 = Bam_Quantify_Module_STAR_salmon_bam_quant.out.g276_
 
 MultiQC(g250_26_rsemOut01_g_177.flatten().toList(),g264_31_logFinalOut62_g_177.flatten().toList(),g257_28_FastQCout04_g_177.flatten().toList(),g251_134_outputFileOut07_g_177.flatten().toList(),g253_134_outputFileOut08_g_177.flatten().toList(),g252_134_outputFileOut09_g_177.flatten().toList(),g248_36_outputDir013_g_177.flatten().toList(),g255_134_outputFileOut014_g_177.flatten().toList(),g257_31_FastQCout015_g_177.flatten().toList(),g268_44_outputDir016_g_177.flatten().toList(),g276_9_outputDir017_g_177.flatten().toList())
 g_177_outputHTML00 = MultiQC.out.g_177_outputHTML00
+g_177_outputDir11 = MultiQC.out.g_177_outputDir11
 
 
 Bam_Quantify_Module_STAR_Salmon_transcript_to_gene_count(g276_9_outputDir00_g276_14,g245_54_gtfFile01_g276_14)
@@ -15411,7 +15473,8 @@ Bam_Quantify_Module_HISAT2_featureCounts_Prep(g_188_0_g280_0)
 g280_0_run_parameters02_g280_1 = Bam_Quantify_Module_HISAT2_featureCounts_Prep.out.g280_0_run_parameters02_g280_1
 
 
-Bam_Quantify_Module_HISAT2_featureCounts(g249_13_sorted_bam20_g280_1,g_347_mate11_g280_1,g280_0_run_parameters02_g280_1,g245_54_gtfFile03_g280_1)
+
+Bam_Quantify_Module_HISAT2_featureCounts(g249_13_sorted_bam20_g280_1,g_347_mate11_g280_1,g280_0_run_parameters02_g280_1,g245_54_gtfFile03_g280_1,g_402_4_g280_1)
 g280_1_outputFileTSV00_g280_2 = Bam_Quantify_Module_HISAT2_featureCounts.out.g280_1_outputFileTSV00_g280_2
 
 
