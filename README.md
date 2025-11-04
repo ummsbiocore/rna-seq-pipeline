@@ -19,87 +19,105 @@ Alternatively, Kallisto or Salmon could be used for quantifying abundances of tr
   6. Optionally you can create Integrative Genomics Viewer (IGV)  and Genome Browser Files (TDF and Bigwig, respectively)
   7. Optionally you can enter bam files to start analysis.
 
-## DE module: 
-Performs differential expression analysis using DESeq2 software (see the [<span style="color:blue">documentation</span>](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html),  the [<span style="color:blue">code</span>](https://bioconductor.org/packages/release/bioc/html/DESeq2.html), and the [<span style="color:blue">paper</span>](https://doi.org/10.1186/s13059-014-0550-8)) or Limma Voom software (see the [<span style="color:blue">documentation</span>](https://bioconductor.org/packages/release/bioc/html/limma.html) and the [<span style="color:blue">paper</span>](https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29)) . 
+## DE module
 
-**Replicates are required** for differential expression analysis. At least 3 for each condition is recommended. See [<span style="color:blue">Schurch et.al.</span>](https://dx.doi.org/10.1261%2Frna.053959.115) for more information on how many replicates are necessary.
+#### Performs differential expression analysis using DESeq2 ([<span style="color:blue">documentation</span>](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html),  [<span style="color:blue">code</span>](https://bioconductor.org/packages/release/bioc/html/DESeq2.html), [<span style="color:blue">paper</span>](https://doi.org/10.1186/s13059-014-0550-8)) or Limma Voom software ([<span style="color:blue">documentation</span>](https://bioconductor.org/packages/release/bioc/html/limma.html), [<span style="color:blue">paper</span>](https://genomebiology.biomedcentral.com/articles/10.1186/gb-2014-15-2-r29)) . 
+
+<span style="color:red">**Replicates are required**</span> for differential expression analysis. At least 3 for each condition is recommended. See [<span style="color:blue">Schurch et.al.</span>](https://dx.doi.org/10.1261%2Frna.053959.115) for more information on how many replicates are necessary.
 <br>
-
-
-### **DE module inputs**: 
-The minimum input requirements are:
+##### **Module Input:**
 
 1) A "counts" file which contains gene or transcript counts. **Requirements:**
-  *  Tab separated (TSV) with a header containing sample names.
+  *  Tab or comma separated (TSV, CSV) file with a header containing sample names.
   *  The first column must contain features (genes or transcripts).
-  *  No hyphens/dashes/spaces are allowed in column names.
   *  Values in the first column (features) must be unique.
 
 2)  A "groups" file which contains sample information. **Requirements:** 
-  * Tab separated (TSV) with a header
+  * Tab or comma separated (TSV, CSV) with a header.
   * **sample_name** and **group** columns are required.
-  * For the sample_name column, please use the names entered while creating a collection.
-  * Each sample_name must appear as a column in the header from the counts file.
-  * No hyphens/dashes/spaces are allowed in column names.
-  * No hyphens/dashes/spaces are allowed in the group column.
-  * Additional columns can be included which contain metadata about each sample
+  * Each sample_name must appear as a column in the header of the counts file.
+  * Additional columns can be included which contain metadata about each sample.
+  * Values in **sample_name** column cannot contain spaces.
 
 3) A "comparison" file which specifies which groups to compare in DE analysis. **Requirements**:  
-  * Tab separated (TSV) with a header
+  * Tab or comma separated (TSV, CSV) with a header.
   * column names are exactly:
   
-   | **controls** | **treats** | **names** | 
+   | controls | treats | names | 
 	 
-  * No hyphens/dashes/spaces are allowed in either the column names or the values.
-  * The values in treats and controls columns must exist in the group column from the groups file.
+  * An optional fourth column is allowed called **design**. This will override the design that is used for individual comparisons. Multi-factor designs (such as ~ batch + group) are supported. In this example the differential expression will be compared based on the groups after accounting for batch. Interactions (such as ~batch + group + batch:group) are not currently supported.
+  * The values in treats and controls columns must exist in the **group** column (or corresponding column if using optional 4th column) from the groups file.
   * The names column will control the prefix of output files.
-  * An optional fourth column is allowed called **grouping_column**. This will override the column from the group file that is used for comparisons. This value will also override the design formula such that it becomes "~*grouping_column*". More complicated design formulas are not supported when using the optional fourth column.
-  
-4) Experimental design formula in R formula notation.
-  * This is used in building the statistical model for DE analysis.
-  * By default this is set to "~group" which means we are interested in comparing    
-    different groups, as listed in the group file. 
-  * For most users the default value would be enough and should not be changed.
-  * Advanced users can change the default value to other formulae using the column names from the groups file.
+  * The controls column will be used as the denominator in DE calculations.
+  * The **names** column cannot contain characters that are forbidden in file names (spaces, %) and values must be unique.
 
-Batch removal from PCA and Heatmap plots: Batches are handled internally for differential gene expression by
-DESeq using an appropriate design formula (see the examples below). However, this process does not involve batch removal
- from the data. It may be desirable to remove batch effects from the data when creating PCA plots. To do so, enable
- batch correction and set the "Correction column" to a column from the groups file that should be used for batch correciton.
- The Biological variable column should be set to "group" in most cases (when the DESeq design is set to ~group)
+#### **Input Mode**
 
-### DE Module Input Examples
-1) You want to compare two conditions with three replicates each: compound treatment and placebo control
+The "Input Mode" parameter will control which samples are included when creating the DESeqDataSet. 'All' will include all samples in the groups file. 'Comparison-only' will include only the samples from the respective comparison. DESeq2's dispersion calculated for each gene will be affected by which samples are included in the DESeqDataSet. Briefly, DESeq2 recommends using all samples in most situations with the exception of treatments that "produce an extreme reaction". See <a href="https://www.bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html#if-i-have-multiple-groups-should-i-run-all-together-or-split-into-pairs-of-groups" target="_blank" style="color:blue" > DESeq2 documentation</a> for more details. <b>Default</b> is All"
 
-**Groups file:**
+For instance, if a time course experiment was completed with triplicate samples every hour for three hours after treatment (with a no treatment control). In the 1h versus control comparison - if "Input Mode" is set to "All" then the DESeqDataSet will be built using control, 1h, 2h, 3h samples. If "Input Mode" is set to "Comparison-only" then the DESeqDataSet will be built using control and 1h samples only.
 
-| **sample_name** | **group**   |
-|--------------------|-------------|  
-| sample1                   | placebo        |
-| sample2                   | placebo       |
-| sample3                   | placebo       |
-| sample4                   | compound  |
-| sample5                   | compound  |
-| sample6                   | compound  |
+#### **Example #1**
 
-<br>
+You want to compare two conditions (treatment and control) with three replicates each.
 
-**Comparison file:**
- 
-|** controls** | **treats**   | **names**                            |
-|--------------|-------------|----------------------------|
-|placebo          | compound   | compound_vs_placebo  |
+<table>
+<tr><th>Groups file </th><th>Comparison file</th></tr>
+<tr><td><table></table>
 
-<br>
+| sample_name | group
+|---------------|-------|
+| control_1         |  ctrl     |
+| control_2        |  ctrl     |
+| control_3        |  ctrl     |
+| treat_1             | treat   |
+| treat_2            | treat   |
+| treat_3            | treat   |
 
-### DESeq2 steps
-*  Create a DESeq Data Set (DDS) from input gene counts, filter using the provided minimum sample and read counts values.
-*  Output normalized gene expression and z-scores from the DDS for all genes/samples making through the filter (AllDetectedGenes)
-*  Create a PCA plot for the first 2 principal components using a variance stabilization transformed version of the gene counts.
-*  Perform hierarchical clustering for the specified number of clusters on z-scores and normalized expression values for AllDetectedGenes
-*  Create heatmap of the hierarchical clustering results.
-*  Perform differential expression analysis for each comparison listed in the compare file
-*  For each comparison create volcano and MA plots for DE genes.
+</td><td>
+
+ | **controls**  | **treats**   | **names**       | 
+ |--------------|------------|---------------|
+ | ctrl                 | treat            | treat_v_ctrl     |
+<br><br><br><br><br><br><br><br>
+
+</td></tr> </table>
+
+
+#### **Example #2**
+
+You want to compare two conditions (treatment and control) with three replicates each. Additionally, you want to see how similar libraries are when prepared on different days. Six libraries (3 control, 3 treatment) were prepared on day 1 and three control libraries were prepared on day 2.
+<table>
+<tr><th>Groups file </th><th>Comparison file</th></tr>
+<tr><td><table></table>
+
+| sample_name | group | batch |
+|---------------|-------|-------|
+| control_1         |  ctrl     |  Day1  |
+| control_2        |  ctrl     |  Day1  |
+| control_3        |  ctrl     |  Day1  |
+| treat_1             | treat   | NA      |
+| treat_2            | treat   | NA      |
+| treat_3            | treat   | NA      |
+| control_4        |  ctrl2   |  Day2 |
+| control_5        |  ctrl2   |  Day2 |
+| control_6        |  ctrl2   |  Day2 |
+
+</td><td>
+
+ | **controls** | **treats** | **names**         | **design**  |
+ |--------------|------------|---------------|-----------------------|
+ | ctrl                 | treat            | treat_v_ctrl     |                                       |
+ | ctrl                 | treat            | treat_v_ctrl     | ~group                           |
+ | Day1               | Day2           | Day2_v_Day1 |  ~batch                           |
+**Note:** In row 1 there is an empty string under **column**
+<br><br><br><br><br><br><br><br>
+
+</td></tr> </table>
+
+
+The first two rows would trigger identical results: Using the **group** column to specify grouping which will compare [treat_1, treat_2, treat_3] vs [control_1, control_2, control_3].
+The third row will use the **batch** column to specifiy grouping and will compare [control_4, control_5, control_6] vs [control_1, control_2, control_3]
 
 
 ## Adding Sequences To Reference Genome 
