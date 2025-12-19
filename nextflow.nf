@@ -5397,7 +5397,7 @@ foreach my \$key (@keys){
 
 process RSEM_module_RSEM_Count {
 
-publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rsem_summary/$filename"}
+publishDir params.outdir, mode: 'copy', saveAs: {filename -> if (filename =~ /.*.tsv$/) "rsem_count/$filename"}
 input:
  path rsemOut
 
