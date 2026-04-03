@@ -53,22 +53,22 @@ nextflow run dolphinnext/rnaseq -profile singularity --DOWNDIR /path/to/save/gen
 
 ### Used Containers:
 
-quay.io/viascientific/rnaseq:4.0
-quay.io/viascientific/pipeline_base_image:1.0
-quay.io/viascientific/custom_sequence_to_genome_gtf:1.0
-quay.io/viascientific/salmon:1.0
-quay.io/viascientific/rsem:1.0
-quay.io/viascientific/salmon:1.0
-quay.io/viascientific/trimmomatic:1.0
-quay.io/viascientific/fastq_preprocessing:1.0
-quay.io/viascientific/sequential_mapping:1.0
-quay.io/viascientific/de_module:2.1.0
-quay.io/viascientific/gsea_module:2.0.0
-quay.io/viascientific/de_module:4.0
-quay.io/viascientific/picard:1.0
-quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1
-quay.io/viascientific/python-basics:3.0
-quay.io/viascientific/rseqc:1.0
-quay.io/viascientific/subread:1.6.4--h84994c4_1
-quay.io/viascientific/hisat2:2.2.1.commit7e01700
-quay.io/viascientific/multiqc:1.25.2--pyhdfd78af_0
+quay.io/ummsbiocore/rnaseq:4.0
+quay.io/ummsbiocore/pipeline_base_image:1.0
+quay.io/ummsbiocore/custom_sequence_to_genome_gtf:1.0
+quay.io/ummsbiocore/salmon:1.0
+quay.io/ummsbiocore/rsem:1.0
+quay.io/ummsbiocore/salmon:1.0
+quay.io/ummsbiocore/trimmomatic:1.0
+quay.io/ummsbiocore/fastq_preprocessing:1.0
+quay.io/ummsbiocore/sequential_mapping:1.0
+quay.io/ummsbiocore/de_module:2.1.0
+quay.io/ummsbiocore/gsea_module:2.0.0
+quay.io/ummsbiocore/de_module:4.0
+quay.io/ummsbiocore/picard:1.0
+quay.io/ummsbiocore/deeptools:3.5.4--pyhdfd78af_1
+quay.io/ummsbiocore/python-basics:3.0
+quay.io/ummsbiocore/rseqc:1.0
+quay.io/ummsbiocore/subread:1.6.4--h84994c4_1
+quay.io/ummsbiocore/hisat2:2.2.1.commit7e01700
+quay.io/ummsbiocore/multiqc:1.25.2--pyhdfd78af_0

@@ -250,7 +250,7 @@ output:
  path "${newNameFasta}"  ,emit:g245_21_genome00_g245_58 
  path "${newNameGtf}"  ,emit:g245_21_gtfFile10_g245_57 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/ummsbiocore/pipeline_base_image:1.0" }"
 
 
 when:
@@ -449,7 +449,7 @@ output:
  path "${genomeName}_custom.fa"  ,emit:g245_58_genome00_g245_52 
  path "${gtfName}_custom_sorted.gtf"  ,emit:g245_58_gtfFile10_g245_53 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/custom_sequence_to_genome_gtf:1.0" : "quay.io/viascientific/custom_sequence_to_genome_gtf:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/custom_sequence_to_genome_gtf:1.0" : "quay.io/ummsbiocore/custom_sequence_to_genome_gtf:1.0" }"
 
 when:
 params.add_sequences_to_reference == "yes"
@@ -518,7 +518,7 @@ input:
 output:
  path "${gtfName}.bed"  ,emit:g245_53_bed03_g245_54 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rnaseq:4.0" : "quay.io/viascientific/rnaseq:4.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rnaseq:4.0" : "quay.io/ummsbiocore/rnaseq:4.0" }"
 
 when:
 params.run_Download_Genomic_Sources == "yes"
@@ -605,7 +605,7 @@ output:
  path "*/${genomeSizes2}" ,optional:true  ,emit:g245_54_genomeSizes24_g248_36 
  path "*/${bed2}" ,optional:true  ,emit:g245_54_bed31_g274_134 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/ummsbiocore/pipeline_base_image:1.0" }"
 
 stageInMode 'copy'
 
@@ -688,7 +688,7 @@ input:
 output:
  path "*/${kallisto2}" ,optional:true  ,emit:g248_31_kallisto_index02_g248_36 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/ummsbiocore/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -766,7 +766,7 @@ input:
 output:
  path "*/${hisat2new}" ,optional:true  ,emit:g249_15_hisat2Index02_g249_14 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/ummsbiocore/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -800,7 +800,7 @@ input:
 output:
  path "${index}"  ,emit:g250_31_rsemIndex00_g250_32 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/viascientific/rsem:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/ummsbiocore/rsem:1.0" }"
 
 when:
 build_RSEM_index == true && ((params.run_RSEM && (params.run_RSEM == "yes")) || !params.run_RSEM)
@@ -862,7 +862,7 @@ input:
 output:
  path "*/${rsem2}" ,optional:true  ,emit:g250_32_rsemIndex02_g250_26 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/ummsbiocore/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -1036,7 +1036,7 @@ output:
  path "*/${bowtie2Index2}" ,optional:true  ,emit:g256_43_bowtie2index24_g256_46 
  path "*/${starIndex2}" ,optional:true  ,emit:g256_43_starIndex35_g256_46 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/ummsbiocore/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -1078,7 +1078,7 @@ output:
  tuple val(name), file("reads/*.fastq.gz")  ,emit:g257_18_reads01_g257_31 
  path "*.{fastx,trimmomatic}.log"  ,emit:g257_18_log_file10_g257_11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/trimmomatic:1.0" : "quay.io/viascientific/trimmomatic:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/trimmomatic:1.0" : "quay.io/ummsbiocore/trimmomatic:1.0" }"
 
 
 when:
@@ -1318,7 +1318,7 @@ output:
  tuple val(name), file("result/*.fastq.gz")  ,emit:g257_23_reads00_g257_19 
  path "${name}.*.log"  ,emit:g257_23_log_file10_g257_24 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/fastq_preprocessing:1.0" : "quay.io/viascientific/fastq_preprocessing:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/fastq_preprocessing:1.0" : "quay.io/ummsbiocore/fastq_preprocessing:1.0" }"
 
 when:
 params.run_UMIextract == "yes" 
@@ -1832,7 +1832,7 @@ output:
  path "*/*.bw" ,optional:true  ,emit:g256_46_bigWig_file88 
  path "*/*.{out,tab}" ,optional:true  ,emit:g256_46_outputFile99 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/sequential_mapping:1.0" : "quay.io/viascientific/sequential_mapping:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/sequential_mapping:1.0" : "quay.io/ummsbiocore/sequential_mapping:1.0" }"
 
 when:
 params.run_Sequential_Mapping == "yes"
@@ -3303,7 +3303,7 @@ output:
  path "*_metrics"  ,emit:g255_121_outputFileOut00_g255_82 
  path "results/*.pdf"  ,emit:g255_121_outputFilePdf12_g255_82 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/viascientific/picard:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/ummsbiocore/picard:1.0" }"
 
 when:
 (params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
@@ -3488,7 +3488,7 @@ output:
  path "*.bw" ,optional:true  ,emit:g255_142_outputFileBw00 
  path "publish/*.bw" ,optional:true  ,emit:g255_142_publishBw10_g255_145 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/ummsbiocore/deeptools:3.5.4--pyhdfd78af_1" }"
 
 when:
 params.run_BigWig_Conversion == "yes"
@@ -3528,7 +3528,7 @@ input:
 output:
  path "*"  ,emit:g255_145_bigWig_file00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/viascientific/python-basics:3.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/ummsbiocore/python-basics:3.0" }"
 
 when:
 (bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
@@ -4062,7 +4062,7 @@ input:
 output:
  path "*"  ,emit:g255_134_outputFileOut014_g_177 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/viascientific/rseqc:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/ummsbiocore/rseqc:1.0" }"
 
 when:
 (params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
@@ -4182,7 +4182,7 @@ output:
  tuple val(name), file("*.align_summary.txt")  ,emit:g249_14_outputFileTxt10_g249_2 
  tuple val(name), file("*.flagstat.txt")  ,emit:g249_14_outputFileOut22 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/hisat2:2.2.1.commit7e01700" : "quay.io/viascientific/hisat2:2.2.1.commit7e01700" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/hisat2:2.2.1.commit7e01700" : "quay.io/ummsbiocore/hisat2:2.2.1.commit7e01700" }"
 when:
 (params.run_HISAT2 && (params.run_HISAT2 == "yes")) || !params.run_HISAT2
 
@@ -4230,7 +4230,7 @@ output:
  tuple val(oldname), file("*_sorted*bai")  ,emit:g249_13_bam_index11 
  tuple val(oldname), file("*_sorted*bam")  ,emit:g249_13_sorted_bam21_g252_131 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/bowtie2-samtools:1.0.0" : "quay.io/viascientific/bowtie2-samtools:1.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/bowtie2-samtools:1.0.0" : "quay.io/ummsbiocore/bowtie2-samtools:1.0.0" }"
 
 script:
 """
@@ -4263,7 +4263,7 @@ output:
  path "*_metrics"  ,emit:g252_121_outputFileOut00_g252_82 
  path "results/*.pdf"  ,emit:g252_121_outputFilePdf12_g252_82 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/viascientific/picard:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/ummsbiocore/picard:1.0" }"
 
 when:
 (params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
@@ -4448,7 +4448,7 @@ output:
  path "*.bw" ,optional:true  ,emit:g252_142_outputFileBw00 
  path "publish/*.bw" ,optional:true  ,emit:g252_142_publishBw10_g252_145 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/ummsbiocore/deeptools:3.5.4--pyhdfd78af_1" }"
 
 when:
 params.run_BigWig_Conversion == "yes"
@@ -4488,7 +4488,7 @@ input:
 output:
  path "*"  ,emit:g252_145_bigWig_file00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/viascientific/python-basics:3.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/ummsbiocore/python-basics:3.0" }"
 
 when:
 (bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
@@ -5022,7 +5022,7 @@ input:
 output:
  path "*"  ,emit:g252_134_outputFileOut09_g_177 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/viascientific/rseqc:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/ummsbiocore/rseqc:1.0" }"
 
 when:
 (params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
@@ -5233,7 +5233,7 @@ output:
  tuple val(name), file("pipe.rsem.*/*.genome.bam") ,optional:true  ,emit:g250_26_bam_file11_g251_131 
 
 stageOutMode 'copy'
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/viascientific/rsem:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/ummsbiocore/rsem:1.0" }"
 
 when:
 (params.run_RSEM && (params.run_RSEM == "yes")) || !params.run_RSEM
@@ -5518,7 +5518,7 @@ output:
  path "*_metrics"  ,emit:g251_121_outputFileOut00_g251_82 
  path "results/*.pdf"  ,emit:g251_121_outputFilePdf12_g251_82 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/viascientific/picard:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/ummsbiocore/picard:1.0" }"
 
 when:
 (params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
@@ -5703,7 +5703,7 @@ output:
  path "*.bw" ,optional:true  ,emit:g251_142_outputFileBw00 
  path "publish/*.bw" ,optional:true  ,emit:g251_142_publishBw10_g251_145 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/ummsbiocore/deeptools:3.5.4--pyhdfd78af_1" }"
 
 when:
 params.run_BigWig_Conversion == "yes"
@@ -5743,7 +5743,7 @@ input:
 output:
  path "*"  ,emit:g251_145_bigWig_file00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/viascientific/python-basics:3.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/ummsbiocore/python-basics:3.0" }"
 
 when:
 (bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
@@ -6277,7 +6277,7 @@ input:
 output:
  path "*"  ,emit:g251_134_outputFileOut07_g_177 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/viascientific/rseqc:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/ummsbiocore/rseqc:1.0" }"
 
 when:
 (params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
@@ -6643,7 +6643,7 @@ input:
 output:
  path "STARIndex"  ,emit:g264_21_starIndex00_g264_26 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/viascientific/rsem:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/ummsbiocore/rsem:1.0" }"
 
 when:
 build_STAR_index == true && ((params.run_STAR && (params.run_STAR == "yes")) || !params.run_STAR)
@@ -6685,7 +6685,7 @@ input:
 output:
  path "*/${star2}" ,optional:true  ,emit:g264_26_starIndex02_g264_31 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/ummsbiocore/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -6728,7 +6728,7 @@ output:
  tuple val(name), file("${name}Aligned.toTranscriptome.out.bam") ,optional:true  ,emit:g264_31_transcriptome_bam50_g264_15 
  path "${name}Log.final.out"  ,emit:g264_31_logFinalOut62_g_177 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/viascientific/rsem:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rsem:1.0" : "quay.io/ummsbiocore/rsem:1.0" }"
 
 when:
 (params.run_STAR && (params.run_STAR == "yes")) || !params.run_STAR
@@ -6813,7 +6813,7 @@ output:
  path "*_metrics"  ,emit:g253_121_outputFileOut00_g253_82 
  path "results/*.pdf"  ,emit:g253_121_outputFilePdf12_g253_82 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/viascientific/picard:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/ummsbiocore/picard:1.0" }"
 
 when:
 (params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
@@ -6998,7 +6998,7 @@ output:
  path "*.bw" ,optional:true  ,emit:g253_142_outputFileBw00 
  path "publish/*.bw" ,optional:true  ,emit:g253_142_publishBw10_g253_145 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/ummsbiocore/deeptools:3.5.4--pyhdfd78af_1" }"
 
 when:
 params.run_BigWig_Conversion == "yes"
@@ -7038,7 +7038,7 @@ input:
 output:
  path "*"  ,emit:g253_145_bigWig_file00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/viascientific/python-basics:3.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/ummsbiocore/python-basics:3.0" }"
 
 when:
 (bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
@@ -7572,7 +7572,7 @@ input:
 output:
  path "*"  ,emit:g253_134_outputFileOut08_g_177 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/viascientific/rseqc:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/ummsbiocore/rseqc:1.0" }"
 
 when:
 (params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
@@ -7782,7 +7782,7 @@ output:
  tuple val(oldname), file("*_sorted*bai")  ,emit:g264_15_bam_index11 
  tuple val(oldname), file("*_sorted*bam")  ,emit:g264_15_sorted_bam23_g276_9 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/bowtie2-samtools:1.0.0" : "quay.io/viascientific/bowtie2-samtools:1.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/bowtie2-samtools:1.0.0" : "quay.io/ummsbiocore/bowtie2-samtools:1.0.0" }"
 
 script:
 """
@@ -7816,7 +7816,7 @@ input:
 output:
  path "$index"  ,emit:g268_42_salmon_index00_g268_43 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/viascientific/salmon:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/ummsbiocore/salmon:1.0" }"
 
 when:
 build_Salmon_index == true && ((params.run_Salmon && (params.run_Salmon == "yes")) || !params.run_Salmon)
@@ -7860,7 +7860,7 @@ input:
 output:
  path "*/${salmon2}" ,optional:true  ,emit:g268_43_salmon_index02_g268_44 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/viascientific/pipeline_base_image:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/pipeline_base_image:1.0" : "quay.io/ummsbiocore/pipeline_base_image:1.0" }"
 stageInMode 'copy'
 
 when:
@@ -7907,7 +7907,7 @@ output:
  tuple val(name), file("*.bam") ,optional:true  ,emit:g268_44_bam_file11_g274_131 
  path "*.bam.bai" ,optional:true  ,emit:g268_44_bam_bai22 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/viascientific/salmon:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/ummsbiocore/salmon:1.0" }"
 disk 500.GB 
 
 when:
@@ -8429,7 +8429,7 @@ output:
  path "*_metrics"  ,emit:g274_121_outputFileOut00_g274_82 
  path "results/*.pdf"  ,emit:g274_121_outputFilePdf12_g274_82 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/viascientific/picard:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/picard:1.0" : "quay.io/ummsbiocore/picard:1.0" }"
 
 when:
 (params.run_Picard_CollectMultipleMetrics && (params.run_Picard_CollectMultipleMetrics == "yes")) || !params.run_Picard_CollectMultipleMetrics
@@ -8656,7 +8656,7 @@ output:
  path "*.bw" ,optional:true  ,emit:g274_142_outputFileBw00 
  path "publish/*.bw" ,optional:true  ,emit:g274_142_publishBw10_g274_145 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/viascientific/deeptools:3.5.4--pyhdfd78af_1" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/deeptools:3.5.4--pyhdfd78af_1" : "quay.io/ummsbiocore/deeptools:3.5.4--pyhdfd78af_1" }"
 
 when:
 params.run_BigWig_Conversion == "yes"
@@ -8706,7 +8706,7 @@ input:
 output:
  path "*"  ,emit:g274_134_outputFileOut00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/viascientific/rseqc:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/rseqc:1.0" : "quay.io/ummsbiocore/rseqc:1.0" }"
 
 when:
 (params.run_RSeQC && (params.run_RSeQC == "yes")) || !params.run_RSeQC
@@ -8771,7 +8771,7 @@ input:
 output:
  path "*"  ,emit:g274_145_bigWig_file00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/viascientific/python-basics:3.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/python-basics:3.0" : "quay.io/ummsbiocore/python-basics:3.0" }"
 
 when:
 (bams && bams.size() > 0 && bams.every { !it.startsWith("NO_FILE") }) || (beds && beds.size() > 0 && beds.every { !it.startsWith("NO_FILE") } ) || (bigwigs && bigwigs.size() > 0 && bigwigs.every { !it.startsWith("NO_FILE") } )
@@ -9350,7 +9350,7 @@ input:
 output:
  path "*"  ,emit:g276_1_outputFileTSV00_g276_2 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/subread:1.6.4--h84994c4_1" : "quay.io/viascientific/subread:1.6.4--h84994c4_1" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/subread:1.6.4--h84994c4_1" : "quay.io/ummsbiocore/subread:1.6.4--h84994c4_1" }"
 
 script:
 pairText = ""
@@ -9529,7 +9529,7 @@ input:
 output:
  path "salmon_${name}"  ,emit:g276_9_outputDir00_g276_14 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/viascientific/salmon:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/ummsbiocore/salmon:1.0" }"
 
 when:
 runSalmonBamCount == "yes"
@@ -9590,7 +9590,7 @@ output:
  path "*" ,optional:true  ,emit:g_177_outputDir11 
 
 disk 1000.GB 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/multiqc:1.25.2--pyhdfd78af_0" : "quay.io/viascientific/multiqc:1.25.2--pyhdfd78af_0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/multiqc:1.25.2--pyhdfd78af_0" : "quay.io/ummsbiocore/multiqc:1.25.2--pyhdfd78af_0" }"
 
 
 script:
@@ -9956,7 +9956,7 @@ input:
 output:
  path "*"  ,emit:g280_1_outputFileTSV00_g280_2 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/subread:1.6.4--h84994c4_1" : "quay.io/viascientific/subread:1.6.4--h84994c4_1" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/subread:1.6.4--h84994c4_1" : "quay.io/ummsbiocore/subread:1.6.4--h84994c4_1" }"
 
 script:
 pairText = ""
@@ -10133,7 +10133,7 @@ input:
 output:
  path "salmon_${name}"  ,emit:g280_9_outputDir00_g280_14 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/viascientific/salmon:1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/salmon:1.0" : "quay.io/ummsbiocore/salmon:1.0" }"
 
 when:
 runSalmonBamCount == "yes"
@@ -10470,7 +10470,7 @@ output:
  val "_des"  ,emit:g292_24_postfix10_g292_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g292_24_outputFile21_g292_33 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -10655,7 +10655,7 @@ output:
  path "GSEA_reports"  ,emit:g292_33_outputFile01_g292_37 
  path "GSEA"  ,emit:g292_33_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -10799,7 +10799,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g292_37_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -10833,7 +10833,7 @@ output:
  val "_lv"  ,emit:g292_42_postfix10_g292_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g292_42_outputFile21_g292_41 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/ummsbiocore/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -11021,7 +11021,7 @@ output:
  path "GSEA_reports"  ,emit:g292_41_outputFile01_g292_39 
  path "GSEA"  ,emit:g292_41_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -11165,7 +11165,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g292_39_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -11199,7 +11199,7 @@ output:
  val "_des"  ,emit:g302_24_postfix10_g302_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g302_24_outputFile21_g302_33 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -11384,7 +11384,7 @@ output:
  path "GSEA_reports"  ,emit:g302_33_outputFile01_g302_37 
  path "GSEA"  ,emit:g302_33_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -11528,7 +11528,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g302_37_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -11562,7 +11562,7 @@ output:
  val "_lv"  ,emit:g302_42_postfix10_g302_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g302_42_outputFile21_g302_41 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/ummsbiocore/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -11750,7 +11750,7 @@ output:
  path "GSEA_reports"  ,emit:g302_41_outputFile01_g302_39 
  path "GSEA"  ,emit:g302_41_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -11894,7 +11894,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g302_39_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -11928,7 +11928,7 @@ output:
  val "_des"  ,emit:g303_24_postfix10_g303_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g303_24_outputFile21_g303_33 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -12113,7 +12113,7 @@ output:
  path "GSEA_reports"  ,emit:g303_33_outputFile01_g303_37 
  path "GSEA"  ,emit:g303_33_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -12257,7 +12257,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g303_37_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -12291,7 +12291,7 @@ output:
  val "_lv"  ,emit:g303_42_postfix10_g303_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g303_42_outputFile21_g303_41 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/ummsbiocore/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -12479,7 +12479,7 @@ output:
  path "GSEA_reports"  ,emit:g303_41_outputFile01_g303_39 
  path "GSEA"  ,emit:g303_41_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -12623,7 +12623,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g303_39_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -12657,7 +12657,7 @@ output:
  val "_des"  ,emit:g304_24_postfix10_g304_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g304_24_outputFile21_g304_33 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -12842,7 +12842,7 @@ output:
  path "GSEA_reports"  ,emit:g304_33_outputFile01_g304_37 
  path "GSEA"  ,emit:g304_33_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -12986,7 +12986,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g304_37_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -13020,7 +13020,7 @@ output:
  val "_lv"  ,emit:g304_42_postfix10_g304_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g304_42_outputFile21_g304_41 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/ummsbiocore/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -13208,7 +13208,7 @@ output:
  path "GSEA_reports"  ,emit:g304_41_outputFile01_g304_39 
  path "GSEA"  ,emit:g304_41_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -13352,7 +13352,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g304_39_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -13386,7 +13386,7 @@ output:
  val "_des"  ,emit:g305_24_postfix10_g305_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g305_24_outputFile21_g305_33 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -13571,7 +13571,7 @@ output:
  path "GSEA_reports"  ,emit:g305_33_outputFile01_g305_37 
  path "GSEA"  ,emit:g305_33_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -13715,7 +13715,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g305_37_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -13749,7 +13749,7 @@ output:
  val "_lv"  ,emit:g305_42_postfix10_g305_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g305_42_outputFile21_g305_41 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/ummsbiocore/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -13937,7 +13937,7 @@ output:
  path "GSEA_reports"  ,emit:g305_41_outputFile01_g305_39 
  path "GSEA"  ,emit:g305_41_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -14081,7 +14081,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g305_39_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -14115,7 +14115,7 @@ output:
  val "_des"  ,emit:g306_24_postfix10_g306_33 
  path "DE_reports/outputs/*_all_deseq2_results.tsv"  ,emit:g306_24_outputFile21_g306_33 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 stageOutMode 'copy'
 
 when:
@@ -14300,7 +14300,7 @@ output:
  path "GSEA_reports"  ,emit:g306_33_outputFile01_g306_37 
  path "GSEA"  ,emit:g306_33_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -14444,7 +14444,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g306_37_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
@@ -14478,7 +14478,7 @@ output:
  val "_lv"  ,emit:g306_42_postfix10_g306_41 
  path "DE_reports/outputs/*_all_limmaVoom_results.tsv"  ,emit:g306_42_outputFile21_g306_41 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/viascientific/de_module:4.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:4.0" : "quay.io/ummsbiocore/de_module:4.0" }"
 
 when:
 run_limmaVoom == 'yes'
@@ -14666,7 +14666,7 @@ output:
  path "GSEA_reports"  ,emit:g306_41_outputFile01_g306_39 
  path "GSEA"  ,emit:g306_41_outputFile11 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/viascientific/gsea_module:2.0.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/gsea_module:2.0.0" : "quay.io/ummsbiocore/gsea_module:2.0.0" }"
 
 
 // SET second output to "{GSEA,outputs}" when launched apps can reach parent directory
@@ -14810,7 +14810,7 @@ input:
 output:
  path "{*.Rmd,*.html,inputs,outputs,GSEA}"  ,emit:g306_39_outputDir00 
 
-container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/viascientific/de_module:2.1.0" }"
+container "${ params.IMAGE_BASE ? "${params.IMAGE_BASE}/de_module:2.1.0" : "quay.io/ummsbiocore/de_module:2.1.0" }"
 
 script:
 """
